@@ -37,6 +37,7 @@ jobs:
           app-p12-base64: ${{ secrets.DEVELOPER_ID_APP_P12_BASE64 }}
           installer-p12-base64: ${{ secrets.DEVELOPER_ID_INSTALLER_P12_BASE64 }}
           p12-password: ${{ secrets.P12_PASSWORD }}
+          installer-p12-password: ${{ secrets.P12_PASSWORD_INSTALLER }}
           keychain-password: ${{ secrets.KEYCHAIN_PASSWORD }}
 
       - name: Determine version
