@@ -1,1 +1,18 @@
 .DS_Store
+
+# Build output
+build/
+DerivedData/
+
+# Xcode per-user state
+xcuserdata/
+
+# Signing material (never commit)
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.mobileprovision
+
+# Local backups
+backups/
