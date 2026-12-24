@@ -1,0 +1,65 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildOnly"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "e31a4406c2aa7f0ffa02b31ea5ae9ab8f50d8b41bc742ab642f40df90ebf274c"
+    }
+  ],
+  "containerPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser.xcodeproj",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "activeArchitecture" : "arm64",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : false,
+      "hostTargetedPlatform" : null,
+      "platform" : "macosx",
+      "sdk" : "macosx27.3",
+      "sdkVariant" : "macos",
+      "supportedArchitectures" : [
+        "arm64e",
+        "arm64",
+        "x86_64"
+      ],
+      "targetArchitecture" : "arm64"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Products",
+      "derivedDataPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/build",
+      "indexDataStoreFolderPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "commandLine" : {
+        "table" : {
+
+        }
+      },
+      "synthesized" : {
+        "table" : {
+          "ACTION" : "build",
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "YES",
+          "ONLY_ACTIVE_ARCH" : "YES"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

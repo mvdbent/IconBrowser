@@ -1,0 +1,69 @@
+{
+  "" : {
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowser-primary.dia",
+    "emit-module-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowser-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowser-primary-emit-module.dia",
+    "pch" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowser-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowser-primary.swiftdeps"
+  },
+  "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser/ContentView.swift" : {
+    "const-values" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.dia",
+    "index-unit-output-path" : "/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/ContentView~partial.swiftmodule"
+  },
+  "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser/DashboardIconBrowserApp.swift" : {
+    "const-values" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.swiftconstvalues",
+    "dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.d",
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.dia",
+    "index-unit-output-path" : "/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.o",
+    "llvm-bc" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.bc",
+    "object" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.o",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp.swiftdeps",
+    "swiftmodule" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/DashboardIconBrowserApp~partial.swiftmodule"
+  },
+  "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser/IconCatalog.swift" : {
+    "const-values" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.swiftconstvalues",
+    "dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.d",
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.dia",
+    "index-unit-output-path" : "/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.o",
+    "llvm-bc" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.bc",
+    "object" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.o",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog.swiftdeps",
+    "swiftmodule" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconCatalog~partial.swiftmodule"
+  },
+  "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser/IconDetailView.swift" : {
+    "const-values" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.swiftconstvalues",
+    "dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.d",
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.dia",
+    "index-unit-output-path" : "/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.o",
+    "llvm-bc" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.bc",
+    "object" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.o",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView.swiftdeps",
+    "swiftmodule" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/IconDetailView~partial.swiftmodule"
+  },
+  "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser/Models.swift" : {
+    "const-values" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.swiftconstvalues",
+    "dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.d",
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.dia",
+    "index-unit-output-path" : "/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.o",
+    "llvm-bc" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.bc",
+    "object" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.o",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models.swiftdeps",
+    "swiftmodule" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/Models~partial.swiftmodule"
+  },
+  "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/mischa.vanderbent/DashboardIconBrowser/build/Build/Intermediates.noindex/DashboardIconBrowser.build/Debug/DashboardIconBrowser.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

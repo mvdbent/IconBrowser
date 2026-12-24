@@ -1,0 +1,323 @@
+{
+  "fill" : {
+    "solid" : "extended-srgb:1.00000,1.00000,1.00000,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : {
+            "linear-gradient" : [
+              "srgb:0.25000,0.25000,0.25000,1.00000",
+              "srgb:0.50000,0.50000,0.50000,1.00000"
+            ],
+            "orientation" : {
+              "start" : {
+                "x" : 0.97561044397311525,
+                "y" : 0.046862536150856941
+              },
+              "stop" : {
+                "x" : 0.5,
+                "y" : 1
+              }
+            }
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 9.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 9",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -26.469335937499977,
+              11.890449826989652
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "display-p3:0.84134,0.32005,0.27148,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 8.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 8",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 7.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 7",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 6.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 6",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 5.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 5",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 4.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 4",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 3.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 3",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 2.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 1.svg",
+          "name" : "custom.square.grid.3x3.fill.badge.magnifyingglass 1",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.6700000000000728,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "automatic-gradient" : "srgb:0.05764,0.47086,1.00000,1.00000"
+          },
+          "hidden" : true,
+          "image-name" : "square.grid.3x3.fill.svg",
+          "name" : "square.grid.3x3.fill",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0.33125871743482094
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.91114,0.26853,0.23732,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 9.svg",
+          "name" : "square.grid.3x3.fill 9",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.94190,0.63622,0.23733,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 8.svg",
+          "name" : "square.grid.3x3.fill 8",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.94190,0.75341,0.25076,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 7.svg",
+          "name" : "square.grid.3x3.fill 7",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.42382,0.79590,0.37061,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 6.svg",
+          "name" : "square.grid.3x3.fill 6",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.31175,0.76758,0.84521,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 5.svg",
+          "name" : "square.grid.3x3.fill 5",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "extended-srgb:0.05043,0.51760,1.03431,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 4.svg",
+          "name" : "square.grid.3x3.fill 4",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.54199,0.36254,0.87646,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 3.svg",
+          "name" : "square.grid.3x3.fill 3",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78858,0.31175,0.75342,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 2.svg",
+          "name" : "square.grid.3x3.fill 2",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.87647,0.31175,0.54199,1.00000"
+          },
+          "hidden" : false,
+          "image-name" : "square.grid.3x3.fill 1-outlined.svg",
+          "name" : "square.grid.3x3.fill 1",
+          "position" : {
+            "scale" : 1.1000000000000001,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.59999999999999998
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.20000000000000001
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

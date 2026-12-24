@@ -1,0 +1,985 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ icons %lld" : {
+      "comment" : "Number of icons. The first variable is the formatted count and is the only one displayed; the second is the same count as a number, used only to select the plural form.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%#@icons@"
+          },
+          "substitutions" : {
+            "icons" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%1$@ icon"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%1$@ icons"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%#@icons@"
+          },
+          "substitutions" : {
+            "icons" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%1$@ icoon"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%1$@ iconen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ icons and logos from %lld sources, for dashboards and app directories." : {
+      "comment" : "Subtitle on the start screen. The first variable is the formatted total number of icons; the second is the number of icon sources.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ icons and logos from %#@sources@, for dashboards and app directories."
+          },
+          "substitutions" : {
+            "sources" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg source"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg sources"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg sources"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ iconen en logo’s uit %#@sources@, voor dashboards en app-overzichten."
+          },
+          "substitutions" : {
+            "sources" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg bron"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg bronnen"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg bronnen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ icons and logos from %lld sources." : {
+      "comment" : "Subtitle on the start screen. The first variable is the formatted total number of icons; the second is the number of icon sources.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ icons and logos from %2$lld sources."
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "comment" : "Load error for one icon source. The first variable is the source name, the second the system error message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "All Icons" : {
+      "comment" : "Sidebar item and window title showing every icon.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Alle iconen"
+          }
+        }
+      }
+    },
+    "Allow IconBrowser in System Settings → General → Login Items." : {
+      "comment" : "Shown when macOS needs approval before the app can open at login.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sta IconBrowser toe in Systeeminstellingen → Algemeen → Inlogonderdelen."
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "comment" : "Label of the light/dark appearance toolbar button.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Weergave"
+          }
+        }
+      }
+    },
+    "Appearance follows the system. Click for Dark Mode." : {
+      "comment" : "Tooltip of the appearance toolbar button while it follows the macOS setting.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Weergave volgt het systeem. Klik voor donkere modus."
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Toolbar button that returns to the previously shown screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vorige"
+          }
+        }
+      }
+    },
+    "Brand logos as SVG" : {
+      "comment" : "Description of the Simple Icons source on the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Merklogo’s als SVG"
+          }
+        }
+      }
+    },
+    "Browse All Icons" : {
+      "comment" : "Prominent button on the start screen that opens the full icon list.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Blader door alle iconen"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "comment" : "Collapsible sidebar section header listing icon categories.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Categorieën"
+          }
+        }
+      }
+    },
+    "Clear Search" : {
+      "comment" : "Accessibility label of the button that clears the start screen search field.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoekveld wissen"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Accessibility label of the button that closes the icon detail sheet.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sluiten"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "comment" : "Button that copies the icon image and its link.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopieer"
+          }
+        }
+      }
+    },
+    "Copy failed: %@" : {
+      "comment" : "Error after copying an icon failed. The variable is the system error message.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopiëren mislukt: %@"
+          }
+        }
+      }
+    },
+    "Copy Image" : {
+      "comment" : "Context menu item that copies the icon image and its link.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopieer afbeelding"
+          }
+        }
+      }
+    },
+    "Copy Link" : {
+      "comment" : "Context menu item that copies the icon's URL.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopieer link"
+          }
+        }
+      }
+    },
+    "Copy link to %@ variant" : {
+      "comment" : "Accessibility label of a copy button in the quick search panel. The variable is the variant name (Standard, Light or Dark).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopieer link naar variant %@"
+          }
+        }
+      }
+    },
+    "Couldn’t change Open at Login: %@" : {
+      "comment" : "Error when turning Open at Login on or off. The variable is the system error message.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kon 'Open bij inloggen' niet wijzigen: %@"
+          }
+        }
+      }
+    },
+    "Couldn’t Load Icons" : {
+      "comment" : "Title shown when no icon source could be loaded.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kon geen iconen laden"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "comment" : "Name of the dark variant of an icon.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "Dark Mode" : {
+      "comment" : "Appearance option: always use dark mode.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Donkere modus"
+          }
+        }
+      }
+    },
+    "Dark Mode. Click for Light Mode." : {
+      "comment" : "Tooltip of the appearance toolbar button while dark mode is forced.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Donkere modus. Klik voor lichte modus."
+          }
+        }
+      }
+    },
+    "File format of the copied link" : {
+      "comment" : "Tooltip of the PNG/SVG choice in the quick search panel.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bestandsformaat van de gekopieerde link"
+          }
+        }
+      }
+    },
+    "Find the right icon" : {
+      "comment" : "Large headline on the start screen."
+    },
+    "Find the right icon for your dashboard" : {
+      "comment" : "Large headline on the start screen.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vind het juiste icoon voor je dashboard"
+          }
+        }
+      }
+    },
+    "Format" : {
+      "comment" : "Label of the PNG/SVG choice in the quick search panel.\nLabel of the picker that chooses the file format (SVG, PNG, WebP).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Formaat"
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "comment" : "Toolbar button that goes forward again after going back.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Volgende"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "comment" : "Sidebar item and window title for the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "Icons for self-hosted apps" : {
+      "comment" : "Description of the selfh.st icon source on the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Iconen voor self-hosted apps"
+          }
+        }
+      }
+    },
+    "Image and link copied" : {
+      "comment" : "Confirmation after copying an icon image together with its link.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Afbeelding + link gekopieerd"
+          }
+        }
+      }
+    },
+    "Image couldn’t be loaded" : {
+      "comment" : "Accessibility label of the warning shown when an icon image fails to load.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Afbeelding kon niet worden geladen"
+          }
+        }
+      }
+    },
+    "Keeps the menu bar icon and ⌥⇧⌘L ready after you log in." : {
+      "comment" : "Tooltip of the Open at Login checkbox in the quick search panel.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Houdt het menubalksymbool en ⌥⇧⌘L klaar nadat je bent ingelogd."
+          }
+        }
+      }
+    },
+    "Light" : {
+      "comment" : "Name of the light variant of an icon.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "Light Mode" : {
+      "comment" : "Appearance option: always use light mode.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lichte modus"
+          }
+        }
+      }
+    },
+    "Light Mode. Click to follow the system again." : {
+      "comment" : "Tooltip of the appearance toolbar button while light mode is forced.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lichte modus. Klik om het systeem weer te volgen."
+          }
+        }
+      }
+    },
+    "Link copied" : {
+      "comment" : "Confirmation after copying an icon's link.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Link gekopieerd"
+          }
+        }
+      }
+    },
+    "Loading icons and logos…" : {
+      "comment" : "Subtitle on the start screen while the icon catalogs are downloading.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Iconen en logo’s laden…"
+          }
+        }
+      }
+    },
+    "Loading icons…" : {
+      "comment" : "Progress message while the icon catalogs are downloading.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Iconen laden…"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "comment" : "Status on a source card while that source is downloading.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Laden…"
+          }
+        }
+      }
+    },
+    "Logos of AI services and models" : {
+      "comment" : "Description of the LobeHub icon source on the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Logo’s van AI-diensten en -modellen"
+          }
+        }
+      }
+    },
+    "No Icons" : {
+      "comment" : "Title shown when a source or category contains no icons.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Geen iconen"
+          }
+        }
+      }
+    },
+    "No icons were loaded here." : {
+      "comment" : "Explanation shown when a source or category contains no icons.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hier zijn geen iconen geladen."
+          }
+        }
+      }
+    },
+    "No image available" : {
+      "comment" : "Error when the selected icon variant has no image to copy.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Geen afbeelding beschikbaar"
+          }
+        }
+      }
+    },
+    "Open %@ in your browser" : {
+      "comment" : "Tooltip of the button on a source card that opens the source's website. The variable is the web address without https://, for example dashboardicons.com.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open %@ in je browser"
+          }
+        }
+      }
+    },
+    "Open at Login" : {
+      "comment" : "Checkbox in the quick search panel that starts the app when you log in.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open bij inloggen"
+          }
+        }
+      }
+    },
+    "Open IconBrowser" : {
+      "comment" : "Button in the quick search panel that opens the main window.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open IconBrowser"
+          }
+        }
+      }
+    },
+    "Open the %@ website" : {
+      "comment" : "Accessibility label of the button on a source card that opens its website. The variable is the brand name of the source, for example Simple Icons.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open de website van %@"
+          }
+        }
+      }
+    },
+    "Open Website" : {
+      "comment" : "Context menu item on a source card that opens the source's website.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open website"
+          }
+        }
+      }
+    },
+    "Preview of %@, variant %@" : {
+      "comment" : "Accessibility label of the large icon preview. The first variable is the icon name, the second the variant name (Standard, Light or Dark).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Preview of %1$@, variant %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Voorbeeld van %1$@, variant %2$@"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "comment" : "Button in the quick search panel that quits the app.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Results (%@)" : {
+      "comment" : "Header above the live search results on the start screen. The variable is the formatted number of results.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Resultaten (%@)"
+          }
+        }
+      }
+    },
+    "Save As…" : {
+      "comment" : "Menu item and button that saves the icon to a file.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opslaan als…"
+          }
+        }
+      }
+    },
+    "Save failed: %@" : {
+      "comment" : "Error after saving an icon failed. The variable is the system error message.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opslaan mislukt: %@"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "comment" : "Confirmation after saving an icon to a file.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opgeslagen"
+          }
+        }
+      }
+    },
+    "Search %@ logos and copy a link." : {
+      "comment" : "Hint in the empty quick search panel. The variable is the formatted number of icons.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoek in %@ logo’s en kopieer een link."
+          }
+        }
+      }
+    },
+    "Search by name, alias, or category" : {
+      "comment" : "Placeholder of the large search field on the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoek op naam, alias of categorie"
+          }
+        }
+      }
+    },
+    "Search icons…" : {
+      "comment" : "Placeholder of the search field in the toolbar.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoek een icoon…"
+          }
+        }
+      }
+    },
+    "Search logos" : {
+      "comment" : "Placeholder of the search field in the quick search panel.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoek logo’s"
+          }
+        }
+      }
+    },
+    "Search logos (⌥⇧⌘L)" : {
+      "comment" : "Tooltip of the menu bar icon that opens the quick search panel.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoek logo’s (⌥⇧⌘L)"
+          }
+        }
+      }
+    },
+    "Show Details" : {
+      "comment" : "Context menu item that opens the detail sheet of an icon.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toon details"
+          }
+        }
+      }
+    },
+    "Show the next screen" : {
+      "comment" : "Tooltip of the Forward toolbar button.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toon het volgende scherm"
+          }
+        }
+      }
+    },
+    "Show the previous screen" : {
+      "comment" : "Tooltip of the Back toolbar button.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toon het vorige scherm"
+          }
+        }
+      }
+    },
+    "Shows details" : {
+      "comment" : "Accessibility hint for an icon tile: activating it opens the detail sheet.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toont details"
+          }
+        }
+      }
+    },
+    "Some sources unavailable" : {
+      "comment" : "Footer warning that one or more icon sources failed to load.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sommige bronnen niet beschikbaar"
+          }
+        }
+      }
+    },
+    "Sources" : {
+      "comment" : "Sidebar section header listing the icon sources.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bronnen"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "comment" : "Name of the default variant of an icon.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standaard"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "comment" : "Sidebar item and window title for the start screen.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "Switch to Dark Mode" : {
+      "comment" : "Toolbar button that switches the app to dark mode.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schakel naar donkere modus"
+          }
+        }
+      }
+    },
+    "Switch to Light Mode" : {
+      "comment" : "Toolbar button that switches the app to light mode.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schakel naar lichte modus"
+          }
+        }
+      }
+    },
+    "The collection from dashboardicons.com" : {
+      "comment" : "Description of the Dashboard Icons source on the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "De collectie van dashboardicons.com"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "comment" : "Button that retries loading the icon sources.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opnieuw proberen"
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "comment" : "Status on a source card when that source failed to load.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niet beschikbaar"
+          }
+        }
+      }
+    },
+    "Use System Setting" : {
+      "comment" : "Appearance option: follow the light or dark mode set in macOS.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebruik systeeminstelling"
+          }
+        }
+      }
+    },
+    "Variant %@" : {
+      "comment" : "Accessibility label of a variant thumbnail. The variable is the variant name (Standard, Light or Dark).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Variant %@"
+          }
+        }
+      }
+    },
+    "Variants" : {
+      "comment" : "Header above the light/dark/standard variant thumbnails of an icon.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Varianten"
+          }
+        }
+      }
+    },
+    "View on GitHub" : {
+      "comment" : "Context menu item on a source card that opens the source's GitHub repository.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bekijk op GitHub"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

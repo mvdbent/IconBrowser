@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>13</integer>
+	<key>logs</key>
+	<dict>
+		<key>E345DA25-DF1D-4151-A409-4FE3A9B663D1</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>E345DA25-DF1D-4151-A409-4FE3A9B663D1.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>DashboardIconBrowser project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>DashboardIconBrowser</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project DashboardIconBrowser with scheme DashboardIconBrowser and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>819651763.72153902</real>
+			<key>timeStoppedRecording</key>
+			<real>819651768.74622095</real>
+			<key>title</key>
+			<string>Building project DashboardIconBrowser with scheme DashboardIconBrowser and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>E345DA25-DF1D-4151-A409-4FE3A9B663D1</string>
+		</dict>
+		<key>ED918539-47FE-4A4F-A8BD-CCCB7B42257E</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>ED918539-47FE-4A4F-A8BD-CCCB7B42257E.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>DashboardIconBrowser project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>DashboardIconBrowser</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project DashboardIconBrowser with scheme DashboardIconBrowser and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>819651969.43192899</real>
+			<key>timeStoppedRecording</key>
+			<real>819651974.49250305</real>
+			<key>title</key>
+			<string>Building project DashboardIconBrowser with scheme DashboardIconBrowser and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>ED918539-47FE-4A4F-A8BD-CCCB7B42257E</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

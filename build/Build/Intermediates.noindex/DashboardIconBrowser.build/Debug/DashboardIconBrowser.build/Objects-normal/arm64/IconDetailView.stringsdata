@@ -1,0 +1,40 @@
+{
+  "source": "/Users/mischa.vanderbent/DashboardIconBrowser/DashboardIconBrowser/IconDetailView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Formaat",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 86
+        }
+      },
+      {
+        "comment": "",
+        "key": "Varianten",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kopieer",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 102
+        }
+      },
+      {
+        "comment": "",
+        "key": "Opslaan als…",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 109
+        }
+      }
+    ]
+  },
+  "version": 1
+}
