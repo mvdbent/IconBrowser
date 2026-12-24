@@ -101,13 +101,13 @@
         }
       }
     },
-    "Allow IconBrowser in System Settings → General → Login Items." : {
+    "Allow Icon Browser in System Settings → General → Login Items." : {
       "comment" : "Shown when macOS needs approval before the app can open at login.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sta IconBrowser toe in Systeeminstellingen → Algemeen → Inlogonderdelen."
+            "value" : "Sta Icon Browser toe in Systeeminstellingen → Algemeen → Inlogonderdelen."
           }
         }
       }
@@ -544,13 +544,13 @@
         }
       }
     },
-    "Open IconBrowser" : {
+    "Open Icon Browser" : {
       "comment" : "Button in the quick search panel that opens the main window.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Open IconBrowser"
+            "value" : "Open Icon Browser"
           }
         }
       }
@@ -594,13 +594,13 @@
         }
       }
     },
-    "Quit IconBrowser" : {
+    "Quit Icon Browser" : {
       "comment" : "Menu bar icon menu item that quits the app.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Stop IconBrowser"
+            "value" : "Stop Icon Browser"
           }
         }
       }
@@ -880,13 +880,13 @@
         }
       }
     },
-    "Turn off to use IconBrowser as a menu bar app. You can still open the main window from the menu bar panel." : {
+    "Turn off to use Icon Browser as a menu bar app. You can still open the main window from the menu bar panel." : {
       "comment" : "Explanation below the Show in Dock setting.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Zet uit om IconBrowser als menubalk-app te gebruiken. Je kunt het hoofdvenster nog steeds openen vanuit het menubalkpaneel."
+            "value" : "Zet uit om Icon Browser als menubalk-app te gebruiken. Je kunt het hoofdvenster nog steeds openen vanuit het menubalkpaneel."
           }
         }
       }

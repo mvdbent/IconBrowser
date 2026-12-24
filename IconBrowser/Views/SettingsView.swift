@@ -23,7 +23,7 @@ struct SettingsView: View {
                 // At least one of the two stays on, otherwise you couldn't reach the app any more.
                 Toggle(isOn: $showDockIcon) {
                     Text("Show in Dock", comment: "Setting: show the app icon in the Dock.")
-                    Text("Turn off to use IconBrowser as a menu bar app. You can still open the main window from the menu bar panel.", comment: "Explanation below the Show in Dock setting.")
+                    Text("Turn off to use Icon Browser as a menu bar app. You can still open the main window from the menu bar panel.", comment: "Explanation below the Show in Dock setting.")
                 }
                 .disabled(showDockIcon && !showMenuBarIcon)
 
@@ -71,7 +71,7 @@ struct SettingsView: View {
                 try service.unregister()
             }
             if service.status == .requiresApproval {
-                loginMessage = String(localized: "Allow IconBrowser in System Settings → General → Login Items.", comment: "Shown when macOS needs approval before the app can open at login.")
+                loginMessage = String(localized: "Allow Icon Browser in System Settings → General → Login Items.", comment: "Shown when macOS needs approval before the app can open at login.")
                 SMAppService.openSystemSettingsLoginItems()
             } else {
                 loginMessage = nil

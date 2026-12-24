@@ -172,7 +172,7 @@ struct QuickSearchView: View {
                 Button {
                     onOpenMainWindow(query)
                 } label: {
-                    Text("Open IconBrowser", comment: "Button in the quick search panel that opens the main window.")
+                    Text("Open Icon Browser", comment: "Button in the quick search panel that opens the main window.")
                 }
                 .buttonStyle(.link)
             }
@@ -219,7 +219,7 @@ struct QuickSearchView: View {
         IconExport.copyLink(asset)
         confirmation = String(localized: "Link copied", comment: "Confirmation after copying an icon's link.")
         // The panel stays open (it floats while you work in other apps); the confirmation
-        // makes way for "Open IconBrowser" again after a moment.
+        // makes way for "Open Icon Browser" again after a moment.
         let shown = confirmation
         Task {
             try? await Task.sleep(for: .seconds(2))

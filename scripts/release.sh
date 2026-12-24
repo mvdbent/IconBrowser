@@ -24,7 +24,8 @@ cd "$ROOT_DIR"
 
 PROJECT="IconBrowser.xcodeproj"
 SCHEME="IconBrowser"
-APP_NAME="IconBrowser"
+APP_NAME="IconBrowser"          # used for archive and pkg file names (no spaces)
+APP_BUNDLE="Icon Browser.app"   # PRODUCT_NAME + .app
 TEAM_ID="65739Z4H95"
 PKG_IDENTIFIER="com.mvdbent.IconBrowser.pkg"
 INSTALLER_IDENTITY="${INSTALLER_IDENTITY:-Developer ID Installer: McTwo (${TEAM_ID})}"
@@ -33,7 +34,7 @@ NOTARY_PROFILE="${NOTARY_PROFILE:-IconBrowser-notary}"
 OUT_DIR="$ROOT_DIR/build/release"
 ARCHIVE_PATH="$OUT_DIR/$APP_NAME.xcarchive"
 EXPORT_PATH="$OUT_DIR/export"
-APP_PATH="$EXPORT_PATH/$APP_NAME.app"
+APP_PATH="$EXPORT_PATH/$APP_BUNDLE"
 
 log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
@@ -78,6 +79,10 @@ xcodebuild -exportArchive \
     -archivePath "$ARCHIVE_PATH" \
     -exportOptionsPlist "$ROOT_DIR/ExportOptions.plist" \
     -exportPath "$EXPORT_PATH"
+
+# iCloud Drive / File Provider (e.g. a synced ~/Documents) can attach Finder metadata
+# to the bundle. It is not part of the signature, but `codesign --strict` rejects it.
+xattr -cr "$APP_PATH"
 
 log "Verifying app signature"
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
