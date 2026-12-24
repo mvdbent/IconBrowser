@@ -80,7 +80,7 @@ struct FindIconsCommand: View {
 struct ContentView: View {
     /// Shared with the quick search panel; owned and loaded by `AppDelegate`.
     let catalog: IconCatalog
-    /// Requests from the quick search panel's "Open IconBrowser".
+    /// Requests from the quick search panel's "Open Icon Browser".
     let router: MainWindowRouter
     @State private var scope: BrowseScope? = .home
     @State private var query = ""
@@ -112,7 +112,7 @@ struct ContentView: View {
         .frame(minHeight: 560)
         // ⌘F (Edit → Search Icons) puts the cursor in the search field of the current screen.
         .focusedSceneValue(\.findIcons, FindIconsAction(perform: findIcons))
-        // "Open IconBrowser" in the quick search panel: continue its search here, or go Home.
+        // "Open Icon Browser" in the quick search panel: continue its search here, or go Home.
         // `initial` also handles a request that arrived before this window existed.
         .onChange(of: router.pendingRequest, initial: true) { _, request in
             guard let request else { return }

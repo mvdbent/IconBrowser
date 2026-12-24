@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon Browser"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon Browser"
+          }
+        }
+      }
+    },
     "CFBundleName" : {
       "comment" : "Bundle name",
       "extractionState" : "extracted_with_value",
@@ -8,13 +25,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "IconBrowser"
+            "value" : "Icon Browser"
           }
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "IconBrowser"
+            "state" : "translated",
+            "value" : "Icon Browser"
           }
         }
       }

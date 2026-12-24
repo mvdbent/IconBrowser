@@ -32,7 +32,7 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
         super.init()
 
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "square.grid.3x3.square", accessibilityDescription: "IconBrowser")
+            let image = NSImage(systemSymbolName: "square.grid.3x3.square", accessibilityDescription: "Icon Browser")
             image?.isTemplate = true
             button.image = image
             button.target = self
@@ -70,7 +70,7 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
     private func showStatusMenu() {
         let menu = NSMenu()
         let openItem = NSMenuItem(
-            title: String(localized: "Open IconBrowser", comment: "Button in the quick search panel that opens the main window."),
+            title: String(localized: "Open Icon Browser", comment: "Button in the quick search panel that opens the main window."),
             action: #selector(openMainWindowFromMenu), keyEquivalent: ""
         )
         let settingsItem = NSMenuItem(
@@ -78,7 +78,7 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
             action: #selector(openSettingsFromMenu), keyEquivalent: ","
         )
         let quitItem = NSMenuItem(
-            title: String(localized: "Quit IconBrowser", comment: "Menu bar icon menu item that quits the app."),
+            title: String(localized: "Quit Icon Browser", comment: "Menu bar icon menu item that quits the app."),
             action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
         )
         openItem.target = self

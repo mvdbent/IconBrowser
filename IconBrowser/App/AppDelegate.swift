@@ -4,7 +4,7 @@ import SwiftUI
 /// Owns what lives longer than a window: the icon catalog (loaded once at launch), the
 /// quick search panel with its menu bar icon and global shortcut, and the Settings window.
 /// The app keeps running when the main window is closed, so the panel stays available.
-/// Hands a request from the quick search panel ("Open IconBrowser") to the main window:
+/// Hands a request from the quick search panel ("Open Icon Browser") to the main window:
 /// show the panel's search there, or Home when the panel's search field was empty.
 @Observable
 final class MainWindowRouter {
