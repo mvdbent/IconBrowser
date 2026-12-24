@@ -1,0 +1,54 @@
+name: Setup Developer ID signing
+description: Creates a temporary keychain and imports the Developer ID Application and Installer certificates.
+
+inputs:
+  app-p12-base64:
+    description: Base64-encoded Developer ID Application .p12
+    required: true
+  installer-p12-base64:
+    description: Base64-encoded Developer ID Installer .p12
+    required: true
+  p12-password:
+    description: Password of the .p12 files
+    required: true
+  keychain-password:
+    description: Password for the temporary keychain
+    required: true
+
+outputs:
+  keychain-path:
+    description: Path to the temporary keychain
+    value: ${{ steps.keychain.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - id: keychain
+      shell: bash
+      env:
+        APP_P12_BASE64: ${{ inputs.app-p12-base64 }}
+        INSTALLER_P12_BASE64: ${{ inputs.installer-p12-base64 }}
+        P12_PASSWORD: ${{ inputs.p12-password }}
+        KEYCHAIN_PASSWORD: ${{ inputs.keychain-password }}
+      run: |
+        set -euo pipefail
+        KEYCHAIN_PATH="$RUNNER_TEMP/signing.keychain-db"
+        APP_P12="$RUNNER_TEMP/app.p12"
+        INSTALLER_P12="$RUNNER_TEMP/installer.p12"
+
+        echo "$APP_P12_BASE64" | base64 --decode > "$APP_P12"
+        echo "$INSTALLER_P12_BASE64" | base64 --decode > "$INSTALLER_P12"
+
+        security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+        security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+        security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+        security import "$APP_P12" -P "$P12_PASSWORD" -A -f pkcs12 -k "$KEYCHAIN_PATH"
+        security import "$INSTALLER_P12" -P "$P12_PASSWORD" -A -f pkcs12 -k "$KEYCHAIN_PATH"
+        security set-key-partition-list -S apple-tool:,apple:,codesign:,productbuild: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" > /dev/null
+
+        # Put the temporary keychain first in the search list so codesign/productbuild find it.
+        security list-keychains -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | tr -d '"')
+
+        rm -f "$APP_P12" "$INSTALLER_P12"
+        echo "path=$KEYCHAIN_PATH" >> "$GITHUB_OUTPUT"
