@@ -6,7 +6,7 @@ enum IconFormat: String, CaseIterable, Identifiable {
 }
 
 enum IconSource: String, CaseIterable, Identifiable {
-    case native, selfhst, lobehub, simpleIcons
+    case native, selfhst, lobehub, simpleIcons, sfSymbols
 
     var id: String { rawValue }
 
@@ -16,6 +16,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return "selfh.st"
         case .lobehub: return "LobeHub"
         case .simpleIcons: return "Simple Icons"
+        case .sfSymbols: return "SF Symbols"
         }
     }
 
@@ -26,6 +27,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return LocalizedStringResource("Icons for self-hosted apps", comment: "Description of the selfh.st icon source on the start screen.")
         case .lobehub: return LocalizedStringResource("Logos of AI services and models", comment: "Description of the LobeHub icon source on the start screen.")
         case .simpleIcons: return LocalizedStringResource("Brand logos as SVG", comment: "Description of the Simple Icons source on the start screen.")
+        case .sfSymbols: return LocalizedStringResource("Symbols built into macOS", comment: "Description of the SF Symbols source on the start screen.")
         }
     }
 
@@ -38,7 +40,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         switch self {
         case .native, .selfhst: return "Light"
         case .lobehub: return "Dark"
-        case .simpleIcons: return nil
+        case .simpleIcons, .sfSymbols: return nil
         }
     }
 
@@ -48,6 +50,18 @@ enum IconSource: String, CaseIterable, Identifiable {
         self == .simpleIcons
     }
 
+    /// SF Symbols come from macOS itself: drawn with `Image(systemName:)` and copied by name,
+    /// without files or links.
+    var isSystemSymbols: Bool {
+        self == .sfSymbols
+    }
+
+    /// The logo collections. SF Symbols are left out of "All Icons" and the category list so
+    /// those stay about logos; they're still found when searching.
+    var isLogoCollection: Bool {
+        !isSystemSymbols
+    }
+
     /// The public website of the collection, where people can browse it and read how to use it.
     var websiteURL: URL? {
         switch self {
@@ -55,6 +69,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return URL(string: "https://selfh.st/icons")
         case .lobehub: return URL(string: "https://lobehub.com/icons")
         case .simpleIcons: return URL(string: "https://simpleicons.org")
+        case .sfSymbols: return URL(string: "https://developer.apple.com/sf-symbols/")
         }
     }
 
@@ -65,6 +80,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return URL(string: "https://github.com/selfhst/icons")
         case .lobehub: return URL(string: "https://github.com/lobehub/lobe-icons")
         case .simpleIcons: return URL(string: "https://github.com/simple-icons/simple-icons")
+        case .sfSymbols: return nil
         }
     }
 
@@ -76,6 +92,50 @@ enum BrowseScope: Hashable {
     case all
     case source(IconSource)
     case category(String)
+    /// An SF Symbols category, e.g. "weather" (see `SFSymbolCategory`).
+    case symbolCategory(String)
+}
+
+/// The SF Symbols categories, as in Apple's SF Symbols app. The keys and their icons come from
+/// macOS (CoreGlyphs `categories.plist`); the names are the app's own, so they can be translated.
+enum SFSymbolCategory {
+    /// Display name for a category key. Unknown keys (from a newer macOS) get a readable fallback.
+    static func displayName(for key: String) -> String {
+        switch key {
+        case "whatsnew": return String(localized: "What’s New", comment: "SF Symbols category: symbols added in the latest release.")
+        case "draw": return String(localized: "Draw", comment: "SF Symbols category: symbols that support the Draw animation.")
+        case "variable": return String(localized: "Variable", comment: "SF Symbols category: symbols with a variable value, e.g. signal bars.")
+        case "multicolor": return String(localized: "Multicolor", comment: "SF Symbols category: symbols with their own colours.")
+        case "communication": return String(localized: "Communication", comment: "SF Symbols category.")
+        case "weather": return String(localized: "Weather", comment: "SF Symbols category.")
+        case "maps": return String(localized: "Maps", comment: "SF Symbols category.")
+        case "objectsandtools": return String(localized: "Objects & Tools", comment: "SF Symbols category.")
+        case "devices": return String(localized: "Devices", comment: "SF Symbols category.")
+        case "cameraandphotos": return String(localized: "Camera & Photos", comment: "SF Symbols category.")
+        case "gaming": return String(localized: "Gaming", comment: "SF Symbols category.")
+        case "connectivity": return String(localized: "Connectivity", comment: "SF Symbols category.")
+        case "transportation": return String(localized: "Transportation", comment: "SF Symbols category.")
+        case "automotive": return String(localized: "Automotive", comment: "SF Symbols category.")
+        case "accessibility": return String(localized: "Accessibility", comment: "SF Symbols category.")
+        case "privacyandsecurity": return String(localized: "Privacy & Security", comment: "SF Symbols category.")
+        case "human": return String(localized: "Human", comment: "SF Symbols category: people and body parts.")
+        case "home": return String(localized: "sfsymbols.category.home", defaultValue: "Home", comment: "SF Symbols category: house and home automation (not the start screen).")
+        case "fitness": return String(localized: "Fitness", comment: "SF Symbols category.")
+        case "nature": return String(localized: "Nature", comment: "SF Symbols category.")
+        case "editing": return String(localized: "Editing", comment: "SF Symbols category.")
+        case "textformatting": return String(localized: "Text Formatting", comment: "SF Symbols category.")
+        case "media": return String(localized: "Media", comment: "SF Symbols category.")
+        case "keyboard": return String(localized: "Keyboard", comment: "SF Symbols category.")
+        case "commerce": return String(localized: "Commerce", comment: "SF Symbols category.")
+        case "time": return String(localized: "Time", comment: "SF Symbols category.")
+        case "health": return String(localized: "Health", comment: "SF Symbols category.")
+        case "shapes": return String(localized: "Shapes", comment: "SF Symbols category.")
+        case "arrows": return String(localized: "Arrows", comment: "SF Symbols category.")
+        case "indices": return String(localized: "Indices", comment: "SF Symbols category: letters and numbers in shapes.")
+        case "math": return String(localized: "Math", comment: "SF Symbols category.")
+        default: return key.prefix(1).uppercased() + key.dropFirst()
+        }
+    }
 }
 
 struct IconAsset: Hashable {
@@ -92,6 +152,45 @@ struct IconEntry: Identifiable, Hashable {
     let aliases: [String]
     let categories: [String]
     let assets: [IconAsset]
+    /// SF Symbols only: the first version of each platform that has the symbol,
+    /// e.g. ["macOS": "13.0", "iOS": "16.0", …].
+    var platformAvailability: [String: String] = [:]
+    /// SF Symbols only: default position, grouped by Apple's category order (see the loader).
+    var sortIndex: Int? = nil
+    /// SF Symbols only: Apple's usage restriction, e.g. that a symbol may only refer to AirPlay.
+    var usageNote: String? = nil
+
+    /// For SF Symbols, `name` is the symbol name used with `Image(systemName:)`.
+    var isSystemSymbol: Bool { source.isSystemSymbols }
+
+    /// SF Symbols: ["macOS 13", "iOS 16", "watchOS 9", "tvOS 16", "visionOS 1"].
+    var availabilityEntries: [String] {
+        ["macOS", "iOS", "watchOS", "tvOS", "visionOS"].compactMap { platform -> String? in
+            guard let version = platformAvailability[platform] else { return nil }
+            // "13.0" → "13", "10.15" stays.
+            let short = version.hasSuffix(".0") ? String(version.dropLast(2)) : version
+            return "\(platform) \(short)"
+        }
+    }
+
+    /// SF Symbols: "macOS 13 · iOS 16 · watchOS 9 · tvOS 16 · visionOS 1".
+    var availabilityText: String? {
+        let entries = availabilityEntries
+        return entries.isEmpty ? nil : entries.joined(separator: " · ")
+    }
+
+    /// SF Symbols that have their own colours (Apple's "Multicolor" category).
+    var supportsMulticolor: Bool { isSystemSymbol && categories.contains("multicolor") }
+
+    /// Default order of SF Symbols (grouped by category); names without a position go last.
+    static func symbolOrder(_ a: IconEntry, _ b: IconEntry) -> Bool {
+        switch (a.sortIndex, b.sortIndex) {
+        case let (x?, y?): return x < y
+        case (.some, nil): return true
+        case (nil, .some): return false
+        case (nil, nil): return a.name < b.name
+        }
+    }
 
     private var rasterAssets: [IconAsset] {
         assets.filter { $0.format != .svg }
@@ -181,7 +280,11 @@ struct IconEntry: Identifiable, Hashable {
 
     /// Thumbnail of the variant for the current appearance, preferring raster formats over SVG.
     func thumbnailURL(darkMode: Bool, standardTone: IconTone?) -> URL? {
-        let label = defaultVariantLabel(darkMode: darkMode, standardTone: standardTone)
+        thumbnailURL(label: defaultVariantLabel(darkMode: darkMode, standardTone: standardTone))
+    }
+
+    /// Thumbnail of a variant, preferring raster formats (faster to decode) over SVG.
+    func thumbnailURL(label: String) -> URL? {
         if let raster = rasterAssets.first(where: { $0.label == label }) { return raster.url }
         if let any = assets.first(where: { $0.label == label }) { return any.url }
         return rasterAssets.first?.url ?? assets.first?.url

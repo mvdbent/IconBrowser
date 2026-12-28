@@ -87,15 +87,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// scene) so it can also be opened from the quick search panel, which isn't part of a scene.
     func showSettings() {
         if settingsWindow == nil {
-            let controller = NSHostingController(rootView: SettingsView(updater: updater) { [weak self] in
+            let controller = SettingsTabs.makeController(updater: updater) { [weak self] in
                 self?.applyPreferences()
-            })
+            }
             let window = NSWindow(contentViewController: controller)
+            // The toolbar tabs set the title to the selected tab's name, like other Mac apps.
             window.title = String(localized: "Settings", comment: "Title of the Settings window.")
             window.styleMask = [.titled, .closable]
+            window.toolbarStyle = .preference
             window.isReleasedWhenClosed = false
             window.center()
             settingsWindow = window
+        }
+        // Always opens on General, also when the window was open before on another tab.
+        if let tabs = settingsWindow?.contentViewController as? NSTabViewController, !(settingsWindow?.isVisible ?? false) {
+            tabs.selectedTabViewItemIndex = 0
         }
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)

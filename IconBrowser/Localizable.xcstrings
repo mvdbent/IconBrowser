@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "%@ icons %lld" : {
       "comment" : "Number of icons. The first variable is the formatted count and is the only one displayed; the second is the same count as a number, used only to select the plural form.",
       "localizations" : {
@@ -62,13 +65,54 @@
         }
       }
     },
-    "%@ icons and logos from %lld sources." : {
-      "comment" : "Subtitle on the start screen. The first variable is the formatted total number of icons; the second is the number of icon sources.",
+    "%@ icons and logos and %@ SF Symbols from %lld sources." : {
+      "comment" : "Subtitle on the start screen. The first variable is the formatted number of logos, the second the number of SF Symbols, the third the number of sources.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ icons and logos from %2$lld sources."
+            "value" : "%1$@ icons and logos and %2$@ SF Symbols from %3$lld sources."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ iconen en logo’s en %2$@ SF Symbols uit %3$lld bronnen."
+          }
+        }
+      }
+    },
+    "%@ icons and logos from %lld online sources, plus %@ SF Symbols available on this Mac." : {
+      "comment" : "Subtitle on the start screen. The first variable is the formatted number of logos, the second the number of online sources, the third the number of SF Symbols this Mac's macOS version has.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ icons and logos from %2$lld online sources, plus %3$@ SF Symbols available on this Mac."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ iconen en logo’s uit %2$lld online bronnen, plus %3$@ SF Symbols die op deze Mac beschikbaar zijn."
+          }
+        }
+      }
+    },
+    "%@ icons and logos from %lld online sources." : {
+      "comment" : "Subtitle on the start screen when SF Symbols aren't available. The first variable is the formatted number of logos, the second the number of online sources.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ icons and logos from %2$lld online sources."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ iconen en logo’s uit %2$lld online bronnen."
           }
         }
       }
@@ -90,6 +134,39 @@
         }
       }
     },
+    "Accent" : {
+      "comment" : "Label of the accent colour picker for the SF Symbol preview in the detail sheet.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accent"
+          }
+        }
+      }
+    },
+    "Accessibility" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegankelijkheid"
+          }
+        }
+      }
+    },
+    "Aliases:" : {
+      "comment" : "Detail sheet of a logo: label before other names the icon is known by.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aliassen:"
+          }
+        }
+      }
+    },
     "All Icons" : {
       "comment" : "Sidebar item and window title showing every icon.",
       "localizations" : {
@@ -101,6 +178,17 @@
         }
       }
     },
+    "All SF Symbols" : {
+      "comment" : "Sidebar item and window title showing every SF Symbol.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle SF Symbols"
+          }
+        }
+      }
+    },
     "Allow Icon Browser in System Settings → General → Login Items." : {
       "comment" : "Shown when macOS needs approval before the app can open at login.",
       "localizations" : {
@@ -108,6 +196,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sta Icon Browser toe in Systeeminstellingen → Algemeen → Inlogonderdelen."
+          }
+        }
+      }
+    },
+    "App Icon" : {
+      "comment" : "Settings section header for where the app's icon appears (Dock, menu bar).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-symbool"
           }
         }
       }
@@ -134,6 +233,39 @@
         }
       }
     },
+    "Arrows" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pijlen"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "comment" : "Logo variant choice: standard, or the dark-mode variant for dark logos in dark mode.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Automatic Updates" : {
+      "comment" : "Settings section header for the automatic update options.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatische updates"
+          }
+        }
+      }
+    },
     "Automatically Check for Updates" : {
       "comment" : "Setting: check GitHub for a newer version on launch and once a day.",
       "localizations" : {
@@ -156,6 +288,52 @@
         }
       }
     },
+    "Automotive" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "Available Since" : {
+      "comment" : "Detail sheet of an SF Symbol: header above the first OS versions that have the symbol.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschikbaar sinds"
+          }
+        }
+      }
+    },
+    "Available since %@" : {
+      "comment" : "Detail sheet of an SF Symbol: the first macOS version that has it. The variable is e.g. macOS 13.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschikbaar sinds %@"
+          }
+        }
+      }
+    },
+    "Available Since:" : {
+      "comment" : "Detail sheet of an SF Symbol: label before the first OS versions that have the symbol.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschikbaar sinds:"
+          }
+        }
+      }
+    },
     "Back" : {
       "comment" : "Toolbar button that returns to the previously shown screen.",
       "localizations" : {
@@ -163,6 +341,39 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Vorige"
+          }
+        }
+      }
+    },
+    "Black" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwart"
+          }
+        }
+      }
+    },
+    "Blue" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blauw"
+          }
+        }
+      }
+    },
+    "Bold" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vet"
           }
         }
       }
@@ -178,6 +389,17 @@
         }
       }
     },
+    "Brown" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruin"
+          }
+        }
+      }
+    },
     "Browse All Icons" : {
       "comment" : "Prominent button on the start screen that opens the full icon list.",
       "localizations" : {
@@ -185,6 +407,39 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Blader door alle iconen"
+          }
+        }
+      }
+    },
+    "Browse All SF Symbols" : {
+      "comment" : "Button on the start screen that opens the list of all SF Symbols.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blader door alle SF Symbols"
+          }
+        }
+      }
+    },
+    "Camera & Photos" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera en foto’s"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Button that closes Copy Image As without copying.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleer"
           }
         }
       }
@@ -244,13 +499,80 @@
         }
       }
     },
+    "Color" : {
+      "comment" : "Label of the colour picker for the SF Symbol preview in the detail sheet.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleur"
+          }
+        }
+      }
+    },
+    "Commerce" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handel"
+          }
+        }
+      }
+    },
+    "Communication" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communicatie"
+          }
+        }
+      }
+    },
+    "Connectivity" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectiviteit"
+          }
+        }
+      }
+    },
     "Copy" : {
-      "comment" : "Button that copies the icon image and its link.",
+      "comment" : "Button that copies an SF Symbol's name and image.\nButton that copies the icon image and its link.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kopieer"
+          }
+        }
+      }
+    },
+    "Copy As" : {
+      "comment" : "Label of the file format picker in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer als"
+          }
+        }
+      }
+    },
+    "Copy As:" : {
+      "comment" : "Label of the file format picker in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer als:"
           }
         }
       }
@@ -267,12 +589,23 @@
       }
     },
     "Copy Image" : {
-      "comment" : "Context menu item that copies the icon image and its link.",
+      "comment" : "Button and menu item that copies an SF Symbol as an image (PNG or SVG).\nContext menu item that copies the icon image and its link.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Kopieer afbeelding"
+          }
+        }
+      }
+    },
+    "Copy Image As…" : {
+      "comment" : "Menu item that opens the options for copying an SF Symbol as PNG or SVG.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer afbeelding als…"
           }
         }
       }
@@ -299,6 +632,29 @@
         }
       }
     },
+    "Copy Name" : {
+      "comment" : "Menu item and button that copies an SF Symbol's name, e.g. speaker.plus.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer naam"
+          }
+        }
+      }
+    },
+    "Copy SF Symbols" : {
+      "comment" : "Settings → Rendering: section header for the Copy Image options of SF Symbols.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SF Symbols kopiëren"
+          }
+        }
+      }
+    },
     "Couldn’t change Open at Login: %@" : {
       "comment" : "Error when turning Open at Login on or off. The variable is the system error message.",
       "localizations" : {
@@ -310,6 +666,17 @@
         }
       }
     },
+    "Couldn’t copy the image" : {
+      "comment" : "Error when an SF Symbol couldn't be rendered for copying.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan de afbeelding niet kopiëren"
+          }
+        }
+      }
+    },
     "Couldn’t Load Icons" : {
       "comment" : "Title shown when no icon source could be loaded.",
       "localizations" : {
@@ -317,6 +684,50 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kon geen iconen laden"
+          }
+        }
+      }
+    },
+    "Couldn’t save the image" : {
+      "comment" : "Error when an SF Symbol couldn't be rendered or written to a file.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan de afbeelding niet opslaan"
+          }
+        }
+      }
+    },
+    "Current Version" : {
+      "comment" : "Settings section header for the running version and the Check for Updates button.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige versie"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "comment" : "SF Symbol preview colour: pick any colour with the colour picker.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aangepast"
+          }
+        }
+      }
+    },
+    "Cyan" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cyaan"
           }
         }
       }
@@ -354,6 +765,39 @@
         }
       }
     },
+    "Devices" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparaten"
+          }
+        }
+      }
+    },
+    "Draw" : {
+      "comment" : "SF Symbols category: symbols that support the Draw animation.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekenen"
+          }
+        }
+      }
+    },
+    "Editing" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewerken"
+          }
+        }
+      }
+    },
     "File format of the copied link" : {
       "comment" : "Tooltip of the PNG/SVG choice in the quick search panel.",
       "localizations" : {
@@ -368,6 +812,17 @@
     "Find the right icon" : {
       "comment" : "Large headline on the start screen."
     },
+    "Fitness" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fitness"
+          }
+        }
+      }
+    },
     "Format" : {
       "comment" : "Label of the PNG/SVG choice in the quick search panel.\nLabel of the picker that chooses the file format (SVG, PNG, WebP).",
       "localizations" : {
@@ -375,6 +830,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Formaat"
+          }
+        }
+      }
+    },
+    "Format:" : {
+      "comment" : "Label of the file format picker below the save panel of an SF Symbol.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formaat:"
           }
         }
       }
@@ -390,6 +856,83 @@
         }
       }
     },
+    "Gaming" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Games"
+          }
+        }
+      }
+    },
+    "General" : {
+      "comment" : "Settings tab with the Dock, menu bar and login options.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algemeen"
+          }
+        }
+      }
+    },
+    "Gray" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grijs"
+          }
+        }
+      }
+    },
+    "Green" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groen"
+          }
+        }
+      }
+    },
+    "Health" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gezondheid"
+          }
+        }
+      }
+    },
+    "Heavy" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwaar"
+          }
+        }
+      }
+    },
+    "Hierarchical" : {
+      "comment" : "SF Symbol rendering mode: one colour in several opacities.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiërarchisch"
+          }
+        }
+      }
+    },
     "Home" : {
       "comment" : "Sidebar item and window title for the start screen.",
       "localizations" : {
@@ -397,6 +940,39 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Home"
+          }
+        }
+      }
+    },
+    "Human" : {
+      "comment" : "SF Symbols category: people and body parts.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensen"
+          }
+        }
+      }
+    },
+    "Icon Size" : {
+      "comment" : "Label and tooltip of the slider in the overview's bottom bar that makes the icons bigger or smaller.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icoongrootte"
+          }
+        }
+      }
+    },
+    "Icons" : {
+      "comment" : "Settings → Rendering: section header for the logo collections.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iconen"
           }
         }
       }
@@ -423,6 +999,17 @@
         }
       }
     },
+    "Image copied as %@" : {
+      "comment" : "Confirmation after copying an SF Symbol as an image. The variable is PNG or SVG.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afbeelding gekopieerd als %@"
+          }
+        }
+      }
+    },
     "Image couldn’t be loaded" : {
       "comment" : "Accessibility label of the warning shown when an icon image fails to load.",
       "localizations" : {
@@ -430,6 +1017,50 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Afbeelding kon niet worden geladen"
+          }
+        }
+      }
+    },
+    "Indices" : {
+      "comment" : "SF Symbols category: letters and numbers in shapes.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indices"
+          }
+        }
+      }
+    },
+    "Indigo" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indigo"
+          }
+        }
+      }
+    },
+    "Keyboard" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toetsenbord"
+          }
+        }
+      }
+    },
+    "Large" : {
+      "comment" : "SF Symbol scale in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groot"
           }
         }
       }
@@ -456,6 +1087,17 @@
         }
       }
     },
+    "Light and Dark mean different things per source; logos without that variant show their standard version." : {
+      "comment" : "Tooltip of the logo variant setting.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licht en Donker betekenen per bron iets anders; logo’s zonder die variant tonen hun standaardversie."
+          }
+        }
+      }
+    },
     "Light Mode" : {
       "comment" : "Appearance option: always use light mode.",
       "localizations" : {
@@ -477,6 +1119,9 @@
           }
         }
       }
+    },
+    "link and image copied (%@)" : {
+      "comment" : "Confirmation after copying an icon link and image. The variable is the format (SVG, PNG, or WEBP)."
     },
     "Link copied" : {
       "comment" : "Confirmation after copying an icon's link.",
@@ -533,6 +1178,130 @@
         }
       }
     },
+    "Maps" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaarten"
+          }
+        }
+      }
+    },
+    "Math" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiskunde"
+          }
+        }
+      }
+    },
+    "Media" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
+          }
+        }
+      }
+    },
+    "Mint" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mint"
+          }
+        }
+      }
+    },
+    "Monochrome" : {
+      "comment" : "SF Symbol rendering mode: one colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monochroom"
+          }
+        }
+      }
+    },
+    "More Options" : {
+      "comment" : "Tooltip and accessibility label of the chevron button next to Copy Name with Copy Image, Copy Image As and Save Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer opties"
+          }
+        }
+      }
+    },
+    "Multicolor" : {
+      "comment" : "SF Symbol rendering mode: the symbol's own colours.\nSF Symbols category: symbols with their own colours.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meerkleurig"
+          }
+        }
+      }
+    },
+    "Name and image copied (%@)" : {
+      "comment" : "Confirmation after Copy of an SF Symbol: its name as text and the symbol as an image. The variable is PNG or SVG."
+    },
+    "Name and image copied as %@" : {
+      "comment" : "Confirmation after Copy Name of an SF Symbol: its name as text and the symbol as an image. The variable is PNG or SVG.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam en afbeelding gekopieerd als %@"
+          }
+        }
+      }
+    },
+    "Name copied" : {
+      "comment" : "Confirmation after copying an SF Symbol's name.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam gekopieerd"
+          }
+        }
+      }
+    },
+    "Nature" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natuur"
+          }
+        }
+      }
+    },
     "No Icons" : {
       "comment" : "Title shown when a source or category contains no icons.",
       "localizations" : {
@@ -562,6 +1331,39 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Geen afbeelding beschikbaar"
+          }
+        }
+      }
+    },
+    "None" : {
+      "comment" : "SF Symbol preview colour: no colour (invisible).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen"
+          }
+        }
+      }
+    },
+    "Objects & Tools" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objecten en gereedschap"
+          }
+        }
+      }
+    },
+    "Opacity" : {
+      "comment" : "Accessibility label of the opacity field of an SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dekking"
           }
         }
       }
@@ -621,6 +1423,83 @@
         }
       }
     },
+    "Orange" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oranje"
+          }
+        }
+      }
+    },
+    "Palette" : {
+      "comment" : "SF Symbol rendering mode: two or three chosen colours.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palet"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roze"
+          }
+        }
+      }
+    },
+    "Pixel Scale" : {
+      "comment" : "Label of the pixel scale field in Copy Image As (1 = 1 pixel per point, 2 = Retina).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixelschaal"
+          }
+        }
+      }
+    },
+    "Pixel Scale:" : {
+      "comment" : "Label of the pixel scale field in Copy Image As (1 = 1 pixel per point, 2 = Retina).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixelschaal:"
+          }
+        }
+      }
+    },
+    "Point Size" : {
+      "comment" : "Label of the point size field in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntgrootte"
+          }
+        }
+      }
+    },
+    "Point Size:" : {
+      "comment" : "Label of the point size field in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntgrootte:"
+          }
+        }
+      }
+    },
     "Preview of %@, variant %@" : {
       "comment" : "Accessibility label of the large icon preview. The first variable is the icon name, the second the variant name (Standard, Light or Dark).",
       "localizations" : {
@@ -638,6 +1517,50 @@
         }
       }
     },
+    "Primary" : {
+      "comment" : "Label of the primary colour picker for the SF Symbol preview in the detail sheet.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primair"
+          }
+        }
+      }
+    },
+    "Privacy & Security" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy en beveiliging"
+          }
+        }
+      }
+    },
+    "Purple" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paars"
+          }
+        }
+      }
+    },
+    "Quaternary" : {
+      "comment" : "SF Symbol preview colour: the quaternary label colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quaternair"
+          }
+        }
+      }
+    },
     "Quit Icon Browser" : {
       "comment" : "Menu bar icon menu item that quits the app.",
       "localizations" : {
@@ -645,6 +1568,61 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Stop Icon Browser"
+          }
+        }
+      }
+    },
+    "Red" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rood"
+          }
+        }
+      }
+    },
+    "Regular" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normaal"
+          }
+        }
+      }
+    },
+    "Rendering" : {
+      "comment" : "Label of the SF Symbol rendering mode picker in the detail sheet.\nSettings tab with the default variant and format of icons and the default style and copy options of SF Symbols.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergave"
+          }
+        }
+      }
+    },
+    "Rendering mode, weight and colours of the SF Symbols" : {
+      "comment" : "Tooltip of the toolbar button that styles all SF Symbols in the grid.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergave, gewicht en kleuren van de SF Symbols"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel"
           }
         }
       }
@@ -682,6 +1660,17 @@
         }
       }
     },
+    "Save Image As…" : {
+      "comment" : "Menu item that saves an SF Symbol to a PNG or SVG file.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afbeelding opslaan als…"
+          }
+        }
+      }
+    },
     "Saved" : {
       "comment" : "Confirmation after saving an icon to a file.",
       "localizations" : {
@@ -693,13 +1682,36 @@
         }
       }
     },
+    "Saved as %@" : {
+      "comment" : "Confirmation after saving an SF Symbol to a file. The variable is PNG or SVG.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opgeslagen als %@"
+          }
+        }
+      }
+    },
     "Search %@ logos and copy a link." : {
       "comment" : "Hint in the empty quick search panel. The variable is the formatted number of icons.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Zoek in %@ logo’s en kopieer een link."
+          }
+        }
+      }
+    },
+    "Search %@ logos and SF Symbols, and copy a link or name." : {
+      "comment" : "Hint in the empty quick search panel. The variable is the formatted number of logos and symbols.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek in %@ logo’s en SF Symbols, en kopieer een link of naam."
           }
         }
       }
@@ -759,6 +1771,28 @@
         }
       }
     },
+    "Secondary" : {
+      "comment" : "SF Symbol preview colour: the secondary label colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secundair"
+          }
+        }
+      }
+    },
+    "Semibold" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halfvet"
+          }
+        }
+      }
+    },
     "Settings" : {
       "comment" : "Title of the Settings window.",
       "localizations" : {
@@ -777,6 +1811,111 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Instellingen…"
+          }
+        }
+      }
+    },
+    "SF Symbol Categories" : {
+      "comment" : "Collapsible sidebar section header listing the SF Symbols categories.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SF Symbol-categorieën"
+          }
+        }
+      }
+    },
+    "SF Symbols" : {
+      "comment" : "Settings tab with the default rendering mode, weight and colours of SF Symbols.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SF Symbols"
+          }
+        }
+      }
+    },
+    "sfsymbols.category.home" : {
+      "comment" : "SF Symbols category: house and home automation (not the start screen).",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Home"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woning"
+          }
+        }
+      }
+    },
+    "sfsymbols.scale.medium" : {
+      "comment" : "SF Symbol scale in Copy Image As (not the weight Medium).",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Medium"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middel"
+          }
+        }
+      }
+    },
+    "sfsymbols.weight.black" : {
+      "comment" : "SF Symbol weight (not the colour black).",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Black"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra zwaar"
+          }
+        }
+      }
+    },
+    "sfsymbols.weight.light" : {
+      "comment" : "SF Symbol weight (not the light variant of a logo).",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Light"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licht"
+          }
+        }
+      }
+    },
+    "Shapes" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vormen"
           }
         }
       }
@@ -847,6 +1986,17 @@
         }
       }
     },
+    "Small" : {
+      "comment" : "SF Symbol scale in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klein"
+          }
+        }
+      }
+    },
     "Some sources unavailable" : {
       "comment" : "Footer warning that one or more icon sources failed to load.",
       "localizations" : {
@@ -880,6 +2030,117 @@
         }
       }
     },
+    "Startup" : {
+      "comment" : "Settings section header for the Open at Login option.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opstarten"
+          }
+        }
+      }
+    },
+    "Symbol Scale" : {
+      "comment" : "Label of the symbol scale picker in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symboolschaal"
+          }
+        }
+      }
+    },
+    "Symbol Scale:" : {
+      "comment" : "Label of the symbol scale picker in Copy Image As.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symboolschaal:"
+          }
+        }
+      }
+    },
+    "Symbol Style" : {
+      "comment" : "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symboolstijl"
+          }
+        }
+      }
+    },
+    "Symbols built into macOS" : {
+      "comment" : "Description of the SF Symbols source on the start screen.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbolen die in macOS zitten"
+          }
+        }
+      }
+    },
+    "Tags" : {
+      "comment" : "Detail sheet of an SF Symbol: header above its SF Symbols categories.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tags"
+          }
+        }
+      }
+    },
+    "Tags:" : {
+      "comment" : "Detail sheet of an SF Symbol: label before its SF Symbols categories.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tags:"
+          }
+        }
+      }
+    },
+    "Teal" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groenblauw"
+          }
+        }
+      }
+    },
+    "Tertiary" : {
+      "comment" : "SF Symbol preview colour: the tertiary label colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tertiair"
+          }
+        }
+      }
+    },
+    "Text Formatting" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekstopmaak"
+          }
+        }
+      }
+    },
     "The collection from dashboardicons.com" : {
       "comment" : "Description of the Dashboard Icons source on the start screen.",
       "localizations" : {
@@ -887,6 +2148,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "De collectie van dashboardicons.com"
+          }
+        }
+      }
+    },
+    "The colour of the symbol; in Palette the main colour, in Multicolor the parts that follow the accent colour." : {
+      "comment" : "Tooltip of the colour picker for the SF Symbol preview.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kleur van het symbool; bij Palet de hoofdkleur, bij Meerkleurig de delen die de accentkleur volgen."
           }
         }
       }
@@ -913,6 +2186,72 @@
         }
       }
     },
+    "The second colour in Palette, and the parts of a Multicolor symbol that follow the accent colour." : {
+      "comment" : "Tooltip of the accent colour picker for the SF Symbol preview.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tweede kleur bij Palet, en de delen van een meerkleurig symbool die de accentkleur volgen."
+          }
+        }
+      }
+    },
+    "The symbol’s colour in Monochrome and Hierarchical, and the first colour in Palette." : {
+      "comment" : "Tooltip of the primary colour picker for the SF Symbol preview.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kleur van het symbool bij Monochroom en Hiërarchisch, en de eerste kleur bij Palet."
+          }
+        }
+      }
+    },
+    "The system’s symbol list (%@) couldn’t be read." : {
+      "comment" : "Load error of the SF Symbols source. The variable is a file name.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De symboollijst van het systeem (%@) kon niet worden gelezen."
+          }
+        }
+      }
+    },
+    "Thin" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dun"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tijd"
+          }
+        }
+      }
+    },
+    "Transportation" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervoer"
+          }
+        }
+      }
+    },
     "Try Again" : {
       "comment" : "Button that retries loading the icon sources.",
       "localizations" : {
@@ -935,6 +2274,17 @@
         }
       }
     },
+    "Ultralight" : {
+      "comment" : "SF Symbol weight.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultradun"
+          }
+        }
+      }
+    },
     "Unavailable" : {
       "comment" : "Status on a source card when that source failed to load.",
       "localizations" : {
@@ -947,12 +2297,23 @@
       }
     },
     "Updates" : {
-      "comment" : "Header of the update settings.",
+      "comment" : "Settings tab with the automatic update options.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Usage Restricted" : {
+      "comment" : "Header of Apple's usage restriction for an SF Symbol in the detail sheet.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik beperkt"
           }
         }
       }
@@ -968,6 +2329,110 @@
         }
       }
     },
+    "Used by Copy Image; Copy Image As… changes the same settings." : {
+      "comment" : "Footer below the SF Symbols copy settings.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt door Kopieer afbeelding; Kopieer afbeelding als… wijzigt dezelfde instellingen."
+          }
+        }
+      }
+    },
+    "Used for Copy and Save As; logos without this format use the closest one." : {
+      "comment" : "Tooltip of the logo format setting.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt bij Kopieer en Opslaan als; logo’s zonder dit formaat gebruiken het dichtstbijzijnde."
+          }
+        }
+      }
+    },
+    "Used for grids, search results and the quick search panel. In the SF Symbols overviews, the paint palette button in the toolbar changes the style for that grid." : {
+      "comment" : "Explanation below the Rendering settings.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt in overzichten, zoekresultaten en het snelzoekpaneel. In de SF Symbols-overzichten pas je de stijl voor dat overzicht aan met de palet-knop in de werkbalk."
+          }
+        }
+      }
+    },
+    "Used for grids, search results and the quick search panel. The paint palette button in the toolbar changes them for one grid." : {
+      "comment" : "Explanation below the Rendering settings.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt in overzichten, zoekresultaten en het snelzoekpaneel. Met de palet-knop in de werkbalk pas je ze aan voor één overzicht."
+          }
+        }
+      }
+    },
+    "Used for search results, the quick search panel and the SF Symbols overviews. Copying always copies just the name." : {
+      "comment" : "Explanation below the SF Symbols settings.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt gebruikt voor zoekresultaten, het snelzoekpaneel en de SF Symbols-overzichten. Kopiëren kopieert altijd alleen de naam."
+          }
+        }
+      }
+    },
+    "Value" : {
+      "comment" : "Label of the slider that sets an SF Symbol's variable value, e.g. how many signal bars are filled.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarde"
+          }
+        }
+      }
+    },
+    "Variable" : {
+      "comment" : "SF Symbols category: symbols with a variable value, e.g. signal bars.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variabel"
+          }
+        }
+      }
+    },
+    "Variable value: %@" : {
+      "comment" : "Tooltip of the variable value slider. The variable is a percentage.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variabele waarde: %@"
+          }
+        }
+      }
+    },
+    "Variant" : {
+      "comment" : "Detail sheet of a logo: label of the Standard/Light/Dark variant choice.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variant"
+          }
+        }
+      }
+    },
     "Variant %@" : {
       "comment" : "Accessibility label of a variant thumbnail. The variable is the variant name (Standard, Light or Dark).",
       "localizations" : {
@@ -979,8 +2444,21 @@
         }
       }
     },
+    "Variant and format of the icons" : {
+      "comment" : "Tooltip of the toolbar button that sets the variant and format of all logos in the grid.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variant en formaat van de iconen"
+          }
+        }
+      }
+    },
     "Variants" : {
       "comment" : "Header above the light/dark/standard variant thumbnails of an icon.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1012,6 +2490,39 @@
         }
       }
     },
+    "Weather" : {
+      "comment" : "SF Symbols category.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weer"
+          }
+        }
+      }
+    },
+    "Weight" : {
+      "comment" : "Label of the SF Symbol weight picker in the detail sheet.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewicht"
+          }
+        }
+      }
+    },
+    "What’s New" : {
+      "comment" : "SF Symbols category: symbols added in the latest release.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuw"
+          }
+        }
+      }
+    },
     "When off, you’re asked before an update is downloaded and before the app restarts." : {
       "comment" : "Explanation below the Automatically Install Updates setting.",
       "localizations" : {
@@ -1019,6 +2530,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als dit uit staat, wordt je eerst gevraagd voordat een update wordt gedownload en voordat de app opnieuw opstart."
+          }
+        }
+      }
+    },
+    "White" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wit"
+          }
+        }
+      }
+    },
+    "Yellow" : {
+      "comment" : "SF Symbol preview colour.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geel"
           }
         }
       }
