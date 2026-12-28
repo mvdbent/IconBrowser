@@ -30,3 +30,13 @@ Het resultaat staat in `build/release/IconBrowser-<versie>.pkg`, samen met een `
    git push origin v1.0.0
    ```
    De workflow **Release** bouwt, signt, notariseert en publiceert de `.pkg` als GitHub Release. Tags met een `-` (bijv. `v1.0.0-rc1`) worden als pre-release gepubliceerd.
+
+## Updates (Sparkle)
+
+Icon Browser updates itself with [Sparkle](https://sparkle-project.org). Each release publishes an `appcast.xml`; the app reads it from
+`https://github.com/mvdbent/IconBrowser/releases/latest/download/appcast.xml`, so only the newest non-prerelease is offered.
+
+- **Release notes** shown in the update alert come from `ReleaseNotes/<version>.md` (headings, bullets, **bold**).
+- **Signing key**: updates are signed with an EdDSA key. Locally it lives in the login keychain (created with Sparkle's `generate_keys`);
+  in CI it's the secret `SPARKLE_ED_PRIVATE_KEY`. Keep a backup: without this key existing installs can't be updated.
+- **Build number** (`CFBundleVersion`) is the commit count of the released commit, so it always increases.

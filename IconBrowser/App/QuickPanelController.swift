@@ -19,15 +19,22 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
     private let catalog: IconCatalog
     private let router: MainWindowRouter
     private let onOpenSettings: () -> Void
+    private let onCheckForUpdates: () -> Void
     private let panelState = QuickPanelState()
     private let statusItem: NSStatusItem
     private lazy var panel: QuickPanel = makePanel()
     private var hotKey: GlobalHotKey?
 
-    init(catalog: IconCatalog, router: MainWindowRouter, onOpenSettings: @escaping () -> Void) {
+    init(
+        catalog: IconCatalog,
+        router: MainWindowRouter,
+        onOpenSettings: @escaping () -> Void,
+        onCheckForUpdates: @escaping () -> Void
+    ) {
         self.catalog = catalog
         self.router = router
         self.onOpenSettings = onOpenSettings
+        self.onCheckForUpdates = onCheckForUpdates
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         super.init()
 
@@ -77,14 +84,19 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
             title: String(localized: "Settings…", comment: "Button in the quick search panel and app menu item that opens the Settings window."),
             action: #selector(openSettingsFromMenu), keyEquivalent: ","
         )
+        let updatesItem = NSMenuItem(
+            title: String(localized: "Check for Updates…", comment: "App menu, menu bar icon menu and Settings button that checks GitHub for a newer version."),
+            action: #selector(checkForUpdatesFromMenu), keyEquivalent: ""
+        )
         let quitItem = NSMenuItem(
             title: String(localized: "Quit Icon Browser", comment: "Menu bar icon menu item that quits the app."),
             action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
         )
         openItem.target = self
         settingsItem.target = self
+        updatesItem.target = self
         quitItem.target = NSApp
-        menu.items = [openItem, settingsItem, .separator(), quitItem]
+        menu.items = [openItem, settingsItem, updatesItem, .separator(), quitItem]
 
         // Temporarily attach the menu so it opens in the standard spot under the icon,
         // then detach it again so a left click keeps opening the panel.
@@ -101,6 +113,11 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
     @objc private func openSettingsFromMenu() {
         close()
         onOpenSettings()
+    }
+
+    @objc private func checkForUpdatesFromMenu() {
+        close()
+        onCheckForUpdates()
     }
 
     /// The panel stays open when you switch apps, so a click or the shortcut first brings it

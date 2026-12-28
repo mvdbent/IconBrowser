@@ -134,6 +134,28 @@
         }
       }
     },
+    "Automatically Check for Updates" : {
+      "comment" : "Setting: check GitHub for a newer version on launch and once a day.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch controleren op updates"
+          }
+        }
+      }
+    },
+    "Automatically Install Updates" : {
+      "comment" : "Setting: download and install updates without asking first.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates automatisch installeren"
+          }
+        }
+      }
+    },
     "Back" : {
       "comment" : "Toolbar button that returns to the previously shown screen.",
       "localizations" : {
@@ -174,6 +196,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Categorieën"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "comment" : "App menu, menu bar icon menu and Settings button that checks GitHub for a newer version.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer op updates…"
           }
         }
       }
@@ -397,6 +430,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Afbeelding kon niet worden geladen"
+          }
+        }
+      }
+    },
+    "Last checked %@" : {
+      "comment" : "Settings: when the app last checked for updates. The variable is a relative date, e.g. 2 hours ago.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatst gecontroleerd %@"
           }
         }
       }
@@ -902,6 +946,17 @@
         }
       }
     },
+    "Updates" : {
+      "comment" : "Header of the update settings.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        }
+      }
+    },
     "Use System Setting" : {
       "comment" : "Appearance option: follow the light or dark mode set in macOS.",
       "localizations" : {
@@ -935,6 +990,17 @@
         }
       }
     },
+    "Version %@" : {
+      "comment" : "Settings: the version of the app that's running. The variable is e.g. 1.0.2 (42).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie %@"
+          }
+        }
+      }
+    },
     "View on GitHub" : {
       "comment" : "Context menu item on a source card that opens the source's GitHub repository.",
       "localizations" : {
@@ -942,6 +1008,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Bekijk op GitHub"
+          }
+        }
+      }
+    },
+    "When off, you’re asked before an update is downloaded and before the app restarts." : {
+      "comment" : "Explanation below the Automatically Install Updates setting.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als dit uit staat, wordt je eerst gevraagd voordat een update wordt gedownload en voordat de app opnieuw opstart."
           }
         }
       }

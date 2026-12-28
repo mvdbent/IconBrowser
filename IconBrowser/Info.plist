@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sparkle (automatic updates). The rest of Info.plist is generated from build settings. -->
+	<!-- Always the appcast of the newest non-prerelease GitHub release. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/mvdbent/IconBrowser/releases/latest/download/appcast.xml</string>
+	<!-- EdDSA public key; updates must be signed with the matching private key. -->
+	<key>SUPublicEDKey</key>
+	<string>dTI15KK+ZZWmq2BvcZ12lqhdMU+6mdK5wMpMH67yyho=</string>
+	<!-- Required for sandboxed apps: installs through Sparkle's XPC installer launcher. -->
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<!-- Check automatically by default (on launch, then once a day). -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>

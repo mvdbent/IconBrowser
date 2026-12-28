@@ -25,6 +25,8 @@ final class MainWindowRouter {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let catalog = IconCatalog()
     let router = MainWindowRouter()
+    /// Sparkle updates; starts checking on launch (see `AppUpdater`).
+    let updater = AppUpdater()
     private var quickPanel: QuickPanelController?
     private var settingsWindow: NSWindow?
 
@@ -37,7 +39,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quickPanel = QuickPanelController(
             catalog: catalog,
             router: router,
-            onOpenSettings: { [weak self] in self?.showSettings() }
+            onOpenSettings: { [weak self] in self?.showSettings() },
+            onCheckForUpdates: { [weak self] in self?.updater.checkForUpdates() }
         )
         applyPreferences()
         Task { await catalog.load() }
@@ -84,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// scene) so it can also be opened from the quick search panel, which isn't part of a scene.
     func showSettings() {
         if settingsWindow == nil {
-            let controller = NSHostingController(rootView: SettingsView { [weak self] in
+            let controller = NSHostingController(rootView: SettingsView(updater: updater) { [weak self] in
                 self?.applyPreferences()
             })
             let window = NSWindow(contentViewController: controller)
