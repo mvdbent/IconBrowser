@@ -76,10 +76,15 @@ struct IconDetailView: View {
 
             if icon.isSystemSymbol {
                 SystemSymbolImage(name: icon.name, style: symbolStyle)
-                .frame(width: 128, height: 128)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(verbatim: icon.name))
-                .accessibilityAddTraits(.isImage)
+                    .frame(width: 128, height: 128)
+                    .contentShape(Rectangle())
+                    .onTapGesture(count: 2) {
+                        performSymbolCopy()
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: icon.name))
+                    .accessibilityAddTraits(.isImage)
+                    .accessibilityHint(Text("Double-click to copy name and image", comment: "Accessibility hint for SF Symbol preview in detail sheet."))
                 symbolControls
                 symbolInfo
                 symbolActions
@@ -299,12 +304,17 @@ struct IconDetailView: View {
             ProgressView()
         }
         .frame(width: 128, height: 128)
+        .contentShape(Rectangle())
+        .onTapGesture(count: 2) {
+            Task { await performLogoCopy() }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(
             "Preview of \(icon.title), variant \(String(localized: IconEntry.variantDisplayName(activeLabel)))",
             comment: "Accessibility label of the large icon preview. The first variable is the icon name, the second the variant name (Standard, Light or Dark)."
         ))
         .accessibilityAddTraits(.isImage)
+        .accessibilityHint(Text("Double-click to copy image and link", comment: "Accessibility hint for logo preview in detail sheet."))
 
         // Variant and format in the system's grouped style, like the SF Symbols controls.
         if icon.variantLabels.count > 1 || !availableFormats.isEmpty {
@@ -453,6 +463,20 @@ struct IconDetailView: View {
         } catch {
             statusMessage = String(localized: "Save failed: \(error.localizedDescription)", comment: "Error after saving an icon failed. The variable is the system error message.")
         }
+    }
+
+    /// Performs the copy action when user double-clicks the SF Symbol preview.
+    /// Copies both the symbol name and image.
+    private func performSymbolCopy() {
+        let format = SymbolExport.copyNameAndImage(name: icon.name, style: symbolStyle)
+        statusMessage = String(localized: "Name and image copied (\(format.label))", comment: "Confirmation after double-clicking SF Symbol preview to copy.")
+    }
+
+    /// Performs the copy action when user double-clicks the logo preview.
+    /// Copies both the image and CDN link.
+    @MainActor
+    private func performLogoCopy() async {
+        await copyToClipboard()
     }
 }
 
