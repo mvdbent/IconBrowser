@@ -53,6 +53,12 @@ struct HomeView: View {
         .navigationTitle(Text("Home", comment: "Sidebar item and window title for the start screen."))
         .onAppear { isSearchFocused = true }
         .onChange(of: searchFocusRequest) { _, _ in isSearchFocused = true }
+        // Announce status messages to VoiceOver when they appear.
+        .onChange(of: statusMessage) { _, newMessage in
+            if let newMessage {
+                announceToVoiceOver(newMessage)
+            }
+        }
     }
 
     // MARK: - Hero
@@ -248,6 +254,15 @@ struct HomeView: View {
             }
         }
         .environment(\.iconTileSize, iconSize)
+    }
+
+    /// Posts an accessibility announcement so VoiceOver reads the status message.
+    private func announceToVoiceOver(_ message: String) {
+        NSAccessibility.post(
+            element: NSApp.mainWindow as Any,
+            notification: .announcementRequested,
+            userInfo: [.announcement: message, .priority: NSAccessibilityPriorityLevel.high]
+        )
     }
 }
 

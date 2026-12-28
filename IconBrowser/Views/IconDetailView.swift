@@ -100,6 +100,12 @@ struct IconDetailView: View {
         // For a Light/Dark variant, switch the sheet to the appearance that contrasts with
         // the icon, so you can judge it against a real background.
         .preferredColorScheme(previewColorScheme)
+        // Announce status messages to VoiceOver when they appear.
+        .onChange(of: statusMessage) { _, newMessage in
+            if let newMessage {
+                announceToVoiceOver(newMessage)
+            }
+        }
     }
 
     /// The confirmation of the last action ("Name copied", "Saved"), left of the buttons.
@@ -195,8 +201,9 @@ struct IconDetailView: View {
                 }
                 .keyboardShortcut("s", modifiers: .command)
             } label: {
-                // As text (not a bare Image), so the button gets the same height as Copy Name.
+                // As text (not a bare Image), so the button gets the same height as Copy.
                 Text(Image(systemName: "chevron.down"))
+                    .font(.body)
             }
             .menuStyle(.button)
             .menuIndicator(.hidden)
@@ -400,6 +407,15 @@ struct IconDetailView: View {
             guard let url, tones[url] == nil, let tone = IconTone.analyze(image) else { return }
             tones[url] = tone
         }
+    }
+
+    /// Posts an accessibility announcement so VoiceOver reads the status message.
+    private func announceToVoiceOver(_ message: String) {
+        NSAccessibility.post(
+            element: NSApp.mainWindow as Any,
+            notification: .announcementRequested,
+            userInfo: [.announcement: message, .priority: NSAccessibilityPriorityLevel.high]
+        )
     }
 
     @MainActor

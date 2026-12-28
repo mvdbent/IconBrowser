@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 /// The icon grid for "All Icons", a source or a category.
 struct BrowseView: View {
@@ -46,6 +47,12 @@ struct BrowseView: View {
             }
             Divider()
             footer
+        }
+        // Announce status messages to VoiceOver when they appear.
+        .onChange(of: statusMessage) { _, newMessage in
+            if let newMessage {
+                announceToVoiceOver(newMessage)
+            }
         }
     }
 
@@ -97,5 +104,14 @@ struct BrowseView: View {
         }
         .padding(.leading, 8)
         .help(Text("Icon Size", comment: "Label and tooltip of the slider in the overview's bottom bar that makes the icons bigger or smaller."))
+    }
+
+    /// Posts an accessibility announcement so VoiceOver reads the status message.
+    private func announceToVoiceOver(_ message: String) {
+        NSAccessibility.post(
+            element: NSApp.mainWindow as Any,
+            notification: .announcementRequested,
+            userInfo: [.announcement: message, .priority: NSAccessibilityPriorityLevel.high]
+        )
     }
 }
