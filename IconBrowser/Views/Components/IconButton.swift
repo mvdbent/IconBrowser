@@ -15,16 +15,15 @@ struct IconButton: View {
     @State private var isCopyImageAsPresented = false
 
     var body: some View {
-        // A real Button (instead of a tap gesture) gives keyboard focus,
-        // press feedback and the button trait for VoiceOver.
-        Button(action: onOpen) {
-            IconTile(icon: icon)
-        }
-        .buttonStyle(.plain)
-        // Icon and source names are data, not translatable text.
-        .accessibilityLabel(Text(verbatim: "\(icon.title), \(icon.source.label)"))
-        .accessibilityHint(Text("Shows details", comment: "Accessibility hint for an icon tile: activating it opens the detail sheet."))
-        .contextMenu {
+        IconTile(icon: icon)
+            .modifier(TileGestureHandler(
+                onSingleTap: onOpen,
+                onDoubleTap: performCopyAction
+            ))
+            // Icon and source names are data, not translatable text.
+            .accessibilityLabel(Text(verbatim: "\(icon.title), \(icon.source.label)"))
+            .accessibilityHint(Text("Double-click to copy, single-click for details", comment: "Accessibility hint for icon tiles: double-click copies, single-click shows details."))
+            .contextMenu {
             Button(action: onOpen) {
                 Text("Show Details", comment: "Context menu item that opens the detail sheet of an icon.")
             }
@@ -113,6 +112,64 @@ struct IconButton: View {
         } catch {
             onStatus(String(localized: "Save failed: \(error.localizedDescription)", comment: "Error after saving an icon failed. The variable is the system error message."))
         }
+    }
+
+    /// Performs the primary copy action when user double-clicks the tile.
+    /// For SF Symbols: copies name + image (like "Copy Name").
+    /// For logos: copies image + link (like "Copy Image").
+    private func performCopyAction() {
+        if icon.isSystemSymbol {
+            let format = SymbolExport.copyNameAndImage(name: icon.name, style: symbolStyle ?? .standard)
+            onStatus(String(localized: "Name and image copied (\(format.label))", comment: "Confirmation after double-clicking SF Symbol to copy name and image. The variable is PNG or SVG."))
+        } else if let asset = defaultAsset {
+            Task {
+                do {
+                    try await IconExport.copyToPasteboard(asset)
+                    onStatus(String(localized: "Image and link copied", comment: "Confirmation after double-clicking icon to copy image and link."))
+                } catch {
+                    onStatus(String(localized: "Copy failed: \(error.localizedDescription)", comment: "Error after copying icon failed. The variable is the system error message."))
+                }
+            }
+        }
+    }
+}
+
+/// Handles both single-click (delayed to detect double-click) and double-click gestures.
+/// Single-click opens detail sheet after 250ms if no second click arrives.
+/// Double-click triggers immediate copy action.
+private struct TileGestureHandler: ViewModifier {
+    let onSingleTap: () -> Void
+    let onDoubleTap: () -> Void
+
+    @State private var tapCount = 0
+    @State private var tapTimer: Timer?
+
+    func body(content: Content) -> some View {
+        content
+            .contentShape(Rectangle())
+            .onTapGesture {
+                tapCount += 1
+                tapTimer?.invalidate()
+
+                if tapCount == 1 {
+                    // Wait 250ms to see if second tap comes
+                    tapTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: false) { _ in
+                        onSingleTap()
+                        tapCount = 0
+                    }
+                } else if tapCount == 2 {
+                    // Double tap detected - copy immediately
+                    tapTimer?.invalidate()
+                    tapCount = 0
+                    onDoubleTap()
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(.default) {
+                // VoiceOver and keyboard: trigger copy action (the primary action)
+                onDoubleTap()
+            }
     }
 }
 
