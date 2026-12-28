@@ -11,6 +11,9 @@ struct IconBrowserApp: App {
             ContentView(catalog: appDelegate.catalog, router: appDelegate.router)
         }
         .commands {
+            CommandGroup(after: .appInfo) {
+                CheckForUpdatesCommand(updater: appDelegate.updater)
+            }
             // App menu → Settings… (⌘,), opening the same window as the quick search panel's gear.
             CommandGroup(replacing: .appSettings) {
                 Button {
@@ -26,5 +29,19 @@ struct IconBrowserApp: App {
                 FindIconsCommand()
             }
         }
+    }
+}
+
+/// App menu → Check for Updates…, disabled while a check or update is already running.
+private struct CheckForUpdatesCommand: View {
+    let updater: AppUpdater
+
+    var body: some View {
+        Button {
+            updater.checkForUpdates()
+        } label: {
+            Text("Check for Updates…", comment: "App menu, menu bar icon menu and Settings button that checks GitHub for a newer version.")
+        }
+        .disabled(!updater.canCheckForUpdates)
     }
 }

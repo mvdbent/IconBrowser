@@ -9,6 +9,7 @@ enum PreferenceKey {
 
 /// The Settings window (⌘, or the gear button in the quick search panel).
 struct SettingsView: View {
+    @Bindable var updater: AppUpdater
     /// Called after a Dock or menu bar preference changed, so the app can apply it right away.
     let onChange: () -> Void
 
@@ -48,6 +49,8 @@ struct SettingsView: View {
                     }
                 }
             }
+
+            updatesSection
         }
         .formStyle(.grouped)
         .frame(width: 440)
@@ -57,6 +60,38 @@ struct SettingsView: View {
         .onChange(of: launchAtLogin) { _, newValue in setLaunchAtLogin(newValue) }
         .onAppear {
             launchAtLogin = SMAppService.mainApp.status == .enabled
+        }
+    }
+
+    /// Sparkle's update preferences. "Automatically install" is the same setting as the
+    /// "Automatically download and install updates" checkbox in Sparkle's update alert.
+    private var updatesSection: some View {
+        Section {
+            Toggle(isOn: $updater.automaticallyChecksForUpdates) {
+                Text("Automatically Check for Updates", comment: "Setting: check GitHub for a newer version on launch and once a day.")
+            }
+
+            Toggle(isOn: $updater.automaticallyDownloadsUpdates) {
+                Text("Automatically Install Updates", comment: "Setting: download and install updates without asking first.")
+                Text("When off, you’re asked before an update is downloaded and before the app restarts.", comment: "Explanation below the Automatically Install Updates setting.")
+            }
+            .disabled(!updater.allowsAutomaticUpdates)
+
+            LabeledContent {
+                Button {
+                    updater.checkForUpdates()
+                } label: {
+                    Text("Check for Updates…", comment: "App menu, menu bar icon menu and Settings button that checks GitHub for a newer version.")
+                }
+                .disabled(!updater.canCheckForUpdates)
+            } label: {
+                Text("Version \(updater.currentVersion)", comment: "Settings: the version of the app that's running. The variable is e.g. 1.0.2 (42).")
+                if let lastCheck = updater.lastUpdateCheckDate {
+                    Text("Last checked \(lastCheck, format: .relative(presentation: .named))", comment: "Settings: when the app last checked for updates. The variable is a relative date, e.g. 2 hours ago.")
+                }
+            }
+        } header: {
+            Text("Updates", comment: "Header of the update settings.")
         }
     }
 
