@@ -13,6 +13,7 @@ struct HomeView: View {
 
     @State private var heroQuery = ""
     @State private var statusMessage: String?
+    @State private var statusTimer: Timer?
     /// The source card under the pointer, highlighted to show it can be clicked.
     @State private var hoveredSource: IconSource?
     @FocusState private var isSearchFocused: Bool
@@ -53,10 +54,15 @@ struct HomeView: View {
         .navigationTitle(Text("Home", comment: "Sidebar item and window title for the start screen."))
         .onAppear { isSearchFocused = true }
         .onChange(of: searchFocusRequest) { _, _ in isSearchFocused = true }
-        // Announce status messages to VoiceOver when they appear.
+        // Announce status messages to VoiceOver when they appear, and clear after 3 seconds.
         .onChange(of: statusMessage) { _, newMessage in
             if let newMessage {
                 announceToVoiceOver(newMessage)
+                // Clear status message after 3 seconds
+                statusTimer?.invalidate()
+                statusTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { _ in
+                    statusMessage = nil
+                }
             }
         }
     }

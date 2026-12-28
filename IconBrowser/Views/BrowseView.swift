@@ -10,6 +10,7 @@ struct BrowseView: View {
     let onOpen: (IconEntry) -> Void
 
     @State private var statusMessage: String?
+    @State private var statusTimer: Timer?
 
     /// Icon size of the tiles, set with the slider in the bottom bar (like Finder's icon view).
     @AppStorage(PreferenceKey.iconSize) private var iconSize = IconTileSize.standard
@@ -48,10 +49,15 @@ struct BrowseView: View {
             Divider()
             footer
         }
-        // Announce status messages to VoiceOver when they appear.
+        // Announce status messages to VoiceOver when they appear, and clear after 3 seconds.
         .onChange(of: statusMessage) { _, newMessage in
             if let newMessage {
                 announceToVoiceOver(newMessage)
+                // Clear status message after 3 seconds
+                statusTimer?.invalidate()
+                statusTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { _ in
+                    statusMessage = nil
+                }
             }
         }
     }

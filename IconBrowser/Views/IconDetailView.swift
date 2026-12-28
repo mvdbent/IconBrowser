@@ -15,6 +15,7 @@ struct IconDetailView: View {
     @State private var selectedLabel: String?
     @State private var selectedFormat: IconFormat?
     @State private var statusMessage: String?
+    @State private var statusTimer: Timer?
     @State private var isBusy = false
     /// Measured brightness per image URL, filled in as the preview and variant thumbnails load.
     @State private var tones: [URL: IconTone] = [:]
@@ -100,10 +101,15 @@ struct IconDetailView: View {
         // For a Light/Dark variant, switch the sheet to the appearance that contrasts with
         // the icon, so you can judge it against a real background.
         .preferredColorScheme(previewColorScheme)
-        // Announce status messages to VoiceOver when they appear.
+        // Announce status messages to VoiceOver when they appear, and clear after 3 seconds.
         .onChange(of: statusMessage) { _, newMessage in
             if let newMessage {
                 announceToVoiceOver(newMessage)
+                // Clear status message after 3 seconds
+                statusTimer?.invalidate()
+                statusTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { _ in
+                    statusMessage = nil
+                }
             }
         }
     }
