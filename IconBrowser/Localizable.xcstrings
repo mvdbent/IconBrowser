@@ -112,6 +112,17 @@
         }
       }
     },
+    "App Icon" : {
+      "comment" : "Settings section header for where the app's icon appears (Dock, menu bar).",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-symbool"
+          }
+        }
+      }
+    },
     "Appearance" : {
       "comment" : "Label of the light/dark appearance toolbar button.",
       "localizations" : {
@@ -130,6 +141,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Weergave volgt het systeem. Klik voor donkere modus."
+          }
+        }
+      }
+    },
+    "Automatic Updates" : {
+      "comment" : "Settings section header for the automatic update options.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatische updates"
           }
         }
       }
@@ -321,6 +343,17 @@
         }
       }
     },
+    "Current Version" : {
+      "comment" : "Settings section header for the running version and the Check for Updates button.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige versie"
+          }
+        }
+      }
+    },
     "Dark" : {
       "comment" : "Name of the dark variant of an icon.",
       "localizations" : {
@@ -386,6 +419,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Volgende"
+          }
+        }
+      }
+    },
+    "General" : {
+      "comment" : "Settings tab with the Dock, menu bar and login options.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algemeen"
           }
         }
       }
@@ -880,6 +924,17 @@
         }
       }
     },
+    "Startup" : {
+      "comment" : "Settings section header for the Open at Login option.",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opstarten"
+          }
+        }
+      }
+    },
     "The collection from dashboardicons.com" : {
       "comment" : "Description of the Dashboard Icons source on the start screen.",
       "localizations" : {
@@ -947,7 +1002,7 @@
       }
     },
     "Updates" : {
-      "comment" : "Header of the update settings.",
+      "comment" : "Settings tab with the automatic update options.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
