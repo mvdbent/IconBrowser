@@ -6,6 +6,13 @@ import ServiceManagement
 enum PreferenceKey {
     static let showDockIcon = "showDockIcon"
     static let showMenuBarIcon = "showMenuBarIcon"
+    /// Default SF Symbols style (Settings → Rendering), as JSON.
+    static let symbolStyle = "symbolStyle"
+    /// Default logo variant and format (Settings → Rendering).
+    static let logoVariant = "logoVariant"
+    static let logoFormat = "logoFormat"
+    /// Icon size in the grids (the slider in the overview's bottom bar).
+    static let iconSize = "iconSize"
 }
 
 // MARK: - Window
@@ -15,12 +22,9 @@ enum PreferenceKey {
 /// (instead of SwiftUI's `Settings` scene) because the window is also opened from the quick
 /// search panel, which isn't part of a scene.
 enum SettingsTabs {
-    /// The selected tab is restored the next time the window opens.
-    private static let selectedTabKey = "settingsSelectedTab"
-
     @MainActor
     static func makeController(updater: AppUpdater, onChange: @escaping () -> Void) -> NSTabViewController {
-        let controller = RememberingTabViewController()
+        let controller = NSTabViewController()
         controller.tabStyle = .toolbar
 
         controller.addTabViewItem(tab(
@@ -29,14 +33,16 @@ enum SettingsTabs {
             symbol: "gearshape"
         ))
         controller.addTabViewItem(tab(
+            RenderingSettingsView(),
+            label: String(localized: "Rendering", comment: "Settings tab with the default variant and format of icons and the default style and copy options of SF Symbols."),
+            symbol: "paintpalette"
+        ))
+        controller.addTabViewItem(tab(
             UpdateSettingsView(updater: updater),
             label: String(localized: "Updates", comment: "Settings tab with the automatic update options."),
             symbol: "arrow.triangle.2.circlepath"
         ))
 
-        let saved = UserDefaults.standard.integer(forKey: selectedTabKey)
-        controller.selectedTabViewItemIndex = controller.tabViewItems.indices.contains(saved) ? saved : 0
-        controller.onSelect = { UserDefaults.standard.set($0, forKey: selectedTabKey) }
         return controller
     }
 
@@ -51,16 +57,6 @@ enum SettingsTabs {
         item.label = label
         item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
         return item
-    }
-}
-
-/// Reports tab changes so the last selected tab can be restored.
-private final class RememberingTabViewController: NSTabViewController {
-    var onSelect: ((Int) -> Void)?
-
-    override func tabView(_ tabView: NSTabView, didSelect tabViewItem: NSTabViewItem?) {
-        super.tabView(tabView, didSelect: tabViewItem)
-        onSelect?(selectedTabViewItemIndex)
     }
 }
 
@@ -143,6 +139,120 @@ struct GeneralSettingsView: View {
             loginMessage = String(localized: "Couldn’t change Open at Login: \(error.localizedDescription)", comment: "Error when turning Open at Login on or off. The variable is the system error message.")
         }
         launchAtLogin = service.status == .enabled
+    }
+}
+
+// MARK: - Rendering
+
+/// Defaults for how icons and SF Symbols are shown and copied everywhere in the app: grids,
+/// search results, the quick search panel and the detail sheet's starting point. The toolbar's
+/// paint palette button changes the SF Symbols style for one grid only, until you reset it.
+struct RenderingSettingsView: View {
+    @AppStorage(PreferenceKey.logoVariant) private var logoVariant = LogoVariantChoice.automatic
+    @AppStorage(PreferenceKey.logoFormat) private var logoFormat = IconFormat.svg
+    @AppStorage(PreferenceKey.symbolStyle) private var symbolStyle = SymbolPreviewStyle.standard
+
+    // "Copy Image" of SF Symbols (the same settings as Copy Image As…).
+    @AppStorage(SymbolCopySettings.formatKey) private var copyFormat = SymbolImageFormat.png
+    @AppStorage(SymbolCopySettings.pointSizeKey) private var copyPointSize = 100.0
+    @AppStorage(SymbolCopySettings.pixelScaleKey) private var copyPixelScale = 2.0
+    @AppStorage(SymbolCopySettings.symbolScaleKey) private var copySymbolScale = SymbolImageScale.medium
+
+    private var logoStyle: Binding<LogoPreviewStyle> {
+        Binding(
+            get: { LogoPreviewStyle(variant: logoVariant, format: logoFormat) },
+            set: { logoVariant = $0.variant; logoFormat = $0.format }
+        )
+    }
+
+    private var isDefault: Bool {
+        logoVariant == .automatic && logoFormat == .svg && symbolStyle == .standard
+            && copyFormat == .png && copyPointSize == 100 && copyPixelScale == 2 && copySymbolScale == .medium
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Form {
+                LogoStyleSection(style: logoStyle) {
+                    Text("Icons", comment: "Settings → Rendering: section header for the logo collections.")
+                }
+
+                SymbolStyleSections(style: $symbolStyle) {
+                    Text("SF Symbols", comment: "Settings tab with the default rendering mode, weight and colours of SF Symbols.")
+                }
+
+                Section {
+                    Picker(selection: $copyFormat) {
+                        ForEach(SymbolImageFormat.allCases) { format in
+                            Text(verbatim: format.label).tag(format)
+                        }
+                    } label: {
+                        Label {
+                            Text("Copy As", comment: "Label of the file format picker in Copy Image As.")
+                        } icon: {
+                            Image(systemName: "doc.on.doc")
+                        }
+                    }
+
+                    TextField(value: $copyPointSize, format: .number.precision(.fractionLength(0...1))) {
+                        Label {
+                            Text("Point Size", comment: "Label of the point size field in Copy Image As.")
+                        } icon: {
+                            Image(systemName: "textformat.size")
+                        }
+                    }
+
+                    TextField(value: $copyPixelScale, format: .number.precision(.fractionLength(0...1))) {
+                        Label {
+                            Text("Pixel Scale", comment: "Label of the pixel scale field in Copy Image As (1 = 1 pixel per point, 2 = Retina).")
+                        } icon: {
+                            Image(systemName: "square.grid.3x3")
+                        }
+                    }
+                    // SVG is a vector format: it has no pixels.
+                    .disabled(copyFormat == .svg)
+
+                    Picker(selection: $copySymbolScale) {
+                        ForEach(SymbolImageScale.allCases) { scale in
+                            scale.label.tag(scale)
+                        }
+                    } label: {
+                        Label {
+                            Text("Symbol Scale", comment: "Label of the symbol scale picker in Copy Image As.")
+                        } icon: {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        }
+                    }
+                } footer: {
+                    Text("Used by Copy Image; Copy Image As… changes the same settings.", comment: "Footer below the SF Symbols copy settings.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .formStyle(.grouped)
+            .scrollDisabled(true)
+            .fixedSize(horizontal: false, vertical: true)
+
+            HStack {
+                Spacer()
+                Button {
+                    logoVariant = .automatic
+                    logoFormat = .svg
+                    symbolStyle = .standard
+                    copyFormat = .png
+                    copyPointSize = 100
+                    copyPixelScale = 2
+                    copySymbolScale = .medium
+                } label: {
+                    Text("Reset", comment: "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.")
+                }
+                .disabled(isDefault)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 16)
+        }
+        .frame(width: 460)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

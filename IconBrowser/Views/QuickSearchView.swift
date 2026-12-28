@@ -30,6 +30,11 @@ struct QuickSearchView: View {
     let onOpenSettings: () -> Void
 
     @AppStorage("quickCopyFormat") private var format: IconFormat = .png
+    /// SF Symbols in the results and the preview use the default style from Settings.
+    @AppStorage(PreferenceKey.symbolStyle) private var symbolStyle = SymbolPreviewStyle.standard
+    /// The preview opens logos in the default variant and format from Settings.
+    @AppStorage(PreferenceKey.logoVariant) private var logoVariant = LogoVariantChoice.automatic
+    @AppStorage(PreferenceKey.logoFormat) private var logoFormat = IconFormat.svg
     @State private var query = ""
     @State private var selectedID: IconEntry.ID?
     @State private var confirmation: String?
@@ -55,6 +60,7 @@ struct QuickSearchView: View {
             Divider()
             footer
         }
+        .environment(\.symbolPreviewStyle, symbolStyle)
         .frame(width: QuickPanelMetrics.width, height: QuickPanelMetrics.height)
         // Grab the panel anywhere that isn't a control (header, footer, empty space) to move it.
         .background(WindowDragArea())
@@ -71,6 +77,8 @@ struct QuickSearchView: View {
         .sheet(item: $previewIcon) { icon in
             // Experiment: glass preview in the panel. Set to `false` to go back to the opaque sheet.
             IconDetailView(icon: icon, systemColorScheme: colorScheme, usesGlassBackground: true)
+                .environment(\.symbolPreviewStyle, symbolStyle)
+                .environment(\.logoPreviewStyle, LogoPreviewStyle(variant: logoVariant, format: logoFormat))
         }
     }
 
@@ -121,7 +129,7 @@ struct QuickSearchView: View {
                 Text("Loading icons…", comment: "Progress message while the icon catalogs are downloading.")
             }
         } else if query.trimmingCharacters(in: .whitespaces).isEmpty {
-            Text("Search \(catalog.icons.count.formatted()) logos and copy a link.", comment: "Hint in the empty quick search panel. The variable is the formatted number of icons.")
+            Text("Search \(catalog.icons.count.formatted()) logos and SF Symbols, and copy a link or name.", comment: "Hint in the empty quick search panel. The variable is the formatted number of logos and symbols.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding()
@@ -136,7 +144,8 @@ struct QuickSearchView: View {
                                 icon: icon,
                                 format: format,
                                 isSelected: icon.id == selectedID,
-                                onCopy: copy
+                                onCopy: copy,
+                                onCopyName: copyName
                             )
                             .id(icon.id)
                             // Clicking the row (not one of its copy buttons) opens the preview.
@@ -208,16 +217,29 @@ struct QuickSearchView: View {
         selectedID = results[next].id
     }
 
-    /// Return copies the standard variant of the selected (or first) result.
+    /// Return copies the standard variant of the selected (or first) result, or the name of
+    /// an SF Symbol.
     private func copySelectedStandard() {
-        guard let icon = results.first(where: { $0.id == selectedID }) ?? results.first,
-              let asset = icon.asset(label: icon.defaultVariantLabel, preferring: format) else { return }
-        copy(asset)
+        guard let icon = results.first(where: { $0.id == selectedID }) ?? results.first else { return }
+        if icon.isSystemSymbol {
+            copyName(icon.name)
+        } else if let asset = icon.asset(label: icon.defaultVariantLabel, preferring: format) {
+            copy(asset)
+        }
     }
 
     private func copy(_ asset: IconAsset) {
         IconExport.copyLink(asset)
-        confirmation = String(localized: "Link copied", comment: "Confirmation after copying an icon's link.")
+        showConfirmation(String(localized: "Link copied", comment: "Confirmation after copying an icon's link."))
+    }
+
+    private func copyName(_ name: String) {
+        IconExport.copyName(name)
+        showConfirmation(String(localized: "Name copied", comment: "Confirmation after copying an SF Symbol's name."))
+    }
+
+    private func showConfirmation(_ message: String) {
+        confirmation = message
         // The panel stays open (it floats while you work in other apps); the confirmation
         // makes way for "Open Icon Browser" again after a moment.
         let shown = confirmation
@@ -270,12 +292,15 @@ private struct WindowDragArea: NSViewRepresentable {
     }
 }
 
-/// One search result: thumbnail, name, source and a copy button per available variant.
+/// One search result: thumbnail, name, source and a copy button per available variant
+/// (for an SF Symbol: one button that copies its name).
 private struct QuickResultRow: View {
     let icon: IconEntry
     let format: IconFormat
     let isSelected: Bool
     let onCopy: (IconAsset) -> Void
+    let onCopyName: (String) -> Void
+    @Environment(\.symbolPreviewStyle) private var symbolStyle
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var measuredTone: IconTone?
@@ -288,13 +313,19 @@ private struct QuickResultRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            // Same rules as the grid tiles: dark-mode variant for dark logos, single-colour logos tinted.
-            RemoteImage(
-                url: icon.thumbnailURL(darkMode: isDark, standardTone: standardTone),
-                isTemplate: isDark && icon.source.isMonochrome,
-                onLoad: icon.hasDarkModeVariant && standardTone == nil ? recordStandardTone : nil
-            ) {
-                RoundedRectangle(cornerRadius: 4).fill(.quaternary)
+            Group {
+                if icon.isSystemSymbol {
+                    SystemSymbolImage(name: icon.name, style: symbolStyle ?? .standard)
+                } else {
+                    // Same rules as the grid tiles: dark-mode variant for dark logos, single-colour logos tinted.
+                    RemoteImage(
+                        url: icon.thumbnailURL(darkMode: isDark, standardTone: standardTone),
+                        isTemplate: isDark && icon.source.isMonochrome,
+                        onLoad: icon.hasDarkModeVariant && standardTone == nil ? recordStandardTone : nil
+                    ) {
+                        RoundedRectangle(cornerRadius: 4).fill(.quaternary)
+                    }
+                }
             }
             .foregroundStyle(.primary)
             .frame(width: 28, height: 28)
@@ -310,6 +341,16 @@ private struct QuickResultRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             HStack(spacing: 4) {
+                if icon.isSystemSymbol {
+                    Button {
+                        onCopyName(icon.name)
+                    } label: {
+                        Text("Copy Name", comment: "Menu item and button that copies an SF Symbol's name, e.g. speaker.plus.")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .help(Text(verbatim: icon.name))
+                }
                 ForEach(icon.variantLabels, id: \.self) { label in
                     if let asset = icon.asset(label: label, preferring: format) {
                         VariantCopyButton(icon: icon, label: label, asset: asset, requestedFormat: format) {

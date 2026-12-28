@@ -1,7 +1,8 @@
 import SwiftUI
 import AppKit
 
-/// Start screen: a large search field with live results and the sources.
+/// Start screen: a large search field with live results, buttons to browse all logos or all
+/// SF Symbols, and the logo sources.
 struct HomeView: View {
     let catalog: IconCatalog
     let onOpen: (IconEntry) -> Void
@@ -16,30 +17,38 @@ struct HomeView: View {
     @State private var hoveredSource: IconSource?
     @FocusState private var isSearchFocused: Bool
 
-    private let columns = [GridItem(.adaptive(minimum: 96, maximum: 120), spacing: 16)]
+    /// Search results use the same icon size as the overviews (their bottom bar's slider).
+    @AppStorage(PreferenceKey.iconSize) private var iconSize = IconTileSize.standard
 
     private var isSearching: Bool {
         !heroQuery.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 36) {
-                hero
-                if isSearching {
-                    suggestions(IconEntry.search(catalog.icons, query: heroQuery))
-                } else {
-                    sources
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 36) {
+                    hero
+                    if isSearching {
+                        suggestions(IconEntry.search(catalog.icons, query: heroQuery))
+                    } else {
+                        sources
+                    }
+                    if let statusMessage {
+                        Text(statusMessage)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
-                if let statusMessage {
-                    Text(statusMessage)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                .padding(40)
+                .frame(maxWidth: 820)
+                // Centred in the window; while searching the results start right under the field.
+                .frame(
+                    maxWidth: .infinity,
+                    minHeight: proxy.size.height,
+                    alignment: isSearching ? .top : .center
+                )
             }
-            .padding(40)
-            .frame(maxWidth: 820)
-            .frame(maxWidth: .infinity)
         }
         .navigationTitle(Text("Home", comment: "Sidebar item and window title for the start screen."))
         .onAppear { isSearchFocused = true }
@@ -71,16 +80,30 @@ struct HomeView: View {
                 .padding(.top, 8)
 
             if !isSearching {
-                Button {
-                    onBrowse(.all, "")
-                } label: {
-                    Label {
-                        Text("Browse All Icons", comment: "Prominent button on the start screen that opens the full icon list.")
-                    } icon: {
-                        Image(systemName: "square.grid.2x2")
+                HStack(spacing: 12) {
+                    Button {
+                        onBrowse(.all, "")
+                    } label: {
+                        Label {
+                            Text("Browse All Icons", comment: "Prominent button on the start screen that opens the full icon list.")
+                        } icon: {
+                            Image(systemName: "square.grid.2x2")
+                        }
                     }
+                    .buttonStyle(.borderedProminent)
+
+                    Button {
+                        onBrowse(.source(.sfSymbols), "")
+                    } label: {
+                        Label {
+                            Text("Browse All SF Symbols", comment: "Button on the start screen that opens the list of all SF Symbols.")
+                        } icon: {
+                            SourceLogo(source: .sfSymbols)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(catalog.count(for: .sfSymbols) == 0)
                 }
-                .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(catalog.isLoading)
                 .padding(.top, 4)
@@ -92,10 +115,18 @@ struct HomeView: View {
         if catalog.isLoading {
             return Text("Loading icons and logos…", comment: "Subtitle on the start screen while the icon catalogs are downloading.")
         }
-        let sourceCount = IconSource.allCases.filter { catalog.count(for: $0) > 0 }.count
+        // The online logo collections; SF Symbols come from macOS itself and are counted apart.
+        let sourceCount = IconSource.allCases.filter { $0.isLogoCollection && catalog.count(for: $0) > 0 }.count
+        let symbolCount = catalog.count(for: .sfSymbols)
+        guard symbolCount > 0 else {
+            return Text(
+                "\(catalog.logoCount.formatted()) icons and logos from \(sourceCount) online sources.",
+                comment: "Subtitle on the start screen when SF Symbols aren't available. The first variable is the formatted number of logos, the second the number of online sources."
+            )
+        }
         return Text(
-            "\(catalog.icons.count.formatted()) icons and logos from \(sourceCount) sources.",
-            comment: "Subtitle on the start screen. The first variable is the formatted total number of icons; the second is the number of icon sources."
+            "\(catalog.logoCount.formatted()) icons and logos from \(sourceCount) online sources, plus \(symbolCount.formatted()) SF Symbols available on this Mac.",
+            comment: "Subtitle on the start screen. The first variable is the formatted number of logos, the second the number of online sources, the third the number of SF Symbols this Mac's macOS version has."
         )
     }
 
@@ -164,7 +195,8 @@ struct HomeView: View {
             Text("Sources", comment: "Sidebar section header listing the icon sources.")
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
-                ForEach(IconSource.allCases) { source in
+                // The logo collections; SF Symbols has its own button above.
+                ForEach(IconSource.allCases.filter(\.isLogoCollection)) { source in
                     Button {
                         onBrowse(.source(source), "")
                     } label: {
@@ -206,7 +238,7 @@ struct HomeView: View {
     // MARK: - Icon grids
 
     private func grid(_ icons: [IconEntry]) -> some View {
-        LazyVGrid(columns: columns, spacing: 16) {
+        LazyVGrid(columns: IconTileSize.columns(for: iconSize), spacing: 16) {
             ForEach(icons) { icon in
                 IconButton(
                     icon: icon,
@@ -215,6 +247,7 @@ struct HomeView: View {
                 )
             }
         }
+        .environment(\.iconTileSize, iconSize)
     }
 }
 
@@ -265,8 +298,8 @@ private struct LinkPointerStyle: ViewModifier {
     }
 }
 
-/// Right-click menu of a source card with its website and GitHub repository.
-private struct SourceLinksMenu: View {
+/// Right-click menu of a source (start screen card or sidebar) with its website and GitHub repository.
+struct SourceLinksMenu: View {
     let source: IconSource
 
     var body: some View {

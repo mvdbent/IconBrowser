@@ -99,6 +99,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.center()
             settingsWindow = window
         }
+        // Always opens on General, also when the window was open before on another tab.
+        if let tabs = settingsWindow?.contentViewController as? NSTabViewController, !(settingsWindow?.isVisible ?? false) {
+            tabs.selectedTabViewItemIndex = 0
+        }
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)
     }

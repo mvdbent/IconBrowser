@@ -238,3 +238,105 @@ enum SimpleIconsLoader {
         }
     }
 }
+
+// MARK: - SF Symbols (from macOS itself)
+
+/// Reads the SF Symbols that the running macOS has, from the system's own symbol metadata.
+///
+/// There's no public API that lists all symbols. The names, search keywords, categories and
+/// usage restrictions are in CoreGlyphs.bundle, which the sandbox can read. The format isn't
+/// documented (checked on macOS 27.3, December 2026), so a changed schema shows up as a load
+/// error for this source instead of a crash. Reading it at runtime keeps the list in step with
+/// every macOS update.
+enum SFSymbolsLoader {
+    enum LoadError: LocalizedError {
+        case unreadable(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .unreadable(let file):
+                return String(localized: "The system’s symbol list (\(file)) couldn’t be read.", comment: "Load error of the SF Symbols source. The variable is a file name.")
+            }
+        }
+    }
+
+    private static let resources = URL(fileURLWithPath: "/System/Library/CoreServices/CoreGlyphs.bundle/Contents/Resources")
+
+    static func load() async throws -> [IconEntry] {
+        // name → release ("2019", "2022.1", …) and release → OS versions.
+        let availability: [String: Any] = try plist("name_availability.plist")
+        guard let symbols = availability["symbols"] as? [String: String],
+              let releases = availability["year_to_release"] as? [String: [String: String]] else {
+            throw LoadError.unreadable("name_availability.plist")
+        }
+        // Optional extras: the source still works without them.
+        let keywords: [String: [String]] = (try? plist("symbol_search.plist")) ?? [:]
+        let categories: [String: [String]] = (try? plist("symbol_categories.plist")) ?? [:]
+        let restrictions: [String: String] = (try? plist("symbol_restrictions.strings")) ?? [:]
+        let position = defaultOrder(names: Array(symbols.keys), categories: categories)
+
+        let running = ProcessInfo.processInfo.operatingSystemVersion
+        return symbols.compactMap { name, release in
+            // Only symbols this macOS version has (the file belongs to the running system,
+            // so this mainly guards against future schema changes).
+            let platforms = releases[release] ?? [:]
+            if let macOS = platforms["macOS"], !isAvailable(macOS, on: running) { return nil }
+            return IconEntry(
+                id: "sf:\(name)",
+                name: name,
+                title: name,
+                source: .sfSymbols,
+                aliases: keywords[name] ?? [],
+                categories: categories[name] ?? [],
+                assets: [],
+                platformAvailability: platforms,
+                sortIndex: position[name],
+                usageNote: restrictions[name]
+            )
+        }
+    }
+
+    /// The SF Symbols app's own order isn't available, so symbols are grouped by their first
+    /// topical category in Apple's category order (Communication, Weather, …, Math), and sorted
+    /// by name within a group. Feature categories (What's New, Variable, …) don't count;
+    /// symbols without a topical category come last.
+    private static func defaultOrder(names: [String], categories: [String: [String]]) -> [String: Int] {
+        let featureCategories: Set<String> = ["all", "whatsnew", "draw", "variable", "multicolor"]
+        let rank = Dictionary(
+            loadCategories().map(\.key).filter { !featureCategories.contains($0) }.enumerated().map { ($1, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        func group(_ name: String) -> Int {
+            (categories[name] ?? []).compactMap { rank[$0] }.min() ?? Int.max
+        }
+        let sorted = names.sorted { a, b in
+            let (ga, gb) = (group(a), group(b))
+            return ga != gb ? ga < gb : a < b
+        }
+        return Dictionary(sorted.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// Apple's category list in the SF Symbols app's order: key and the symbol that represents it.
+    static func loadCategories() -> [(key: String, icon: String)] {
+        guard let list: [[String: String]] = try? plist("categories.plist") else { return [] }
+        return list.compactMap { item in
+            guard let key = item["key"], key != "all" else { return nil }
+            return (key, item["icon"] ?? "square.grid.2x2")
+        }
+    }
+
+    private static func plist<T>(_ file: String) throws -> T {
+        let data = try Data(contentsOf: resources.appendingPathComponent(file))
+        guard let value = try PropertyListSerialization.propertyList(from: data, format: nil) as? T else {
+            throw LoadError.unreadable(file)
+        }
+        return value
+    }
+
+    /// Compares a version like "13.0" or "27.3" with the running system.
+    private static func isAvailable(_ version: String, on running: OperatingSystemVersion) -> Bool {
+        let parts = version.split(separator: ".").compactMap { Int($0) }
+        let required = (parts.first ?? 0, parts.count > 1 ? parts[1] : 0)
+        return (running.majorVersion, running.minorVersion) >= required
+    }
+}

@@ -91,12 +91,21 @@ struct ContentView: View {
     @State private var selected: IconEntry?
     /// Categories start collapsed to keep the sidebar short.
     @State private var categoriesExpanded = false
+    @State private var symbolCategoriesExpanded = false
     /// Back/forward history of the scopes shown in the window, like Finder or Music.
     @State private var backStack: [BrowseScope] = []
     @State private var forwardStack: [BrowseScope] = []
     /// Set while a back/forward step changes `scope`, so that change isn't recorded as new history.
     @State private var isNavigatingHistory = false
     @AppStorage("appearance") private var appearance: AppAppearance = .system
+    /// How SF Symbols are drawn by default (Settings → SF Symbols).
+    @AppStorage(PreferenceKey.symbolStyle) private var defaultSymbolStyle = SymbolPreviewStyle.standard
+    /// The toolbar paint palette button's style for the SF Symbols overviews, until reset.
+    @State private var gridSymbolStyle: SymbolPreviewStyle?
+    @State private var isSymbolStylePresented = false
+    /// Logo variant and format, set in Settings → Rendering.
+    @AppStorage(PreferenceKey.logoVariant) private var defaultLogoVariant = LogoVariantChoice.automatic
+    @AppStorage(PreferenceKey.logoFormat) private var defaultLogoFormat = IconFormat.svg
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
@@ -128,7 +137,11 @@ struct ContentView: View {
             ToolbarItemGroup(placement: .navigation) {
                 historyButtons
             }
-            ToolbarItem {
+            ToolbarItemGroup {
+                // Only in the SF Symbols overviews, where it restyles the whole grid.
+                if isSymbolScope {
+                    symbolStyleButton
+                }
                 appearanceButton
             }
         }
@@ -151,6 +164,9 @@ struct ContentView: View {
         }
         .sheet(item: $selected) { icon in
             IconDetailView(icon: icon, systemColorScheme: colorScheme)
+                // The sheet starts in the grid's style.
+                .environment(\.symbolPreviewStyle, currentSymbolStyle)
+                .environment(\.logoPreviewStyle, currentLogoStyle)
         }
     }
 
@@ -216,6 +232,63 @@ struct ContentView: View {
         scope = target
     }
 
+    // MARK: - SF Symbols style
+
+    /// "All SF Symbols" or one of the SF Symbols categories.
+    private var isSymbolScope: Bool {
+        switch scope ?? .home {
+        case .source(.sfSymbols), .symbolCategory: return true
+        default: return false
+        }
+    }
+
+    /// The style symbols are drawn in here: the grid's own style in the SF Symbols overviews,
+    /// otherwise (search results, Home) the default from Settings.
+    private var currentSymbolStyle: SymbolPreviewStyle {
+        isSymbolScope ? (gridSymbolStyle ?? defaultSymbolStyle) : defaultSymbolStyle
+    }
+
+    /// Logo variant and format everywhere, from Settings → Rendering.
+    private var defaultLogoStyle: LogoPreviewStyle {
+        LogoPreviewStyle(variant: defaultLogoVariant, format: defaultLogoFormat)
+    }
+
+    private var currentLogoStyle: LogoPreviewStyle { defaultLogoStyle }
+
+    /// Rendering mode, weight and colours for every symbol in the grid, in a popover with the
+    /// same controls as the detail sheet. Starts from the default in Settings.
+    private var symbolStyleButton: some View {
+        Button {
+            isSymbolStylePresented.toggle()
+        } label: {
+            Label {
+                Text("Symbol Style", comment: "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.")
+            } icon: {
+                Image(systemName: "paintpalette")
+            }
+        }
+        .help(Text("Rendering mode, weight and colours of the SF Symbols", comment: "Tooltip of the toolbar button that styles all SF Symbols in the grid."))
+        .popover(isPresented: $isSymbolStylePresented, arrowEdge: .bottom) {
+            VStack(spacing: 0) {
+                SymbolStyleForm(style: Binding(
+                    get: { gridSymbolStyle ?? defaultSymbolStyle },
+                    set: { gridSymbolStyle = $0 }
+                ))
+                if let gridSymbolStyle, gridSymbolStyle != defaultSymbolStyle {
+                    Button {
+                        // Back to the default from Settings.
+                        self.gridSymbolStyle = nil
+                    } label: {
+                        Text("Reset", comment: "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.")
+                    }
+                    .padding(.bottom, 14)
+                }
+            }
+            .frame(width: 380)
+            .controlSize(.small)
+        }
+    }
+
     // MARK: - Appearance
 
     /// One button that shows the current mode and cycles System → Dark → Light on each click.
@@ -270,11 +343,21 @@ struct ContentView: View {
             } icon: {
                 Image(systemName: "square.grid.3x3")
             }
-            .badge(catalog.icons.count)
+            .badge(catalog.logoCount)
             .tag(BrowseScope.all)
 
+            Label {
+                Text("All SF Symbols", comment: "Sidebar item and window title showing every SF Symbol.")
+            } icon: {
+                SourceLogo(source: .sfSymbols)
+            }
+            .badge(catalog.count(for: .sfSymbols))
+            .tag(BrowseScope.source(.sfSymbols))
+            .contextMenu { SourceLinksMenu(source: .sfSymbols) }
+
             Section {
-                ForEach(IconSource.allCases) { source in
+                // The logo collections; SF Symbols has its own item above.
+                ForEach(IconSource.allCases.filter(\.isLogoCollection)) { source in
                     Label {
                         Text(source.label)
                     } icon: {
@@ -282,6 +365,7 @@ struct ContentView: View {
                     }
                         .badge(catalog.count(for: source))
                         .tag(BrowseScope.source(source))
+                        .contextMenu { SourceLinksMenu(source: source) }
                 }
             } header: {
                 Text("Sources", comment: "Sidebar section header listing the icon sources.")
@@ -296,6 +380,18 @@ struct ContentView: View {
                     }
                 } header: {
                     Text("Categories", comment: "Collapsible sidebar section header listing icon categories.")
+                }
+            }
+
+            if !catalog.symbolCategories.isEmpty {
+                Section(isExpanded: $symbolCategoriesExpanded) {
+                    ForEach(catalog.symbolCategories) { category in
+                        Label(category.name, systemImage: category.icon)
+                            .badge(category.count)
+                            .tag(BrowseScope.symbolCategory(category.key))
+                    }
+                } header: {
+                    Text("SF Symbol Categories", comment: "Collapsible sidebar section header listing the SF Symbols categories.")
                 }
             }
         }
@@ -319,6 +415,8 @@ struct ContentView: View {
                 },
                 searchFocusRequest: homeSearchFocusRequest
             )
+            .environment(\.symbolPreviewStyle, defaultSymbolStyle)
+            .environment(\.logoPreviewStyle, defaultLogoStyle)
         } else if catalog.isLoading {
             ProgressView {
                 Text("Loading icons…", comment: "Progress message while the icon catalogs are downloading.")
@@ -326,11 +424,13 @@ struct ContentView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             BrowseView(
-                icons: IconEntry.search(icons(in: currentScope), query: query),
+                icons: IconEntry.search(icons(in: currentScope, searching: !query.trimmingCharacters(in: .whitespaces).isEmpty), query: query),
                 query: query,
                 hasSourceErrors: !catalog.sourceErrors.isEmpty,
                 onOpen: { selected = $0 }
             )
+            .environment(\.symbolPreviewStyle, currentSymbolStyle)
+            .environment(\.logoPreviewStyle, currentLogoStyle)
             // Only the icon lists get the toolbar search field: Home has its own large one.
             .searchable(
                 text: $query,
@@ -377,14 +477,23 @@ struct ContentView: View {
         }
     }
 
-    private func icons(in scope: BrowseScope) -> [IconEntry] {
+    /// "All Icons" shows the logo collections; a search there also finds SF Symbols.
+    private func icons(in scope: BrowseScope, searching: Bool) -> [IconEntry] {
         switch scope {
         case .home, .all:
-            return catalog.icons
+            return searching ? catalog.icons : catalog.icons.filter { $0.source.isLogoCollection }
         case .source(let source):
-            return catalog.icons.filter { $0.source == source }
+            let icons = catalog.icons.filter { $0.source == source }
+            // SF Symbols grouped by category; localized variants (e.g. "0.circle.hi") sort right
+            // after their base symbol. Logos stay alphabetical.
+            return source.isSystemSymbols ? icons.sorted(by: IconEntry.symbolOrder) : icons
         case .category(let key):
-            return catalog.icons.filter { $0.hasCategory(key: key) }
+            // Logo categories only: SF Symbols have their own (e.g. both have "Media").
+            return catalog.icons.filter { $0.source.isLogoCollection && $0.hasCategory(key: key) }
+        case .symbolCategory(let key):
+            return catalog.icons
+                .filter { $0.isSystemSymbol && $0.categories.contains(key) }
+                .sorted { $0.name < $1.name }
         }
     }
 
@@ -393,8 +502,10 @@ struct ContentView: View {
         switch scope {
         case .home: return Text("Home", comment: "Sidebar item and window title for the start screen.")
         case .all: return Text("All Icons", comment: "Sidebar item and window title showing every icon.")
+        case .source(.sfSymbols): return Text("All SF Symbols", comment: "Sidebar item and window title showing every SF Symbol.")
         case .source(let source): return Text(source.label)
         case .category(let key): return Text(catalog.categories.first { $0.key == key }?.name ?? key)
+        case .symbolCategory(let key): return Text(SFSymbolCategory.displayName(for: key))
         }
     }
 }

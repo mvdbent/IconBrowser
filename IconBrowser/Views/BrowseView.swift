@@ -10,7 +10,8 @@ struct BrowseView: View {
 
     @State private var statusMessage: String?
 
-    private let columns = [GridItem(.adaptive(minimum: 96, maximum: 120), spacing: 16)]
+    /// Icon size of the tiles, set with the slider in the bottom bar (like Finder's icon view).
+    @AppStorage(PreferenceKey.iconSize) private var iconSize = IconTileSize.standard
 
     var body: some View {
         VStack(spacing: 0) {
@@ -30,7 +31,7 @@ struct BrowseView: View {
                 }
             } else {
                 ScrollView {
-                    LazyVGrid(columns: columns, spacing: 16) {
+                    LazyVGrid(columns: IconTileSize.columns(for: iconSize), spacing: 16) {
                         ForEach(icons) { icon in
                             IconButton(
                                 icon: icon,
@@ -40,6 +41,7 @@ struct BrowseView: View {
                         }
                     }
                     .padding()
+                    .environment(\.iconTileSize, iconSize)
                 }
             }
             Divider()
@@ -66,9 +68,34 @@ struct BrowseView: View {
             if let statusMessage {
                 Text(statusMessage)
             }
+            if !icons.isEmpty {
+                sizeSlider
+            }
         }
         .font(.caption)
         .foregroundStyle(.secondary)
         .padding(8)
+    }
+
+    /// Finder-style size slider: a small icon on the left, a large one on the right.
+    private var sizeSlider: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "square.grid.3x3.fill")
+                .imageScale(.small)
+            // Rounded in the binding instead of `step:`, which would draw tick marks (Finder has none).
+            Slider(value: Binding(
+                get: { iconSize },
+                set: { iconSize = ($0 / IconTileSize.step).rounded() * IconTileSize.step }
+            ), in: IconTileSize.range) {
+                Text("Icon Size", comment: "Label and tooltip of the slider in the overview's bottom bar that makes the icons bigger or smaller.")
+            }
+            .labelsHidden()
+            .controlSize(.mini)
+            .frame(width: 96)
+            Image(systemName: "square.grid.2x2.fill")
+                .imageScale(.large)
+        }
+        .padding(.leading, 8)
+        .help(Text("Icon Size", comment: "Label and tooltip of the slider in the overview's bottom bar that makes the icons bigger or smaller."))
     }
 }

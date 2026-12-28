@@ -8,6 +8,11 @@ struct IconButton: View {
     let onStatus: (String) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    /// The style the tile shows SF Symbols in; Copy Image copies what you see.
+    @Environment(\.symbolPreviewStyle) private var symbolStyle
+    /// Variant and format for logos (Settings → Rendering).
+    @Environment(\.logoPreviewStyle) private var logoStyle
+    @State private var isCopyImageAsPresented = false
 
     var body: some View {
         // A real Button (instead of a tap gesture) gives keyboard focus,
@@ -23,7 +28,35 @@ struct IconButton: View {
             Button(action: onOpen) {
                 Text("Show Details", comment: "Context menu item that opens the detail sheet of an icon.")
             }
-            if let asset = defaultAsset {
+            if icon.isSystemSymbol {
+                Divider()
+                Button {
+                    let format = SymbolExport.copyNameAndImage(name: icon.name, style: symbolStyle ?? .standard)
+                    onStatus(String(localized: "Name and image copied as \(format.label)", comment: "Confirmation after Copy Name of an SF Symbol: its name as text and the symbol as an image. The variable is PNG or SVG."))
+                } label: {
+                    Text("Copy Name", comment: "Menu item and button that copies an SF Symbol's name, e.g. speaker.plus.")
+                }
+                Button {
+                    copySymbolImage()
+                } label: {
+                    Text("Copy Image", comment: "Button and menu item that copies an SF Symbol as an image (PNG or SVG).")
+                }
+                Button {
+                    isCopyImageAsPresented = true
+                } label: {
+                    Text("Copy Image As…", comment: "Menu item that opens the options for copying an SF Symbol as PNG or SVG.")
+                }
+                Button {
+                    Task {
+                        guard let result = await SymbolExport.save(name: icon.name, style: symbolStyle ?? .standard) else { return }
+                        onStatus(result.saved
+                            ? String(localized: "Saved as \(result.format.label)", comment: "Confirmation after saving an SF Symbol to a file. The variable is PNG or SVG.")
+                            : String(localized: "Couldn’t save the image", comment: "Error when an SF Symbol couldn't be rendered or written to a file."))
+                    }
+                } label: {
+                    Text("Save Image As…", comment: "Menu item that saves an SF Symbol to a PNG or SVG file.")
+                }
+            } else if let asset = defaultAsset {
                 Divider()
                 Button {
                     Task { await copyImage(asset) }
@@ -43,12 +76,24 @@ struct IconButton: View {
                 }
             }
         }
+        .sheet(isPresented: $isCopyImageAsPresented) {
+            CopyImageAsSheet(symbolName: icon.name, style: symbolStyle ?? .standard, onFinish: onStatus)
+        }
     }
 
-    /// The variant shown on the tile, so Copy and Save give you what you see.
+    /// Copies the symbol in the format last chosen in Copy Image As (PNG by default).
+    private func copySymbolImage() {
+        let settings = SymbolCopySettings.saved
+        let copied = SymbolExport.copyImage(name: icon.name, style: symbolStyle ?? .standard, settings: settings)
+        onStatus(copied
+            ? String(localized: "Image copied as \(settings.format.label)", comment: "Confirmation after copying an SF Symbol as an image. The variable is PNG or SVG.")
+            : String(localized: "Couldn’t copy the image", comment: "Error when an SF Symbol couldn't be rendered for copying."))
+    }
+
+    /// The variant shown on the tile, in the chosen format, so Copy and Save give you what you see.
     private var defaultAsset: IconAsset? {
         let tone = icon.thumbnailURL.flatMap { IconToneCache.tones[$0] }
-        return icon.preferredAsset(label: icon.defaultVariantLabel(darkMode: colorScheme == .dark, standardTone: tone))
+        return icon.asset(for: logoStyle, darkMode: colorScheme == .dark, standardTone: tone)
     }
 
     private func copyImage(_ asset: IconAsset) async {
@@ -71,10 +116,40 @@ struct IconButton: View {
     }
 }
 
+/// The size of the icons in the grids, set with the slider in the overview's bottom bar (like
+/// Finder's icon view). The raster thumbnails are 512–640 px, so they stay sharp on Retina up to
+/// the maximum; SVG logos and SF Symbols are vectors.
+enum IconTileSize {
+    static let range: ClosedRange<Double> = 32...256
+    static let step: Double = 8
+    /// The size the grids had before the slider existed.
+    static let standard: Double = 48
+
+    /// Width of a tile: room for the label next to small icons, without making big tiles needlessly wide.
+    static func tileWidth(for size: Double) -> Double {
+        max(size + 48, 96)
+    }
+
+    /// Adaptive grid columns for tiles of this size.
+    static func columns(for size: Double) -> [GridItem] {
+        let width = tileWidth(for: size)
+        return [GridItem(.adaptive(minimum: width, maximum: width * 1.25), spacing: 16)]
+    }
+}
+
+extension EnvironmentValues {
+    /// The icon size of the grid tiles (points), from the overview's size slider.
+    @Entry var iconTileSize: Double = IconTileSize.standard
+}
+
 private struct IconTile: View {
     let icon: IconEntry
+    @Environment(\.iconTileSize) private var size
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.logoPreviewStyle) private var logoStyle
+    /// The SF Symbols overviews' style from the toolbar; `nil` elsewhere.
+    @Environment(\.symbolPreviewStyle) private var symbolStyle
     /// Tone of the standard thumbnail once measured here; triggers the switch to the dark-mode variant.
     @State private var measuredTone: IconTone?
 
@@ -89,22 +164,33 @@ private struct IconTile: View {
     /// Measured in light mode too: the image isn't reloaded when the appearance changes,
     /// so a tile that loaded in light mode would otherwise never find out.
     private var needsMeasuring: Bool {
-        icon.hasDarkModeVariant && standardTone == nil
+        // Only the automatic choice depends on the tone (and only then is the standard shown).
+        logoStyle.variant == .automatic && icon.hasDarkModeVariant && standardTone == nil
     }
 
     var body: some View {
         VStack(spacing: 6) {
-            // In dark mode: the dark-mode variant for dark logos, and single-colour logos in the text colour.
-            RemoteImage(
-                url: icon.thumbnailURL(darkMode: isDark, standardTone: standardTone),
-                isTemplate: isDark && icon.source.isMonochrome,
-                onLoad: needsMeasuring ? recordStandardTone : nil
-            ) {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(.quaternary)
+            Group {
+                if icon.isSystemSymbol {
+                    if let symbolStyle {
+                        SystemSymbolImage(name: icon.name, style: symbolStyle)
+                    } else {
+                        SystemSymbolImage(name: icon.name)
+                    }
+                } else {
+                    // In dark mode: the dark-mode variant for dark logos, and single-colour logos in the text colour.
+                    RemoteImage(
+                        url: icon.thumbnailURL(label: icon.variantLabel(for: logoStyle.variant, darkMode: isDark, standardTone: standardTone)),
+                        isTemplate: isDark && icon.source.isMonochrome,
+                        onLoad: needsMeasuring ? recordStandardTone : nil
+                    ) {
+                        RoundedRectangle(cornerRadius: size / 6)
+                            .fill(.quaternary)
+                    }
+                }
             }
             .foregroundStyle(.primary)
-            .frame(width: 48, height: 48)
+            .frame(width: size, height: size)
 
             Text(icon.title)
                 .font(.caption2)
@@ -115,7 +201,7 @@ private struct IconTile: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
-        .frame(width: 96)
+        .frame(width: IconTileSize.tileWidth(for: size))
         .padding(8)
         .contentShape(Rectangle())
     }
