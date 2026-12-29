@@ -359,7 +359,7 @@ private struct QuickResultRow: View {
                     Button {
                         onCopyName(icon.name)
                     } label: {
-                        Text("Copy Name", comment: "Menu item and button that copies an SF Symbol's name, e.g. speaker.plus.")
+                        Text("Copy", comment: "Button that copies an SF Symbol's name and image in the quick search panel.")
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
