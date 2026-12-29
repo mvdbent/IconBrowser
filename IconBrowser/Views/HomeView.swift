@@ -355,10 +355,20 @@ struct HomeView: View {
         }
     }
 
-    /// Open detail view for selected icon.
+    /// Open detail view for selected icon, or first result if none selected.
     private func openSelected(from icons: [IconEntry]) {
-        guard let icon = icons.first(where: { $0.id == selectedID }) else { return }
-        onOpen(icon)
+        guard !icons.isEmpty else { return }
+
+        // Try to open the selected icon
+        if let icon = icons.first(where: { $0.id == selectedID }) {
+            onOpen(icon)
+            return
+        }
+
+        // No selection: open first result
+        if let firstIcon = icons.first {
+            onOpen(firstIcon)
+        }
     }
 
     /// Copy the selected icon (same as double-click behavior).
