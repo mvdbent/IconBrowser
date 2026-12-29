@@ -131,30 +131,16 @@ struct HomeView: View {
                 .padding(.top, 8)
 
             if !isSearching {
-                HStack(spacing: 12) {
-                    Button {
-                        onBrowse(.all, "")
-                    } label: {
-                        Label {
-                            Text("Browse All Icons", comment: "Prominent button on the start screen that opens the full icon list.")
-                        } icon: {
-                            Image(systemName: "square.grid.2x2")
-                        }
+                Button {
+                    onBrowse(.all, "")
+                } label: {
+                    Label {
+                        Text("Browse All Icons", comment: "Prominent button on the start screen that opens the full icon list.")
+                    } icon: {
+                        Image(systemName: "square.grid.2x2")
                     }
-                    .buttonStyle(.borderedProminent)
-
-                    Button {
-                        onBrowse(.source(.sfSymbols), "")
-                    } label: {
-                        Label {
-                            Text("Browse All SF Symbols", comment: "Button on the start screen that opens the list of all SF Symbols.")
-                        } icon: {
-                            SourceLogo(source: .sfSymbols)
-                        }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(catalog.count(for: .sfSymbols) == 0)
                 }
+                .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(catalog.isLoading)
                 .padding(.top, 4)
@@ -164,20 +150,15 @@ struct HomeView: View {
 
     private var subtitle: Text {
         if catalog.isLoading {
-            return Text("Loading icons and logos…", comment: "Subtitle on the start screen while the icon catalogs are downloading.")
+            return Text("Loading icons…", comment: "Subtitle on the start screen while the icon catalogs are downloading.")
         }
-        // The online logo collections; SF Symbols come from macOS itself and are counted apart.
-        let sourceCount = IconSource.allCases.filter { $0.isLogoCollection && catalog.count(for: $0) > 0 }.count
-        let symbolCount = catalog.count(for: .sfSymbols)
-        guard symbolCount > 0 else {
-            return Text(
-                "\(catalog.logoCount.formatted()) icons and logos from \(sourceCount) online sources.",
-                comment: "Subtitle on the start screen when SF Symbols aren't available. The first variable is the formatted number of logos, the second the number of online sources."
-            )
-        }
+        // All sources including SF Symbols
+        let sourceCount = IconSource.allCases.filter { ($0.isLogoCollection || $0 == .sfSymbols) && catalog.count(for: $0) > 0 }.count
+        let totalCount = catalog.icons.count
+
         return Text(
-            "\(catalog.logoCount.formatted()) icons and logos from \(sourceCount) online sources, plus \(symbolCount.formatted()) SF Symbols available on this Mac.",
-            comment: "Subtitle on the start screen. The first variable is the formatted number of logos, the second the number of online sources, the third the number of SF Symbols this Mac's macOS version has."
+            "\(totalCount.formatted()) icons from \(sourceCount) sources.",
+            comment: "Subtitle on the start screen. The first variable is the total icon count, the second is the source count including SF Symbols."
         )
     }
 
@@ -246,8 +227,8 @@ struct HomeView: View {
             Text("Sources", comment: "Sidebar section header listing the icon sources.")
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
-                // The logo collections; SF Symbols has its own button above.
-                ForEach(IconSource.allCases.filter(\.isLogoCollection)) { source in
+                // All icon sources including SF Symbols
+                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }) { source in
                     Button {
                         onBrowse(.source(source), "")
                     } label: {

@@ -85,6 +85,7 @@
     },
     "%@ icons and logos from %lld online sources, plus %@ SF Symbols available on this Mac." : {
       "comment" : "Subtitle on the start screen. The first variable is the formatted number of logos, the second the number of online sources, the third the number of SF Symbols this Mac's macOS version has.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -102,6 +103,7 @@
     },
     "%@ icons and logos from %lld online sources." : {
       "comment" : "Subtitle on the start screen when SF Symbols aren't available. The first variable is the formatted number of logos, the second the number of online sources.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -113,6 +115,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ iconen en logo’s uit %2$lld online bronnen."
+          }
+        }
+      }
+    },
+    "%@ icons from %lld sources." : {
+      "comment" : "Subtitle on the start screen. The first variable is the total icon count, the second is the source count including SF Symbols.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ icons from %2$lld sources."
           }
         }
       }
@@ -245,7 +258,7 @@
       }
     },
     "Automatic" : {
-      "comment" : "Logo variant choice: standard, or the dark-mode variant for dark logos in dark mode.",
+      "comment" : "Logo variant choice: standard, or the dark-mode variant for dark icons in dark mode.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -378,8 +391,12 @@
         }
       }
     },
+    "Brand icons as SVG" : {
+      "comment" : "Description of the Simple Icons source on the start screen."
+    },
     "Brand logos as SVG" : {
       "comment" : "Description of the Simple Icons source on the start screen.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -413,6 +430,7 @@
     },
     "Browse All SF Symbols" : {
       "comment" : "Button on the start screen that opens the list of all SF Symbols.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1109,8 +1127,12 @@
         }
       }
     },
+    "Light and Dark mean different things per source; icons without that variant show their standard version." : {
+      "comment" : "Tooltip of the logo variant setting."
+    },
     "Light and Dark mean different things per source; logos without that variant show their standard version." : {
       "comment" : "Tooltip of the logo variant setting.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1158,6 +1180,7 @@
     },
     "Loading icons and logos…" : {
       "comment" : "Subtitle on the start screen while the icon catalogs are downloading.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1168,7 +1191,7 @@
       }
     },
     "Loading icons…" : {
-      "comment" : "Progress message while the icon catalogs are downloading.",
+      "comment" : "Progress message while the icon catalogs are downloading.\nSubtitle on the start screen while the icon catalogs are downloading.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1716,6 +1739,9 @@
         }
       }
     },
+    "Search %@ icons." : {
+      "comment" : "Hint in the empty quick search panel. The variable is the formatted number of icons."
+    },
     "Search %@ logos and copy a link." : {
       "comment" : "Hint in the empty quick search panel. The variable is the formatted number of icons.",
       "extractionState" : "stale",
@@ -1730,6 +1756,7 @@
     },
     "Search %@ logos and SF Symbols, and copy a link or name." : {
       "comment" : "Hint in the empty quick search panel. The variable is the formatted number of logos and symbols.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1750,6 +1777,9 @@
         }
       }
     },
+    "Search icons" : {
+      "comment" : "Placeholder of the search field in the quick search panel."
+    },
     "Search Icons" : {
       "comment" : "Edit menu item (⌘F) that puts the cursor in the search field.",
       "localizations" : {
@@ -1760,6 +1790,9 @@
           }
         }
       }
+    },
+    "Search icons (⌥⇧⌘L)" : {
+      "comment" : "Tooltip of the menu bar icon that opens the quick search panel."
     },
     "Search icons…" : {
       "comment" : "Placeholder of the search field in the toolbar.",
@@ -1774,6 +1807,7 @@
     },
     "Search logos" : {
       "comment" : "Placeholder of the search field in the quick search panel.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1785,6 +1819,7 @@
     },
     "Search logos (⌥⇧⌘L)" : {
       "comment" : "Tooltip of the menu bar icon that opens the quick search panel.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2364,8 +2399,12 @@
         }
       }
     },
+    "Used for Copy and Save As; icons without this format use the closest one." : {
+      "comment" : "Tooltip of the logo format setting."
+    },
     "Used for Copy and Save As; logos without this format use the closest one." : {
       "comment" : "Tooltip of the logo format setting.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {

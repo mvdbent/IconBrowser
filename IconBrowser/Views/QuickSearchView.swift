@@ -96,7 +96,7 @@ struct QuickSearchView: View {
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             TextField(text: $query) {
-                Text("Search logos", comment: "Placeholder of the search field in the quick search panel.")
+                Text("Search icons", comment: "Placeholder of the search field in the quick search panel.")
             }
             .textFieldStyle(.plain)
             .font(.title3)
@@ -138,7 +138,7 @@ struct QuickSearchView: View {
                 Text("Loading icons…", comment: "Progress message while the icon catalogs are downloading.")
             }
         } else if query.trimmingCharacters(in: .whitespaces).isEmpty {
-            Text("Search \(catalog.icons.count.formatted()) logos and SF Symbols, and copy a link or name.", comment: "Hint in the empty quick search panel. The variable is the formatted number of logos and symbols.")
+            Text("Search \(catalog.icons.count.formatted()) icons.", comment: "Hint in the empty quick search panel. The variable is the formatted number of icons.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding()

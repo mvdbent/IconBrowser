@@ -19,7 +19,7 @@ enum LogoVariantChoice: String, CaseIterable, Identifiable {
     var label: Text {
         switch self {
         case .automatic:
-            return Text("Automatic", comment: "Logo variant choice: standard, or the dark-mode variant for dark logos in dark mode.")
+            return Text("Automatic", comment: "Logo variant choice: standard, or the dark-mode variant for dark icons in dark mode.")
         default:
             return Text(IconEntry.variantDisplayName(variantKey ?? "Standard"))
         }
@@ -72,7 +72,7 @@ struct LogoStyleSection<Header: View>: View {
                     Image(systemName: "circle.lefthalf.filled")
                 }
             }
-            .help(Text("Light and Dark mean different things per source; logos without that variant show their standard version.", comment: "Tooltip of the logo variant setting."))
+            .help(Text("Light and Dark mean different things per source; icons without that variant show their standard version.", comment: "Tooltip of the logo variant setting."))
 
             Picker(selection: $style.format) {
                 ForEach(IconFormat.allCases) { format in
@@ -85,7 +85,7 @@ struct LogoStyleSection<Header: View>: View {
                     Image(systemName: "doc")
                 }
             }
-            .help(Text("Used for Copy and Save As; logos without this format use the closest one.", comment: "Tooltip of the logo format setting."))
+            .help(Text("Used for Copy and Save As; icons without this format use the closest one.", comment: "Tooltip of the logo format setting."))
         } header: {
             header
         }

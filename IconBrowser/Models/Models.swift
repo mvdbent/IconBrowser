@@ -27,7 +27,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .native: return LocalizedStringResource("The collection from dashboardicons.com", comment: "Description of the Dashboard Icons source on the start screen.")
         case .selfhst: return LocalizedStringResource("Icons for self-hosted apps", comment: "Description of the selfh.st icon source on the start screen.")
         case .lobehub: return LocalizedStringResource("Logos of AI services and models", comment: "Description of the LobeHub icon source on the start screen.")
-        case .simpleIcons: return LocalizedStringResource("Brand logos as SVG", comment: "Description of the Simple Icons source on the start screen.")
+        case .simpleIcons: return LocalizedStringResource("Brand icons as SVG", comment: "Description of the Simple Icons source on the start screen.")
         case .devicons: return LocalizedStringResource("Developer, brand, and technology icons", comment: "Description of the Devicons source on the start screen.")
         case .sfSymbols: return LocalizedStringResource("Symbols built into macOS", comment: "Description of the SF Symbols source on the start screen.")
         }

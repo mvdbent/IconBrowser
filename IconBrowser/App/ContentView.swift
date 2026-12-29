@@ -477,11 +477,11 @@ struct ContentView: View {
         }
     }
 
-    /// "All Icons" shows the logo collections; a search there also finds SF Symbols.
+    /// "All Icons" shows all icons including SF Symbols.
     private func icons(in scope: BrowseScope, searching: Bool) -> [IconEntry] {
         switch scope {
         case .home, .all:
-            return searching ? catalog.icons : catalog.icons.filter { $0.source.isLogoCollection }
+            return catalog.icons
         case .source(let source):
             let icons = catalog.icons.filter { $0.source == source }
             // SF Symbols grouped by category; localized variants (e.g. "0.circle.hi") sort right

@@ -46,7 +46,7 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
             button.action = #selector(statusItemClicked)
             // Left click opens the panel; right click (or Control-click) shows a menu.
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            button.toolTip = String(localized: "Search logos (⌥⇧⌘L)", comment: "Tooltip of the menu bar icon that opens the quick search panel.")
+            button.toolTip = String(localized: "Search icons (⌥⇧⌘L)", comment: "Tooltip of the menu bar icon that opens the quick search panel.")
         }
 
         hotKey = GlobalHotKey(keyCode: kVK_ANSI_L, modifiers: cmdKey | optionKey | shiftKey) { [weak self] in
