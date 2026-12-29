@@ -25,6 +25,11 @@ struct IconButton: View {
                 },
                 onDoubleTap: performCopyAction
             ))
+            .onHover { isHovering in
+                if isHovering {
+                    onSelect?()
+                }
+            }
             // Icon and source names are data, not translatable text.
             .accessibilityLabel(Text(verbatim: "\(icon.title), \(icon.source.label)"))
             .accessibilityHint(Text("Double-click to copy, single-click for details", comment: "Accessibility hint for icon tiles: double-click copies, single-click shows details."))
