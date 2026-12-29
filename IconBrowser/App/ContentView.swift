@@ -100,12 +100,11 @@ struct ContentView: View {
     @AppStorage("appearance") private var appearance: AppAppearance = .system
     /// How SF Symbols are drawn by default (Settings → SF Symbols).
     @AppStorage(PreferenceKey.symbolStyle) private var defaultSymbolStyle = SymbolPreviewStyle.standard
-    /// The toolbar paint palette button's style for the SF Symbols overviews, until reset.
+    /// The toolbar rendering button's style for the SF Symbols in the grid, until reset.
     @State private var gridSymbolStyle: SymbolPreviewStyle?
-    @State private var isSymbolStylePresented = false
-    /// The toolbar icon style button's variant and format for the icon overviews, until reset.
+    /// The toolbar rendering button's variant for icons in the grid, until reset.
     @State private var gridLogoStyle: LogoPreviewStyle?
-    @State private var isLogoStylePresented = false
+    @State private var isSymbolStylePresented = false
     /// Logo variant and format, set in Settings → Rendering.
     @AppStorage(PreferenceKey.logoVariant) private var defaultLogoVariant = LogoVariantChoice.automatic
     @AppStorage(PreferenceKey.logoFormat) private var defaultLogoFormat = IconFormat.svg
@@ -141,12 +140,11 @@ struct ContentView: View {
                 historyButtons
             }
             ToolbarItemGroup {
-                // In "All Icons": both logo and SF Symbol style controls
+                // In "All Icons": combined rendering controls for both icons and SF Symbols
                 if scope == .all {
-                    logoStyleButton
-                    symbolStyleButton
+                    renderingButton
                 }
-                // In pure SF Symbols views: only symbol controls
+                // In pure SF Symbols views: only symbol rendering controls
                 else if isSymbolScope {
                     symbolStyleButton
                 }
@@ -266,51 +264,84 @@ struct ContentView: View {
         scope == .all ? (gridLogoStyle ?? defaultLogoStyle) : defaultLogoStyle
     }
 
-    /// Variant and format for icons in the grid, in a popover with the same controls as Settings.
-    private var logoStyleButton: some View {
+    /// Combined rendering controls for both icons and SF Symbols in "All Icons" view.
+    private var renderingButton: some View {
         Button {
-            isLogoStylePresented.toggle()
+            isSymbolStylePresented.toggle()
         } label: {
             Label {
-                Text("Icons", comment: "Label of the toolbar button that sets the variant and format of all icons in the grid.")
+                Text("Rendering", comment: "Label of the toolbar button that opens rendering controls for icons and SF Symbols.")
             } icon: {
-                Image(systemName: "photo.on.rectangle.angled")
+                Image(systemName: "paintpalette")
             }
         }
-        .help(Text("Variant and format of the icons", comment: "Tooltip of the toolbar button that styles all icons in the grid."))
-        .popover(isPresented: $isLogoStylePresented, arrowEdge: .bottom) {
+        .help(Text("Rendering options for icons and SF Symbols", comment: "Tooltip of the toolbar rendering button."))
+        .popover(isPresented: $isSymbolStylePresented, arrowEdge: .bottom) {
             VStack(spacing: 0) {
-                LogoStyleSection(style: Binding(
-                    get: { gridLogoStyle ?? defaultLogoStyle },
-                    set: { gridLogoStyle = $0 }
-                )) {
-                    Text("Icons", comment: "Header in the icon style popover.")
-                        .font(.headline)
+                // Icons section: only Variant (no Format)
+                Form {
+                    Section {
+                        Picker(selection: Binding(
+                            get: { (gridLogoStyle ?? defaultLogoStyle).variant },
+                            set: { newVariant in
+                                let currentFormat = (gridLogoStyle ?? defaultLogoStyle).format
+                                gridLogoStyle = LogoPreviewStyle(variant: newVariant, format: currentFormat)
+                            }
+                        )) {
+                            ForEach(LogoVariantChoice.allCases) { choice in
+                                choice.label.tag(choice)
+                            }
+                        } label: {
+                            Label {
+                                Text("Variant", comment: "Label of the picker that chooses the icon variant.")
+                            } icon: {
+                                Image(systemName: "circle.lefthalf.filled")
+                            }
+                        }
+                    } header: {
+                        Text("Icons", comment: "Header for icon rendering section.")
+                            .font(.headline)
+                    }
                 }
+                .formStyle(.grouped)
+                .scrollDisabled(true)
+                .scrollContentBackground(.hidden)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 14)
-                if let gridLogoStyle, gridLogoStyle != defaultLogoStyle {
+
+                Divider()
+                    .padding(.vertical, 8)
+
+                // SF Symbols section
+                SymbolStyleForm(style: Binding(
+                    get: { gridSymbolStyle ?? defaultSymbolStyle },
+                    set: { gridSymbolStyle = $0 }
+                ))
+
+                // Reset button if any overrides are active
+                if (gridLogoStyle != nil && gridLogoStyle != defaultLogoStyle) ||
+                   (gridSymbolStyle != nil && gridSymbolStyle != defaultSymbolStyle) {
                     Button {
-                        // Back to the default from Settings.
                         self.gridLogoStyle = nil
+                        self.gridSymbolStyle = nil
                     } label: {
-                        Text("Reset", comment: "Button in the icon style popover that restores the default variant and format.")
+                        Text("Reset", comment: "Button that resets all rendering options to defaults.")
                     }
                     .padding(.bottom, 14)
                 }
             }
-            .frame(width: 300)
+            .frame(width: 380)
             .controlSize(.small)
         }
     }
 
-    /// Rendering mode, weight and colours for every symbol in the grid, in a popover with the
-    /// same controls as the detail sheet. Starts from the default in Settings.
+    /// Rendering mode, weight and colours for SF Symbols only (used in pure SF Symbols views).
     private var symbolStyleButton: some View {
         Button {
             isSymbolStylePresented.toggle()
         } label: {
             Label {
-                Text("SF Symbols", comment: "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.")
+                Text("Rendering", comment: "Label of the toolbar button that sets the rendering mode, weight and colours of SF Symbols.")
             } icon: {
                 Image(systemName: "paintpalette")
             }
@@ -324,7 +355,6 @@ struct ContentView: View {
                 ))
                 if let gridSymbolStyle, gridSymbolStyle != defaultSymbolStyle {
                     Button {
-                        // Back to the default from Settings.
                         self.gridSymbolStyle = nil
                     } label: {
                         Text("Reset", comment: "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.")

@@ -1005,7 +1005,7 @@
       }
     },
     "Icons" : {
-      "comment" : "Header in the icon style popover.\nLabel of the toolbar button that sets the variant and format of all icons in the grid.\nSettings → Rendering: section header for the logo collections.",
+      "comment" : "Header for icon rendering section.\nSettings → Rendering: section header for the logo collections.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1642,7 +1642,7 @@
       }
     },
     "Rendering" : {
-      "comment" : "Label of the SF Symbol rendering mode picker in the detail sheet.\nSettings tab with the default variant and format of icons and the default style and copy options of SF Symbols.",
+      "comment" : "Label of the SF Symbol rendering mode picker in the detail sheet.\nLabel of the toolbar button that opens rendering controls for icons and SF Symbols.\nLabel of the toolbar button that sets the rendering mode, weight and colours of SF Symbols.\nSettings tab with the default variant and format of icons and the default style and copy options of SF Symbols.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1663,8 +1663,11 @@
         }
       }
     },
+    "Rendering options for icons and SF Symbols" : {
+      "comment" : "Tooltip of the toolbar rendering button."
+    },
     "Reset" : {
-      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.\nButton in the icon style popover that restores the default variant and format.",
+      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.\nButton that resets all rendering options to defaults.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1886,7 +1889,7 @@
       }
     },
     "SF Symbols" : {
-      "comment" : "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.\nSettings tab with the default rendering mode, weight and colours of SF Symbols.",
+      "comment" : "Settings tab with the default rendering mode, weight and colours of SF Symbols.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2488,7 +2491,7 @@
       }
     },
     "Variant" : {
-      "comment" : "Detail sheet of a logo: label of the Standard/Light/Dark variant choice.",
+      "comment" : "Detail sheet of a logo: label of the Standard/Light/Dark variant choice.\nLabel of the picker that chooses the icon variant.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2511,6 +2514,7 @@
     },
     "Variant and format of the icons" : {
       "comment" : "Tooltip of the toolbar button that styles all icons in the grid.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
