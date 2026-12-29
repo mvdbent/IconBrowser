@@ -234,10 +234,10 @@ struct ContentView: View {
 
     // MARK: - SF Symbols style
 
-    /// "All SF Symbols" or one of the SF Symbols categories.
+    /// Scopes that contain SF Symbols: "All Icons", "SF Symbols", or SF Symbol categories.
     private var isSymbolScope: Bool {
         switch scope ?? .home {
-        case .source(.sfSymbols), .symbolCategory: return true
+        case .all, .source(.sfSymbols), .symbolCategory: return true
         default: return false
         }
     }
