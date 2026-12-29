@@ -495,8 +495,8 @@ struct ContentView: View {
             .tag(BrowseScope.all)
 
             Section {
-                // All icon sources including SF Symbols
-                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }) { source in
+                // All icon sources including SF Symbols, sorted alphabetically
+                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }.sorted(by: { $0.label < $1.label })) { source in
                     Label {
                         Text(source.label)
                     } icon: {

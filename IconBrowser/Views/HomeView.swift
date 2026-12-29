@@ -227,8 +227,8 @@ struct HomeView: View {
             Text("Sources", comment: "Sidebar section header listing the icon sources.")
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
-                // All icon sources including SF Symbols
-                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }) { source in
+                // All icon sources including SF Symbols, sorted alphabetically
+                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }.sorted(by: { $0.label < $1.label })) { source in
                     Button {
                         onBrowse(.source(source), "")
                     } label: {
