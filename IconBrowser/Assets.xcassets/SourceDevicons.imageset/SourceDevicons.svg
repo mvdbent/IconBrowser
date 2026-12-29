@@ -4,15 +4,8 @@
       <polygon points="0,0 128,0 128,128 16,128 0,112"/>
     </clipPath>
   </defs>
-  <rect width="128" height="128" fill="currentColor" clip-path="url(#notch)"/>
-  <text
-    x="64"
-    y="100"
-    text-anchor="middle"
-    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
-    font-weight="900"
-    font-size="100"
-    letter-spacing="-4"
-    fill="#000"
-  >D</text>
+  <g clip-path="url(#notch)">
+    <rect width="128" height="128" fill="currentColor"/>
+    <path d="M 36 25 L 36 103 L 67 103 C 82 103 94 91 94 76 L 94 52 C 94 37 82 25 67 25 Z M 51 40 L 67 40 C 73 40 79 46 79 52 L 79 76 C 79 82 73 88 67 88 L 51 88 Z" fill="#000" opacity="0.85"/>
+  </g>
 </svg>
