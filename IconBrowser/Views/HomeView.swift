@@ -15,6 +15,8 @@ struct HomeView: View {
     @State private var statusMessage: String?
     @State private var statusTimer: Timer?
     @State private var selectedID: IconEntry.ID?
+    @State private var isKeyboardNavigating = false
+    @State private var keyboardNavTimer: Timer?
     /// The source card under the pointer, highlighted to show it can be clicked.
     @State private var hoveredSource: IconSource?
     @FocusState private var isSearchFocused: Bool
@@ -292,7 +294,11 @@ struct HomeView: View {
                 IconButton(
                     icon: icon,
                     isSelected: icon.id == selectedID,
-                    onSelect: { selectedID = icon.id },
+                    onSelect: {
+                        // Ignore hover events during keyboard navigation
+                        guard !isKeyboardNavigating else { return }
+                        selectedID = icon.id
+                    },
                     onOpen: { onOpen(icon) },
                     onStatus: { statusMessage = $0 }
                 )
@@ -323,6 +329,13 @@ struct HomeView: View {
     /// Move selection by offset in the given icon list.
     private func moveSelection(by offset: Int, in icons: [IconEntry], columns: Int, proxy: ScrollViewProxy) {
         guard !icons.isEmpty else { return }
+
+        // Enable keyboard navigation mode (disables hover for 500ms)
+        isKeyboardNavigating = true
+        keyboardNavTimer?.invalidate()
+        keyboardNavTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
+            isKeyboardNavigating = false
+        }
 
         // If nothing selected, select first item
         guard let currentIndex = icons.firstIndex(where: { $0.id == selectedID }) else {
