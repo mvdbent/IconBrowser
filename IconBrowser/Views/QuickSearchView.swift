@@ -243,8 +243,8 @@ struct QuickSearchView: View {
     }
 
     private func copyName(_ name: String) {
-        IconExport.copyName(name)
-        showConfirmation(String(localized: "Name copied", comment: "Confirmation after copying an SF Symbol's name."))
+        let format = SymbolExport.copyNameAndImage(name: name, style: symbolStyle)
+        showConfirmation(String(localized: "Name and image copied (\(format.label))", comment: "Confirmation after copying an SF Symbol's name and image. The variable is PNG or SVG."))
     }
 
     private func showConfirmation(_ message: String) {
