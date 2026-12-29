@@ -6,7 +6,7 @@ enum IconFormat: String, CaseIterable, Identifiable {
 }
 
 enum IconSource: String, CaseIterable, Identifiable {
-    case native, selfhst, lobehub, simpleIcons, sfSymbols
+    case native, selfhst, lobehub, simpleIcons, devicons, sfSymbols
 
     var id: String { rawValue }
 
@@ -16,6 +16,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return "selfh.st"
         case .lobehub: return "LobeHub"
         case .simpleIcons: return "Simple Icons"
+        case .devicons: return "Devicons"
         case .sfSymbols: return "SF Symbols"
         }
     }
@@ -27,6 +28,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return LocalizedStringResource("Icons for self-hosted apps", comment: "Description of the selfh.st icon source on the start screen.")
         case .lobehub: return LocalizedStringResource("Logos of AI services and models", comment: "Description of the LobeHub icon source on the start screen.")
         case .simpleIcons: return LocalizedStringResource("Brand logos as SVG", comment: "Description of the Simple Icons source on the start screen.")
+        case .devicons: return LocalizedStringResource("Developer, brand, and technology icons", comment: "Description of the Devicons source on the start screen.")
         case .sfSymbols: return LocalizedStringResource("Symbols built into macOS", comment: "Description of the SF Symbols source on the start screen.")
         }
     }
@@ -40,7 +42,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         switch self {
         case .native, .selfhst: return "Light"
         case .lobehub: return "Dark"
-        case .simpleIcons, .sfSymbols: return nil
+        case .simpleIcons, .devicons, .sfSymbols: return nil
         }
     }
 
@@ -69,6 +71,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return URL(string: "https://selfh.st/icons")
         case .lobehub: return URL(string: "https://lobehub.com/icons")
         case .simpleIcons: return URL(string: "https://simpleicons.org")
+        case .devicons: return URL(string: "https://devicons.io")
         case .sfSymbols: return URL(string: "https://developer.apple.com/sf-symbols/")
         }
     }
@@ -80,6 +83,7 @@ enum IconSource: String, CaseIterable, Identifiable {
         case .selfhst: return URL(string: "https://github.com/selfhst/icons")
         case .lobehub: return URL(string: "https://github.com/lobehub/lobe-icons")
         case .simpleIcons: return URL(string: "https://github.com/simple-icons/simple-icons")
+        case .devicons: return URL(string: "https://github.com/vorillaz/devicons")
         case .sfSymbols: return nil
         }
     }

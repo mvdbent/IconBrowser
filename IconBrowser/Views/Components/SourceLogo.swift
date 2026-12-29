@@ -10,6 +10,7 @@ extension IconSource {
         case .selfhst: return .sourceSelfhst
         case .lobehub: return .sourceLobeHub
         case .simpleIcons: return .sourceSimpleIcons
+        case .devicons: return .sourceDevicons
         case .sfSymbols: return nil
         }
     }

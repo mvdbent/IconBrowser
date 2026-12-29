@@ -45,9 +45,10 @@ final class IconCatalog {
         async let selfhst = loadSafely(.selfhst) { try await SelfhstLoader.load() }
         async let lobehub = loadSafely(.lobehub) { try await LobeHubLoader.load() }
         async let simpleIcons = loadSafely(.simpleIcons) { try await SimpleIconsLoader.load() }
+        async let devicons = loadSafely(.devicons) { try await DeviconsLoader.load() }
         async let sfSymbols = loadSafely(.sfSymbols) { try await SFSymbolsLoader.load() }
 
-        let results = await [native, selfhst, lobehub, simpleIcons, sfSymbols]
+        let results = await [native, selfhst, lobehub, simpleIcons, devicons, sfSymbols]
         icons = results.flatMap { $0 }.sorted { $0.title.lowercased() < $1.title.lowercased() }
         summarize()
         isLoading = false

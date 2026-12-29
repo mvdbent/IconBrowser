@@ -769,6 +769,9 @@
         }
       }
     },
+    "Developer, brand, and technology icons" : {
+      "comment" : "Description of the Devicons source on the start screen."
+    },
     "Devices" : {
       "comment" : "SF Symbols category.",
       "localizations" : {

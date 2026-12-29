@@ -239,6 +239,50 @@ enum SimpleIconsLoader {
     }
 }
 
+// MARK: - Devicons (devicons.io)
+
+/// JSON structure for devicons.io search-index.json entries
+private struct DeviconsEntryRaw: Codable {
+    let id: String
+    let name: String
+    let description: String?
+    let icons: [String]
+    let tags: [String]
+    let deprecated: Bool
+    let aliases: [String]
+}
+
+/// Loads 1,401+ developer and technology icons from devicons.io
+enum DeviconsLoader {
+    private static let dataURL = URL(string: "https://devicons.io/search-index.json")!
+    private static let base = "https://devicons.io/devicons/icons"
+
+    static func load() async throws -> [IconEntry] {
+        let (data, _) = try await URLSession.shared.data(from: dataURL)
+        let raw = try JSONDecoder().decode([DeviconsEntryRaw].self, from: data)
+
+        return raw.compactMap { entry in
+            // Skip deprecated icons
+            guard !entry.deprecated else { return nil }
+
+            // Build SVG URL from id
+            guard let url = URL(string: "\(base)/\(entry.id).svg") else { return nil }
+
+            let asset = IconAsset(label: "Standard", format: .svg, url: url)
+
+            return IconEntry(
+                id: "devicons:\(entry.id)",
+                name: entry.id,
+                title: entry.name,
+                source: .devicons,
+                aliases: entry.aliases + entry.tags,
+                categories: entry.tags,
+                assets: [asset]
+            )
+        }
+    }
+}
+
 // MARK: - SF Symbols (from macOS itself)
 
 /// Reads the SF Symbols that the running macOS has, from the system's own symbol metadata.
