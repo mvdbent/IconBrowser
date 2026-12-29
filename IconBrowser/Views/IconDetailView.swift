@@ -393,13 +393,15 @@ struct IconDetailView: View {
                 if !tags.isEmpty {
                     SymbolInfoRow(
                         title: Text("Tags:", comment: "Detail sheet of an SF Symbol: label before its SF Symbols categories."),
-                        items: tags
+                        items: tags,
+                        stacked: true
                     )
                 }
                 if !aliases.isEmpty {
                     SymbolInfoRow(
                         title: Text("Aliases:", comment: "Detail sheet of a logo: label before other names the icon is known by."),
-                        items: aliases
+                        items: aliases,
+                        stacked: true
                     )
                 }
             }
@@ -679,9 +681,8 @@ private struct SymbolInfoRow: View {
                 chips
             }
         } else {
-            HStack(alignment: .top, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
                 label
-                    .padding(.top, 3)  // Align with chip text, not chip padding
                 chips
             }
         }
