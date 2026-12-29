@@ -1240,6 +1240,9 @@
         }
       }
     },
+    "macOS app icons from the community" : {
+      "comment" : "Description of the AppCatalog source on the start screen."
+    },
     "Maps" : {
       "comment" : "SF Symbols category.",
       "localizations" : {
@@ -2224,6 +2227,12 @@
           }
         }
       }
+    },
+    "The AppCatalog icon data couldn't be read." : {
+      "comment" : "Load error when JSON is malformed"
+    },
+    "The AppCatalog icon data file couldn't be found in the app bundle." : {
+      "comment" : "Load error when appcatalog-icons.json is missing"
     },
     "The collection from dashboardicons.com" : {
       "comment" : "Description of the Dashboard Icons source on the start screen.",

@@ -402,3 +402,75 @@ enum SFSymbolsLoader {
         return (running.majorVersion, running.minorVersion) >= required
     }
 }
+
+// MARK: - AppCatalog (macOS apps from appcatalog.cloud)
+
+private struct AppCatalogEntryRaw: Codable {
+    let bundleId: String
+    let name: String
+    let description: String?
+    let teamId: String?
+    let iconUrl: String
+    let aliases: [String]?
+    let categories: [String]?
+}
+
+private struct AppCatalogData: Codable {
+    let version: String
+    let lastUpdated: String
+    let source: String
+    let iconCount: Int
+    let icons: [AppCatalogEntryRaw]
+}
+
+enum AppCatalogLoader {
+    enum LoadError: LocalizedError {
+        case resourceNotFound
+        case invalidFormat
+
+        var errorDescription: String? {
+            switch self {
+            case .resourceNotFound:
+                return String(localized: "The AppCatalog icon data file couldn't be found in the app bundle.", comment: "Load error when appcatalog-icons.json is missing")
+            case .invalidFormat:
+                return String(localized: "The AppCatalog icon data couldn't be read.", comment: "Load error when JSON is malformed")
+            }
+        }
+    }
+
+    static func load() async throws -> [IconEntry] {
+        // Load from app bundle (like SF Symbols does with system files)
+        guard let url = Bundle.main.url(forResource: "appcatalog-icons", withExtension: "json") else {
+            throw LoadError.resourceNotFound
+        }
+
+        let data = try Data(contentsOf: url)
+        let container = try JSONDecoder().decode(AppCatalogData.self, from: data)
+
+        return container.icons.compactMap { entry -> IconEntry? in
+            // Validate required fields
+            guard !entry.bundleId.isEmpty,
+                  !entry.name.isEmpty,
+                  let iconURL = URL(string: entry.iconUrl) else {
+                return nil
+            }
+
+            // AppCatalog only has PNG icons (no SVG/WebP variants)
+            let asset = IconAsset(
+                label: "Standard",
+                format: .png,
+                url: iconURL
+            )
+
+            return IconEntry(
+                id: "appcatalog:\(entry.bundleId)",
+                name: entry.bundleId,
+                title: entry.name,
+                source: .appCatalog,
+                aliases: entry.aliases ?? [],
+                categories: entry.categories ?? [],
+                assets: [asset]
+            )
+        }
+    }
+}

@@ -23,6 +23,7 @@
 		9D198E6930DC03E6008FE271 /* IconTone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D198E6830DC03E6008FE271 /* IconTone.swift */; };
 		9D198E6C30DC08E1008FE271 /* IconBrowser-InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9D198E6A30DC08E1008FE271 /* IconBrowser-InfoPlist.xcstrings */; };
 		9D198E6D30DC08E1008FE271 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9D198E6B30DC08E1008FE271 /* Localizable.xcstrings */; };
+		9DD4544B30E3FC0500CBF530 /* appcatalog-icons.json in Resources */ = {isa = PBXBuildFile; fileRef = 9DD4544A30E3FC0500CBF530 /* appcatalog-icons.json */; };
 		9DD59F8F30E256BC0027960F /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DD59F8E30E256BC0027960F /* AppUpdater.swift */; };
 		9DD59F9230E256FE0027960F /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 9DD59F9130E256FE0027960F /* Sparkle */; };
 		9DD59F9430E261810027960F /* SystemSymbolImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DD59F9330E261810027960F /* SystemSymbolImage.swift */; };
@@ -54,12 +55,13 @@
 		9D198E6830DC03E6008FE271 /* IconTone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconTone.swift; sourceTree = "<group>"; };
 		9D198E6A30DC08E1008FE271 /* IconBrowser-InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "IconBrowser-InfoPlist.xcstrings"; sourceTree = "<group>"; };
 		9D198E6B30DC08E1008FE271 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		9DD4544A30E3FC0500CBF530 /* appcatalog-icons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "appcatalog-icons.json"; path = "Resources/appcatalog-icons.json"; sourceTree = "<group>"; };
 		9DD59F8E30E256BC0027960F /* AppUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
 		9DD59F9330E261810027960F /* SystemSymbolImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSymbolImage.swift; sourceTree = "<group>"; };
 		9DD59F9530E26CCD0027960F /* SymbolColorControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolColorControl.swift; sourceTree = "<group>"; };
 		9DD59F9730E277700027960F /* SymbolExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolExport.swift; sourceTree = "<group>"; };
 		9DD59F9930E277AF0027960F /* CopyImageAsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyImageAsSheet.swift; sourceTree = "<group>"; };
-		9DD59F9B30E2849C0027960F /* LogoStyle.swift */ = {isa = PBXFileReference; path = LogoStyle.swift; sourceTree = "<group>"; };
+		9DD59F9B30E2849C0027960F /* LogoStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoStyle.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000F1 /* IconBrowser.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = IconBrowser.icon; sourceTree = "<group>"; };
 		CB22CEDC1F738C8196D5B084 /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
 		CC85C4484F79DA4907ED1D05 /* IconBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconBrowserApp.swift; sourceTree = "<group>"; };
@@ -84,6 +86,7 @@
 		7EA0374CC28AD66751AA6FC3 /* IconBrowser */ = {
 			isa = PBXGroup;
 			children = (
+				9DD4544A30E3FC0500CBF530 /* appcatalog-icons.json */,
 				9D198E6A30DC08E1008FE271 /* IconBrowser-InfoPlist.xcstrings */,
 				9D198E6B30DC08E1008FE271 /* Localizable.xcstrings */,
 				A1C0DE0000000000000000F1 /* IconBrowser.icon */,
@@ -246,6 +249,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1C0DE0000000000000000B1 /* IconBrowser.icon in Resources */,
+				9DD4544B30E3FC0500CBF530 /* appcatalog-icons.json in Resources */,
 				0086EE7C9669362317D56B12 /* Assets.xcassets in Resources */,
 				9D198E6C30DC08E1008FE271 /* IconBrowser-InfoPlist.xcstrings in Resources */,
 				9D198E6D30DC08E1008FE271 /* Localizable.xcstrings in Resources */,

@@ -11,6 +11,7 @@ extension IconSource {
         case .lobehub: return .sourceLobeHub
         case .simpleIcons: return .sourceSimpleIcons
         case .devicons: return .sourceDevicons
+        case .appCatalog: return .sourceAppCatalog
         case .sfSymbols: return nil
         }
     }
