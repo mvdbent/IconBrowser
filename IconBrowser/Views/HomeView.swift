@@ -14,6 +14,7 @@ struct HomeView: View {
     @State private var heroQuery = ""
     @State private var statusMessage: String?
     @State private var statusTimer: Timer?
+    @State private var selectedID: IconEntry.ID?
     /// The source card under the pointer, highlighted to show it can be clicked.
     @State private var hoveredSource: IconSource?
     @FocusState private var isSearchFocused: Bool
@@ -27,11 +28,12 @@ struct HomeView: View {
 
     var body: some View {
         GeometryReader { proxy in
+            let searchResults = IconEntry.search(catalog.icons, query: heroQuery)
             ScrollView {
                 VStack(spacing: 36) {
                     hero
                     if isSearching {
-                        suggestions(IconEntry.search(catalog.icons, query: heroQuery))
+                        suggestions(searchResults)
                     } else {
                         sources
                     }
@@ -49,6 +51,32 @@ struct HomeView: View {
                     minHeight: proxy.size.height,
                     alignment: isSearching ? .top : .center
                 )
+            }
+            // Keyboard navigation for search results (works even when search field has focus)
+            .onKeyPress(.leftArrow) {
+                guard isSearching else { return .ignored }
+                moveSelection(by: -1, in: searchResults, columns: columnsCount(for: proxy.size.width))
+                return .handled
+            }
+            .onKeyPress(.rightArrow) {
+                guard isSearching else { return .ignored }
+                moveSelection(by: 1, in: searchResults, columns: columnsCount(for: proxy.size.width))
+                return .handled
+            }
+            .onKeyPress(.upArrow) {
+                guard isSearching else { return .ignored }
+                moveSelection(by: -columnsCount(for: proxy.size.width), in: searchResults, columns: columnsCount(for: proxy.size.width))
+                return .handled
+            }
+            .onKeyPress(.downArrow) {
+                guard isSearching else { return .ignored }
+                moveSelection(by: columnsCount(for: proxy.size.width), in: searchResults, columns: columnsCount(for: proxy.size.width))
+                return .handled
+            }
+            .onKeyPress(characters: ["c"], phases: .down) { press in
+                guard press.modifiers == .command, isSearching else { return .ignored }
+                copySelected(from: searchResults)
+                return .handled
             }
         }
         .navigationTitle(Text("Home", comment: "Sidebar item and window title for the start screen."))
@@ -254,6 +282,8 @@ struct HomeView: View {
             ForEach(icons) { icon in
                 IconButton(
                     icon: icon,
+                    isSelected: icon.id == selectedID,
+                    onSelect: { selectedID = icon.id },
                     onOpen: { onOpen(icon) },
                     onStatus: { statusMessage = $0 }
                 )
@@ -269,6 +299,60 @@ struct HomeView: View {
             notification: .announcementRequested,
             userInfo: [.announcement: message, .priority: NSAccessibilityPriorityLevel.high]
         )
+    }
+
+    /// Calculate number of columns in the grid based on available width.
+    private func columnsCount(for width: CGFloat) -> Int {
+        let tileWidth = IconTileSize.tileWidth(for: iconSize)
+        let spacing: CGFloat = 16
+        let padding: CGFloat = 80 // .padding(40) on both sides
+        let availableWidth = width - padding
+        return max(1, Int((availableWidth + spacing) / (tileWidth + spacing)))
+    }
+
+    /// Move selection by offset in the given icon list.
+    private func moveSelection(by offset: Int, in icons: [IconEntry], columns: Int) {
+        guard !icons.isEmpty else { return }
+
+        // If nothing selected, select first item
+        guard let currentIndex = icons.firstIndex(where: { $0.id == selectedID }) else {
+            selectedID = icons.first?.id
+            return
+        }
+
+        let newIndex = currentIndex + offset
+
+        // Clamp to valid range
+        if newIndex >= 0 && newIndex < icons.count {
+            selectedID = icons[newIndex].id
+        }
+    }
+
+    /// Copy the selected icon (same as double-click behavior).
+    private func copySelected(from icons: [IconEntry]) {
+        guard let icon = icons.first(where: { $0.id == selectedID }) else { return }
+
+        if icon.isSystemSymbol {
+            // SF Symbol: copy name + image
+            let symbolStyle = SymbolPreviewStyle.standard // Use default style
+            let format = SymbolExport.copyNameAndImage(name: icon.name, style: symbolStyle)
+            statusMessage = String(localized: "Name and image copied (\(format.label))", comment: "Confirmation after Cmd+C on SF Symbol. The variable is PNG or SVG.")
+        } else {
+            // Logo: copy image + link
+            let darkMode = NSApp.effectiveAppearance.name == .darkAqua
+            let tone = icon.thumbnailURL.flatMap { IconToneCache.tones[$0] }
+            if let asset = icon.asset(label: icon.defaultVariantLabel(darkMode: darkMode, standardTone: tone), preferring: .svg) {
+                Task {
+                    do {
+                        try await IconExport.copyToPasteboard(asset)
+                        let format = asset.format.rawValue.uppercased()
+                        statusMessage = String(localized: "Image and link copied (\(format))", comment: "Confirmation after Cmd+C on icon. The variable is the format (SVG, PNG, or WEBP).")
+                    } catch {
+                        statusMessage = String(localized: "Copy failed: \(error.localizedDescription)", comment: "Error after copying icon failed. The variable is the system error message.")
+                    }
+                }
+            }
+        }
     }
 }
 

@@ -3,6 +3,8 @@ import SwiftUI
 /// A grid tile that opens the detail sheet, with copy and save actions in its context menu.
 struct IconButton: View {
     let icon: IconEntry
+    var isSelected: Bool = false
+    let onSelect: (() -> Void)?
     let onOpen: () -> Void
     /// Receives a short confirmation or error message after a context-menu action.
     let onStatus: (String) -> Void
@@ -15,9 +17,12 @@ struct IconButton: View {
     @State private var isCopyImageAsPresented = false
 
     var body: some View {
-        IconTile(icon: icon)
+        IconTile(icon: icon, isSelected: isSelected)
             .modifier(TileGestureHandler(
-                onSingleTap: onOpen,
+                onSingleTap: {
+                    onSelect?()
+                    onOpen()
+                },
                 onDoubleTap: performCopyAction
             ))
             // Icon and source names are data, not translatable text.
@@ -202,6 +207,7 @@ extension EnvironmentValues {
 
 private struct IconTile: View {
     let icon: IconEntry
+    var isSelected: Bool = false
     @Environment(\.iconTileSize) private var size
 
     @Environment(\.colorScheme) private var colorScheme
@@ -261,6 +267,14 @@ private struct IconTile: View {
         }
         .frame(width: IconTileSize.tileWidth(for: size))
         .padding(8)
+        .background(
+            RoundedRectangle(cornerRadius: 8)
+                .fill(isSelected ? Color.accentColor.opacity(0.15) : Color.clear)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 2)
+        )
         .contentShape(Rectangle())
     }
 
