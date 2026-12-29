@@ -193,6 +193,7 @@
     },
     "All SF Symbols" : {
       "comment" : "Sidebar item and window title showing every SF Symbol.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {

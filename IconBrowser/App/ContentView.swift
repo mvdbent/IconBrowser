@@ -343,21 +343,12 @@ struct ContentView: View {
             } icon: {
                 Image(systemName: "square.grid.3x3")
             }
-            .badge(catalog.logoCount)
+            .badge(catalog.icons.count)
             .tag(BrowseScope.all)
 
-            Label {
-                Text("All SF Symbols", comment: "Sidebar item and window title showing every SF Symbol.")
-            } icon: {
-                SourceLogo(source: .sfSymbols)
-            }
-            .badge(catalog.count(for: .sfSymbols))
-            .tag(BrowseScope.source(.sfSymbols))
-            .contextMenu { SourceLinksMenu(source: .sfSymbols) }
-
             Section {
-                // The logo collections; SF Symbols has its own item above.
-                ForEach(IconSource.allCases.filter(\.isLogoCollection)) { source in
+                // All icon sources including SF Symbols
+                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }) { source in
                     Label {
                         Text(source.label)
                     } icon: {
@@ -502,7 +493,6 @@ struct ContentView: View {
         switch scope {
         case .home: return Text("Home", comment: "Sidebar item and window title for the start screen.")
         case .all: return Text("All Icons", comment: "Sidebar item and window title showing every icon.")
-        case .source(.sfSymbols): return Text("All SF Symbols", comment: "Sidebar item and window title showing every SF Symbol.")
         case .source(let source): return Text(source.label)
         case .category(let key): return Text(catalog.categories.first { $0.key == key }?.name ?? key)
         case .symbolCategory(let key): return Text(SFSymbolCategory.displayName(for: key))
