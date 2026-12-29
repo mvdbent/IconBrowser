@@ -679,8 +679,9 @@ private struct SymbolInfoRow: View {
                 chips
             }
         } else {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(alignment: .top, spacing: 8) {
                 label
+                    .padding(.top, 3)  // Align with chip text, not chip padding
                 chips
             }
         }
