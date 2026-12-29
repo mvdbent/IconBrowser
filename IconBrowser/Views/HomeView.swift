@@ -53,6 +53,8 @@ struct HomeView: View {
                 )
             }
             // Keyboard navigation for search results (works even when search field has focus)
+            .focusable()
+            .focusEffectDisabled()
             .onKeyPress(.leftArrow) {
                 guard isSearching else { return .ignored }
                 moveSelection(by: -1, in: searchResults, columns: columnsCount(for: proxy.size.width))

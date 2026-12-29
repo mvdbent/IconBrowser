@@ -51,6 +51,7 @@ struct BrowseView: View {
                         .environment(\.iconTileSize, iconSize)
                     }
                     .focusable()
+                    .focusEffectDisabled()
                     .focused($isGridFocused)
                     .onAppear { isGridFocused = true }
                     .onKeyPress(.leftArrow) { moveSelection(by: -1, columns: columnsCount(for: geometry.size.width)); return .handled }
