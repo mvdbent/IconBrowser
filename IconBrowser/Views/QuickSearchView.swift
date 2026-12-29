@@ -176,23 +176,18 @@ struct QuickSearchView: View {
 
     private var footer: some View {
         HStack(spacing: 12) {
-            if let confirmation {
-                Label {
-                    Text(confirmation)
-                } icon: {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                }
-                .font(.callout)
-            } else {
-                Button {
-                    onOpenMainWindow(query)
-                } label: {
-                    Text("Open Icon Browser", comment: "Button in the quick search panel that opens the main window.")
-                }
-                .buttonStyle(.link)
+            Button {
+                onOpenMainWindow(query)
+            } label: {
+                Text("Open Icon Browser", comment: "Button in the quick search panel that opens the main window.")
             }
+            .buttonStyle(.link)
             Spacer()
+            if let confirmation {
+                Text(confirmation)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             // Just the gear, no button chrome. Quit lives in the menu bar icon's right-click menu.
             Button(action: onOpenSettings) {
                 Image(systemName: "gearshape")
@@ -236,9 +231,15 @@ struct QuickSearchView: View {
     }
 
     private func copy(_ asset: IconAsset) {
-        IconExport.copyLink(asset)
-        let format = asset.format.rawValue.uppercased()
-        showConfirmation(String(localized: "Link copied (\(format))", comment: "Confirmation after copying an icon's link. The variable is the format (SVG, PNG, or WEBP)."))
+        Task {
+            do {
+                try await IconExport.copyToPasteboard(asset)
+                let format = asset.format.rawValue.uppercased()
+                showConfirmation(String(localized: "Image and link copied (\(format))", comment: "Confirmation after copying an icon image and link. The variable is the format (SVG, PNG, or WEBP)."))
+            } catch {
+                showConfirmation(String(localized: "Copy failed", comment: "Error when copying failed in quick search panel."))
+            }
+        }
     }
 
     private func copyName(_ name: String) {
@@ -249,10 +250,10 @@ struct QuickSearchView: View {
     private func showConfirmation(_ message: String) {
         confirmation = message
         // The panel stays open (it floats while you work in other apps); the confirmation
-        // makes way for "Open Icon Browser" again after a moment.
+        // clears after 3 seconds (consistent with main window status messages).
         let shown = confirmation
         Task {
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(for: .seconds(3))
             if confirmation == shown { confirmation = nil }
         }
     }
