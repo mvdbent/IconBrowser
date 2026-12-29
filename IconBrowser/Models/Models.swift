@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 enum IconFormat: String, CaseIterable, Identifiable {
     case svg, png, webp
@@ -98,6 +99,51 @@ enum BrowseScope: Hashable {
     case category(String)
     /// An SF Symbols category, e.g. "weather" (see `SFSymbolCategory`).
     case symbolCategory(String)
+}
+
+/// Filter for icons based on available variants.
+enum VariantFilter: String, CaseIterable, Identifiable {
+    case all = "All"
+    case lightDark = "Light/Dark"
+    case iconWordmark = "Icon/Wordmark"
+
+    var id: String { rawValue }
+
+    /// Localized label for the filter.
+    var label: Text {
+        switch self {
+        case .all:
+            return Text("Show All", comment: "Filter option to show all icons without filtering")
+        case .lightDark:
+            return Text("Light / Dark", comment: "Filter option for icons with Light or Dark variant")
+        case .iconWordmark:
+            return Text("Icon / Wordmark", comment: "Filter option for Devicons with Icon or Wordmark variant")
+        }
+    }
+
+    /// Whether this filter applies to the given icon.
+    func applies(to icon: IconEntry) -> Bool {
+        switch self {
+        case .all:
+            return true
+        case .lightDark:
+            return icon.variantLabels.contains("Light") || icon.variantLabels.contains("Dark")
+        case .iconWordmark:
+            return icon.variantLabels.contains("Icon") || icon.variantLabels.contains("Wordmark")
+        }
+    }
+
+    /// Sources for which this filter is relevant. `nil` means relevant for all sources.
+    var relevantSources: [IconSource]? {
+        switch self {
+        case .all:
+            return nil // Relevant for all sources
+        case .lightDark:
+            return [.native, .selfhst, .lobehub]
+        case .iconWordmark:
+            return [.devicons]
+        }
+    }
 }
 
 /// The SF Symbols categories, as in Apple's SF Symbols app. The keys and their icons come from
@@ -222,8 +268,11 @@ struct IconEntry: Identifiable, Hashable {
 
     /// The variant shown by default: always "Standard" when it exists. Light/Dark are only
     /// used when the user picks them explicitly (or when an icon has no standard version).
+    /// For Devicons with multiple variants, "Icon" is preferred over "Wordmark".
     var defaultVariantLabel: String {
         if variantLabels.contains("Standard") { return "Standard" }
+        // For Devicons: prefer "Icon" over "Wordmark"
+        if source == .devicons && variantLabels.contains("Icon") { return "Icon" }
         return variantLabels.first ?? "Standard"
     }
 
@@ -252,6 +301,10 @@ struct IconEntry: Identifiable, Hashable {
             return LocalizedStringResource("Light", comment: "Name of the light variant of an icon.")
         case "Dark":
             return LocalizedStringResource("Dark", comment: "Name of the dark variant of an icon.")
+        case "Icon":
+            return LocalizedStringResource("Icon", comment: "Name of the icon-only variant (Devicons).")
+        case "Wordmark":
+            return LocalizedStringResource("Wordmark", comment: "Name of the wordmark variant (Devicons).")
         default:
             return LocalizedStringResource(String.LocalizationValue(label))
         }

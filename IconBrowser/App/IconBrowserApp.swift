@@ -10,6 +10,7 @@ struct IconBrowserApp: App {
             // panel share it and the icons are only downloaded once.
             ContentView(catalog: appDelegate.catalog, router: appDelegate.router)
         }
+        .defaultSize(width: 1100, height: 720)
         .commands {
             CommandGroup(after: .appInfo) {
                 CheckForUpdatesCommand(updater: appDelegate.updater)

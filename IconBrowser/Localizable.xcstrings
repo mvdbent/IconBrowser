@@ -465,6 +465,7 @@
     },
     "Categories" : {
       "comment" : "Collapsible sidebar section header listing icon categories.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -844,6 +845,12 @@
         }
       }
     },
+    "Filter" : {
+      "comment" : "Label of the toolbar button that opens variant filtering options."
+    },
+    "Filter icons by available variants" : {
+      "comment" : "Tooltip of the toolbar filter button."
+    },
     "Find the right icon" : {
       "comment" : "Large headline on the start screen."
     },
@@ -993,6 +1000,12 @@
         }
       }
     },
+    "Icon" : {
+      "comment" : "Name of the icon-only variant (Devicons)."
+    },
+    "Icon / Wordmark" : {
+      "comment" : "Filter option for Devicons with Icon or Wordmark variant"
+    },
     "Icon Size" : {
       "comment" : "Label and tooltip of the slider in the overview's bottom bar that makes the icons bigger or smaller.",
       "localizations" : {
@@ -1127,6 +1140,9 @@
           }
         }
       }
+    },
+    "Light / Dark" : {
+      "comment" : "Filter option for icons with Light or Dark variant"
     },
     "Light and Dark mean different things per source; icons without that variant show their standard version." : {
       "comment" : "Tooltip of the logo variant setting."
@@ -1879,6 +1895,7 @@
     },
     "SF Symbol Categories" : {
       "comment" : "Collapsible sidebar section header listing the SF Symbols categories.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1889,7 +1906,7 @@
       }
     },
     "SF Symbols" : {
-      "comment" : "Settings tab with the default rendering mode, weight and colours of SF Symbols.",
+      "comment" : "Header for SF Symbols rendering section.\nSettings tab with the default rendering mode, weight and colours of SF Symbols.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1981,6 +1998,9 @@
           }
         }
       }
+    },
+    "Show All" : {
+      "comment" : "Filter menu option to show all icons without filtering\nFilter option to show all icons without filtering"
     },
     "Show Details" : {
       "comment" : "Context menu item that opens the detail sheet of an icon.",
@@ -2524,12 +2544,11 @@
         }
       }
     },
-    "Variant of the icons (Standard, Light, Dark)" : {
+    "Variant of the icons" : {
       "comment" : "Tooltip of the toolbar button that sets icon variant."
     },
     "Variants" : {
-      "comment" : "Header above the light/dark/standard variant thumbnails of an icon.",
-      "extractionState" : "stale",
+      "comment" : "Section header for variant filters in the filter menu",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2615,6 +2634,9 @@
           }
         }
       }
+    },
+    "Wordmark" : {
+      "comment" : "Name of the wordmark variant (Devicons)."
     },
     "Yellow" : {
       "comment" : "SF Symbol preview colour.",

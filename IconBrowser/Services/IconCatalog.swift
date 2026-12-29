@@ -14,8 +14,73 @@ struct CategorySummary: Identifiable, Hashable {
     /// Lowercased name, used to match categories across sources.
     let key: String
     let name: String
+    let icon: String
     let count: Int
     var id: String { key }
+
+    /// Returns an appropriate SF Symbol icon for a category key.
+    static func icon(for key: String) -> String {
+        // Map category keys to SF Symbol icons
+        switch key.lowercased() {
+        // AI & LLM
+        case let k where k.contains("ai") || k.contains("llm") || k.contains("machine learning"):
+            return "cpu.fill"
+        // Analytics & Data
+        case let k where k.contains("analytics") || k.contains("data"):
+            return "chart.bar.fill"
+        // Automation
+        case let k where k.contains("automation") || k.contains("workflow"):
+            return "gearshape.2.fill"
+        // Cloud & Infrastructure
+        case let k where k.contains("cloud") || k.contains("infrastructure"):
+            return "cloud.fill"
+        // Communication & Chat
+        case let k where k.contains("communication") || k.contains("chat") || k.contains("messaging"):
+            return "bubble.left.and.bubble.right.fill"
+        // Container & Docker
+        case let k where k.contains("container") || k.contains("docker"):
+            return "shippingbox.fill"
+        // Database
+        case let k where k.contains("database") || k.contains("storage"):
+            return "externaldrive.fill"
+        // Development & Tools
+        case let k where k.contains("development") || k.contains("developer") || k.contains("tools"):
+            return "hammer.fill"
+        // Finance & Payment
+        case let k where k.contains("finance") || k.contains("payment") || k.contains("money"):
+            return "dollarsign.circle.fill"
+        // Gaming
+        case let k where k.contains("game") || k.contains("gaming"):
+            return "gamecontroller.fill"
+        // Home Automation
+        case let k where k.contains("home") || k.contains("smart"):
+            return "homekit"
+        // Media & Entertainment
+        case let k where k.contains("media") || k.contains("entertainment") || k.contains("streaming"):
+            return "play.rectangle.fill"
+        // Monitoring & Observability
+        case let k where k.contains("monitoring") || k.contains("observability"):
+            return "chart.xyaxis.line"
+        // Network & VPN
+        case let k where k.contains("network") || k.contains("vpn"):
+            return "network"
+        // Password & Security
+        case let k where k.contains("password") || k.contains("security") || k.contains("auth"):
+            return "lock.shield.fill"
+        // Productivity & Office
+        case let k where k.contains("productivity") || k.contains("office"):
+            return "rectangle.stack.fill"
+        // Social Media
+        case let k where k.contains("social"):
+            return "person.2.fill"
+        // Web & Browser
+        case let k where k.contains("web") || k.contains("browser"):
+            return "globe"
+        // Default
+        default:
+            return "folder.fill"
+        }
+    }
 }
 
 @Observable
@@ -86,7 +151,7 @@ final class IconCatalog {
         logoCount = IconSource.allCases.filter(\.isLogoCollection).reduce(0) { $0 + (counts[$1] ?? 0) }
         categories = categoryCounts
             .filter { $0.value.count >= minimumCategorySize }
-            .map { CategorySummary(key: $0.key, name: $0.value.name, count: $0.value.count) }
+            .map { CategorySummary(key: $0.key, name: $0.value.name, icon: CategorySummary.icon(for: $0.key), count: $0.value.count) }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 

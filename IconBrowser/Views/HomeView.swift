@@ -47,7 +47,7 @@ struct HomeView: View {
                         }
                     }
                     .padding(40)
-                    .frame(maxWidth: 820)
+                    .frame(maxWidth: 900)
                     // Centred in the window; while searching the results start right under the field.
                     .frame(
                         maxWidth: .infinity,

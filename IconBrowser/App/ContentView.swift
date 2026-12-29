@@ -89,9 +89,6 @@ struct ContentView: View {
     /// Bumped by ⌘F on the Home screen, which then focuses its large search field.
     @State private var homeSearchFocusRequest = 0
     @State private var selected: IconEntry?
-    /// Categories start collapsed to keep the sidebar short.
-    @State private var categoriesExpanded = false
-    @State private var symbolCategoriesExpanded = false
     /// Back/forward history of the scopes shown in the window, like Finder or Music.
     @State private var backStack: [BrowseScope] = []
     @State private var forwardStack: [BrowseScope] = []
@@ -105,6 +102,8 @@ struct ContentView: View {
     /// The toolbar rendering button's variant for icons in the grid, until reset.
     @State private var gridLogoStyle: LogoPreviewStyle?
     @State private var isSymbolStylePresented = false
+    /// Active variant filters in the grid (multi-select).
+    @State private var activeVariantFilters: Set<VariantFilter> = []
     /// Logo variant and format, set in Settings → Rendering.
     @AppStorage(PreferenceKey.logoVariant) private var defaultLogoVariant = LogoVariantChoice.automatic
     @AppStorage(PreferenceKey.logoFormat) private var defaultLogoFormat = IconFormat.svg
@@ -116,11 +115,13 @@ struct ContentView: View {
         } detail: {
             detail
                 // The minimum width belongs to the content, not the window: with the sidebar
-                // hidden the window can shrink to 820 pt; showing the sidebar adds its width
+                // hidden the window can shrink to 870 pt; showing the sidebar adds its width
                 // on top, and macOS widens the window if it's too narrow for both.
-                .frame(minWidth: 820)
+                // 870pt ensures 4 source cards fit per row on the Home view.
+                .frame(minWidth: 870)
         }
-        .frame(minHeight: 560)
+        // 720pt ensures 2 rows of source cards (8 total) are visible on the Home view.
+        .frame(minHeight: 720)
         // ⌘F (Edit → Search Icons) puts the cursor in the search field of the current screen.
         .focusedSceneValue(\.findIcons, FindIconsAction(perform: findIcons))
         // "Open Icon Browser" in the quick search panel: continue its search here, or go Home.
@@ -140,6 +141,10 @@ struct ContentView: View {
                 historyButtons
             }
             ToolbarItemGroup {
+                // Filter button: only shown for views with filterable variants
+                if shouldShowFilterButton {
+                    filterButton
+                }
                 // In "All Icons": combined rendering controls for both icons and SF Symbols
                 if scope == .all {
                     renderingButton
@@ -169,6 +174,11 @@ struct ContentView: View {
         .onChange(of: scope) { oldValue, newValue in
             if newValue == .home {
                 query = ""
+            }
+            // Reset filters that are not relevant for the new scope
+            let irrelevantFilters = activeVariantFilters.filter { !availableFilters.contains($0) }
+            if !irrelevantFilters.isEmpty {
+                activeVariantFilters.subtract(irrelevantFilters)
             }
             recordHistory(from: oldValue, to: newValue)
         }
@@ -252,11 +262,40 @@ struct ContentView: View {
         }
     }
 
-    /// Sources with Light/Dark variants: Dashboard Icons, selfh.st, LobeHub.
+    /// Sources with variant controls: Dashboard Icons, selfh.st, LobeHub (Light/Dark), Devicons (Icon/Wordmark).
     private var hasVariantControl: Bool {
         switch scope {
-        case .source(.native), .source(.selfhst), .source(.lobehub): return true
+        case .source(.native), .source(.selfhst), .source(.lobehub), .source(.devicons): return true
         default: return false
+        }
+    }
+
+    /// Whether to show the filter button in the toolbar (only if there are variants to filter on).
+    private var shouldShowFilterButton: Bool {
+        guard let scope = scope else { return false }
+        switch scope {
+        case .home: return false
+        case .source(.simpleIcons), .source(.sfSymbols): return false
+        default: return true
+        }
+    }
+
+    /// Available variant filters for the current scope.
+    private var availableFilters: [VariantFilter] {
+        guard let scope = scope else { return [.all] }
+
+        switch scope {
+        case .all:
+            // All filters available in "All Icons"
+            return VariantFilter.allCases
+        case .source(let source):
+            // Context-aware filters per source
+            return VariantFilter.allCases.filter { filter in
+                guard let relevantSources = filter.relevantSources else { return true }
+                return relevantSources.contains(source)
+            }
+        case .category, .symbolCategory, .home:
+            return [.all]
         }
     }
 
@@ -274,6 +313,70 @@ struct ContentView: View {
     /// The style logos are shown in: the grid's own style in views with variant controls, otherwise Settings.
     private var currentLogoStyle: LogoPreviewStyle {
         (scope == .all || hasVariantControl) ? (gridLogoStyle ?? defaultLogoStyle) : defaultLogoStyle
+    }
+
+    /// Available variant choices for the current scope, filtered by relevance.
+    private var availableVariantChoices: [LogoVariantChoice] {
+        guard let scope = scope else { return LogoVariantChoice.allCases }
+
+        switch scope {
+        case .all:
+            // All choices available in "All Icons"
+            return LogoVariantChoice.allCases
+        case .source(let source):
+            // Context-aware: only show relevant variants for this source
+            return LogoVariantChoice.allCases.filter { choice in
+                guard let relevantSources = choice.relevantSources else { return true }
+                return relevantSources.contains(source)
+            }
+        default:
+            // For categories and other views, show all
+            return LogoVariantChoice.allCases
+        }
+    }
+
+    /// Maps category keys to their UI group. Categories in the same group are merged in the sidebar.
+    /// Filter button for filtering icons by available variants.
+    private var filterButton: some View {
+        Menu {
+            Toggle(isOn: Binding(
+                get: { activeVariantFilters.isEmpty },
+                set: { if $0 { activeVariantFilters.removeAll() } }
+            )) {
+                Text("Show All", comment: "Filter menu option to show all icons without filtering")
+            }
+
+            Divider()
+
+            Section {
+                ForEach(availableFilters.filter { $0 != .all }) { filter in
+                    Toggle(isOn: Binding(
+                        get: { activeVariantFilters.contains(filter) },
+                        set: { isOn in
+                            if isOn {
+                                activeVariantFilters.insert(filter)
+                            } else {
+                                activeVariantFilters.remove(filter)
+                            }
+                        }
+                    )) {
+                        filter.label
+                    }
+                }
+            } header: {
+                Text("Variants", comment: "Section header for variant filters in the filter menu")
+            }
+        } label: {
+            Label {
+                Text("Filter", comment: "Label of the toolbar button that opens variant filtering options.")
+            } icon: {
+                Image(systemName: "arrow.up.arrow.down")
+            }
+        }
+        .menuStyle(.borderlessButton)
+        .controlSize(.large)
+        .frame(minWidth: 50)
+        .help(Text("Filter icons by available variants", comment: "Tooltip of the toolbar filter button."))
     }
 
     /// Combined rendering controls for both icons and SF Symbols in "All Icons" view.
@@ -300,7 +403,7 @@ struct ContentView: View {
                                 gridLogoStyle = LogoPreviewStyle(variant: newVariant, format: currentFormat)
                             }
                         )) {
-                            ForEach(LogoVariantChoice.allCases) { choice in
+                            ForEach(availableVariantChoices) { choice in
                                 choice.label.tag(choice)
                             }
                         } label: {
@@ -325,10 +428,19 @@ struct ContentView: View {
                     .padding(.vertical, 8)
 
                 // SF Symbols section
-                SymbolStyleForm(style: Binding(
-                    get: { gridSymbolStyle ?? defaultSymbolStyle },
-                    set: { gridSymbolStyle = $0 }
-                ))
+                Form {
+                    SymbolStyleSections(style: Binding(
+                        get: { gridSymbolStyle ?? defaultSymbolStyle },
+                        set: { gridSymbolStyle = $0 }
+                    )) {
+                        Text("SF Symbols", comment: "Header for SF Symbols rendering section.")
+                            .font(.headline)
+                    }
+                }
+                .formStyle(.grouped)
+                .scrollDisabled(true)
+                .scrollContentBackground(.hidden)
+                .fixedSize(horizontal: false, vertical: true)
 
                 // Reset button if any overrides are active
                 if (gridLogoStyle != nil && gridLogoStyle != defaultLogoStyle) ||
@@ -347,7 +459,7 @@ struct ContentView: View {
         }
     }
 
-    /// Variant control for sources with Light/Dark variants (Dashboard Icons, selfh.st, LobeHub).
+    /// Variant control for sources with variants (Dashboard Icons, selfh.st, LobeHub: Light/Dark; Devicons: Icon/Wordmark).
     private var logoVariantButton: some View {
         Button {
             isSymbolStylePresented.toggle()
@@ -358,7 +470,7 @@ struct ContentView: View {
                 Image(systemName: "paintpalette")
             }
         }
-        .help(Text("Variant of the icons (Standard, Light, Dark)", comment: "Tooltip of the toolbar button that sets icon variant."))
+        .help(Text("Variant of the icons", comment: "Tooltip of the toolbar button that sets icon variant."))
         .popover(isPresented: $isSymbolStylePresented, arrowEdge: .bottom) {
             VStack(spacing: 0) {
                 Form {
@@ -370,7 +482,7 @@ struct ContentView: View {
                                 gridLogoStyle = LogoPreviewStyle(variant: newVariant, format: currentFormat)
                             }
                         )) {
-                            ForEach(LogoVariantChoice.allCases) { choice in
+                            ForEach(availableVariantChoices) { choice in
                                 choice.label.tag(choice)
                             }
                         } label: {
@@ -380,9 +492,6 @@ struct ContentView: View {
                                 Image(systemName: "circle.lefthalf.filled")
                             }
                         }
-                    } header: {
-                        Text("Icons", comment: "Header for icon rendering section.")
-                            .font(.headline)
                     }
                 }
                 .formStyle(.grouped)
@@ -509,30 +618,6 @@ struct ContentView: View {
             } header: {
                 Text("Sources", comment: "Sidebar section header listing the icon sources.")
             }
-
-            if !catalog.categories.isEmpty {
-                Section(isExpanded: $categoriesExpanded) {
-                    ForEach(catalog.categories) { category in
-                        Label(category.name, systemImage: "tag")
-                            .badge(category.count)
-                            .tag(BrowseScope.category(category.key))
-                    }
-                } header: {
-                    Text("Categories", comment: "Collapsible sidebar section header listing icon categories.")
-                }
-            }
-
-            if !catalog.symbolCategories.isEmpty {
-                Section(isExpanded: $symbolCategoriesExpanded) {
-                    ForEach(catalog.symbolCategories) { category in
-                        Label(category.name, systemImage: category.icon)
-                            .badge(category.count)
-                            .tag(BrowseScope.symbolCategory(category.key))
-                    }
-                } header: {
-                    Text("SF Symbol Categories", comment: "Collapsible sidebar section header listing the SF Symbols categories.")
-                }
-            }
         }
         .navigationSplitViewColumnWidth(min: 190, ideal: 230)
     }
@@ -618,22 +703,35 @@ struct ContentView: View {
 
     /// "All Icons" shows all icons including SF Symbols.
     private func icons(in scope: BrowseScope, searching: Bool) -> [IconEntry] {
+        var result: [IconEntry]
+
         switch scope {
         case .home, .all:
-            return catalog.icons
+            result = catalog.icons
         case .source(let source):
             let icons = catalog.icons.filter { $0.source == source }
             // SF Symbols grouped by category; localized variants (e.g. "0.circle.hi") sort right
             // after their base symbol. Logos stay alphabetical.
-            return source.isSystemSymbols ? icons.sorted(by: IconEntry.symbolOrder) : icons
+            result = source.isSystemSymbols ? icons.sorted(by: IconEntry.symbolOrder) : icons
         case .category(let key):
             // Logo categories only: SF Symbols have their own (e.g. both have "Media").
-            return catalog.icons.filter { $0.source.isLogoCollection && $0.hasCategory(key: key) }
+            result = catalog.icons.filter { $0.source.isLogoCollection && $0.hasCategory(key: key) }
         case .symbolCategory(let key):
-            return catalog.icons
+            result = catalog.icons
                 .filter { $0.isSystemSymbol && $0.categories.contains(key) }
                 .sorted { $0.name < $1.name }
         }
+
+        // Apply variant filters (OR operation: icon must match AT LEAST ONE selected filter)
+        if !activeVariantFilters.isEmpty {
+            result = result.filter { icon in
+                activeVariantFilters.contains { filter in
+                    filter.applies(to: icon)
+                }
+            }
+        }
+
+        return result
     }
 
     /// Source and category names come from the data and are shown as-is.

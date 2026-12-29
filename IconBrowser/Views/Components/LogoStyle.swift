@@ -3,7 +3,7 @@ import SwiftUI
 /// Which variant of a logo to show and use: chosen automatically for the appearance (the
 /// standard logo, or the dark-mode one for dark logos in dark mode), or always a given one.
 enum LogoVariantChoice: String, CaseIterable, Identifiable {
-    case automatic, standard, light, dark
+    case automatic, standard, light, dark, icon, wordmark
     var id: String { rawValue }
 
     /// The variant key in `IconEntry.variantLabels`; `nil` for automatic.
@@ -13,6 +13,8 @@ enum LogoVariantChoice: String, CaseIterable, Identifiable {
         case .standard: return "Standard"
         case .light: return "Light"
         case .dark: return "Dark"
+        case .icon: return "Icon"
+        case .wordmark: return "Wordmark"
         }
     }
 
@@ -22,6 +24,20 @@ enum LogoVariantChoice: String, CaseIterable, Identifiable {
             return Text("Automatic", comment: "Logo variant choice: standard, or the dark-mode variant for dark icons in dark mode.")
         default:
             return Text(IconEntry.variantDisplayName(variantKey ?? "Standard"))
+        }
+    }
+
+    /// Sources for which this variant choice is relevant. Used to filter available options.
+    var relevantSources: [IconSource]? {
+        switch self {
+        case .automatic:
+            return nil // Available for all sources
+        case .standard:
+            return [.native, .selfhst, .lobehub, .simpleIcons, .sfSymbols]
+        case .light, .dark:
+            return [.native, .selfhst, .lobehub]
+        case .icon, .wordmark:
+            return [.devicons]
         }
     }
 }
