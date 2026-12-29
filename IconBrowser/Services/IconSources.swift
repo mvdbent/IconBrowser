@@ -265,10 +265,28 @@ enum DeviconsLoader {
             // Skip deprecated icons
             guard !entry.deprecated else { return nil }
 
-            // Build SVG URL from id
-            guard let url = URL(string: "\(base)/\(entry.id).svg") else { return nil }
+            // Build assets for all available icon variants (e.g., "angular-icon", "angular")
+            let assets: [IconAsset] = entry.icons.compactMap { iconName in
+                guard let url = URL(string: "\(base)/\(iconName).svg") else { return nil }
 
-            let asset = IconAsset(label: "Standard", format: .svg, url: url)
+                // Determine variant label
+                let label: String
+                if entry.icons.count == 1 {
+                    // Single variant: use "Standard"
+                    label = "Standard"
+                } else if iconName.hasSuffix("-icon") {
+                    // Icon-only/monochrome variant
+                    label = "Icon"
+                } else {
+                    // Full color + wordmark variant
+                    label = "Wordmark"
+                }
+
+                return IconAsset(label: label, format: .svg, url: url)
+            }
+
+            // Skip entries with no valid assets
+            guard !assets.isEmpty else { return nil }
 
             return IconEntry(
                 id: "devicons:\(entry.id)",
@@ -277,7 +295,7 @@ enum DeviconsLoader {
                 source: .devicons,
                 aliases: (entry.aliases ?? []) + entry.tags,
                 categories: entry.tags,
-                assets: [asset]
+                assets: assets
             )
         }
     }
