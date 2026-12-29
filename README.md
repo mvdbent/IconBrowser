@@ -1,13 +1,14 @@
 # Icon Browser
 
-A fast, native macOS app for browsing and copying SF Symbols and popular icon libraries.
+A fast, native macOS app for browsing and copying 21,000+ icons from SF Symbols and popular icon libraries.
 
 ## Why Icon Browser?
 
 Finding the right icon for your app or design project shouldn't be a chore. Icon Browser brings together thousands of icons from multiple sources into one unified search experience.
 
-- **SF Symbols** — All 6,000+ system symbols with preview in different styles, weights, and colors
-- **Popular icon libraries** — Simple Icons, Dashboard Icons, Walkxcode, and Homer Icons
+- **21,775+ icons** — SF Symbols, Simple Icons, Dashboard Icons, Devicons, selfh.st, and LobeHub
+- **SF Symbols** — All 9,700+ system symbols with preview in different styles, weights, and colors
+- **Developer icons** — 1,400+ technology and brand icons from Devicons
 - **Quick access** — Global hotkey (⌥⇧⌘L) for instant search from anywhere
 - **Smart export** — Copy as PNG, SVG, or just the symbol name for code
 
@@ -16,6 +17,8 @@ Whether you're building a macOS app, designing a website, or creating presentati
 ## Features
 
 - **Fast search** across all icon sources
+- **Advanced filtering** — Filter by Light/Dark or Icon/Wordmark variants
+- **Rendering controls** — Preview icons in different variants (Standard, Light, Dark, Icon, Wordmark)
 - **Live preview** with customizable styles for SF Symbols
 - **Copy with one click** — name, image, or both
 - **Light/Dark variants** for logos that have them
@@ -36,10 +39,11 @@ Whether you're building a macOS app, designing a website, or creating presentati
 
 ## Icon Sources
 
-Icon Browser includes icons from:
+Icon Browser includes 21,775+ icons from:
 
-- [SF Symbols](https://developer.apple.com/sf-symbols/): Apple's icon set that ships with macOS, so there is nothing to install; the icons are loaded locally from your Mac
-- [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) — Self-hosted app icons
-- [selfh.st](https://selfh.st/icons/) - Self-Hosted Dashboard Icons
-- [lobehub]() Vector icons, covering major AI brands and models
-- [Simple Icons](https://simpleicons.org) — Brand icons
+- [SF Symbols](https://developer.apple.com/sf-symbols/) (9,723 icons) — Apple's icon set that ships with macOS, loaded locally from your Mac
+- [Simple Icons](https://simpleicons.org) (3,480 icons) — Brand icons as SVG
+- [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) (3,606 icons) — Self-hosted app icons
+- [selfh.st](https://selfh.st/icons/) (3,175 icons) — Self-hosted dashboard icons
+- [Devicons](https://devicons.io) (1,401 icons) — Developer, brand, and technology icons with Icon/Wordmark variants
+- [LobeHub](https://github.com/lobehub/lobe-icons) (390 icons) — Logos of AI services and models
