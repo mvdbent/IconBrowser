@@ -355,7 +355,7 @@ struct ContentView: View {
             Label {
                 Text("Rendering", comment: "Label of the toolbar button that sets the variant of icons.")
             } icon: {
-                Image(systemName: "circle.lefthalf.filled")
+                Image(systemName: "paintpalette")
             }
         }
         .help(Text("Variant of the icons (Standard, Light, Dark)", comment: "Tooltip of the toolbar button that sets icon variant."))
