@@ -80,7 +80,7 @@ struct HomeView: View {
                 }
                 .onKeyPress(.return) {
                     guard isSearching else { return .ignored }
-                    openSelected(from: searchResults)
+                    showAllResults()
                     return .handled
                 }
                 .onKeyPress(characters: ["c"], phases: .down) { press in
@@ -333,22 +333,6 @@ struct HomeView: View {
         if newIndex >= 0 && newIndex < icons.count {
             selectedID = icons[newIndex].id
             proxy.scrollTo(icons[newIndex].id, anchor: .center)
-        }
-    }
-
-    /// Open detail view for selected icon, or first result if none selected.
-    private func openSelected(from icons: [IconEntry]) {
-        guard !icons.isEmpty else { return }
-
-        // Try to open the selected icon
-        if let icon = icons.first(where: { $0.id == selectedID }) {
-            onOpen(icon)
-            return
-        }
-
-        // No selection: open first result
-        if let firstIcon = icons.first {
-            onOpen(firstIcon)
         }
     }
 
