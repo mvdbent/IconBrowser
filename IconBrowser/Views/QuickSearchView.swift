@@ -104,6 +104,12 @@ struct QuickSearchView: View {
                 previewSelected()
                 return .handled
             }
+            // ⌘C copies the selected icon (like standard macOS apps)
+            .onKeyPress(characters: ["c"], phases: .down) { press in
+                guard press.modifiers == .command else { return .ignored }
+                copySelected()
+                return .handled
+            }
             .onSubmit {
                 // Enter opens preview (like Spotlight)
                 previewSelected()
@@ -249,6 +255,15 @@ struct QuickSearchView: View {
 
     private func previewSelected() {
         previewIcon = results.first(where: { $0.id == selectedID }) ?? results.first
+    }
+
+    private func copySelected() {
+        guard let icon = results.first(where: { $0.id == selectedID }) ?? results.first else { return }
+        if icon.isSystemSymbol {
+            copyName(icon.name)
+        } else if let asset = icon.asset(label: icon.defaultVariantLabel, preferring: format) {
+            copy(asset)
+        }
     }
 }
 
