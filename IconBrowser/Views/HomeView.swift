@@ -29,56 +29,63 @@ struct HomeView: View {
     var body: some View {
         GeometryReader { proxy in
             let searchResults = IconEntry.search(catalog.icons, query: heroQuery)
-            ScrollView {
-                VStack(spacing: 36) {
-                    hero
-                    if isSearching {
-                        suggestions(searchResults)
-                    } else {
-                        sources
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    VStack(spacing: 36) {
+                        hero
+                        if isSearching {
+                            suggestions(searchResults, proxy: scrollProxy)
+                        } else {
+                            sources
+                        }
+                        if let statusMessage {
+                            Text(statusMessage)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
-                    if let statusMessage {
-                        Text(statusMessage)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    .padding(40)
+                    .frame(maxWidth: 820)
+                    // Centred in the window; while searching the results start right under the field.
+                    .frame(
+                        maxWidth: .infinity,
+                        minHeight: proxy.size.height,
+                        alignment: isSearching ? .top : .center
+                    )
                 }
-                .padding(40)
-                .frame(maxWidth: 820)
-                // Centred in the window; while searching the results start right under the field.
-                .frame(
-                    maxWidth: .infinity,
-                    minHeight: proxy.size.height,
-                    alignment: isSearching ? .top : .center
-                )
-            }
-            // Keyboard navigation for search results (works even when search field has focus)
-            .focusable()
-            .focusEffectDisabled()
-            .onKeyPress(.leftArrow) {
-                guard isSearching else { return .ignored }
-                moveSelection(by: -1, in: searchResults, columns: columnsCount(for: proxy.size.width))
-                return .handled
-            }
-            .onKeyPress(.rightArrow) {
-                guard isSearching else { return .ignored }
-                moveSelection(by: 1, in: searchResults, columns: columnsCount(for: proxy.size.width))
-                return .handled
-            }
-            .onKeyPress(.upArrow) {
-                guard isSearching else { return .ignored }
-                moveSelection(by: -columnsCount(for: proxy.size.width), in: searchResults, columns: columnsCount(for: proxy.size.width))
-                return .handled
-            }
-            .onKeyPress(.downArrow) {
-                guard isSearching else { return .ignored }
-                moveSelection(by: columnsCount(for: proxy.size.width), in: searchResults, columns: columnsCount(for: proxy.size.width))
-                return .handled
-            }
-            .onKeyPress(characters: ["c"], phases: .down) { press in
-                guard press.modifiers == .command, isSearching else { return .ignored }
-                copySelected(from: searchResults)
-                return .handled
+                // Keyboard navigation for search results (works even when search field has focus)
+                .focusable()
+                .focusEffectDisabled()
+                .onKeyPress(.leftArrow) {
+                    guard isSearching else { return .ignored }
+                    moveSelection(by: -1, in: searchResults, columns: columnsCount(for: proxy.size.width), proxy: scrollProxy)
+                    return .handled
+                }
+                .onKeyPress(.rightArrow) {
+                    guard isSearching else { return .ignored }
+                    moveSelection(by: 1, in: searchResults, columns: columnsCount(for: proxy.size.width), proxy: scrollProxy)
+                    return .handled
+                }
+                .onKeyPress(.upArrow) {
+                    guard isSearching else { return .ignored }
+                    moveSelection(by: -columnsCount(for: proxy.size.width), in: searchResults, columns: columnsCount(for: proxy.size.width), proxy: scrollProxy)
+                    return .handled
+                }
+                .onKeyPress(.downArrow) {
+                    guard isSearching else { return .ignored }
+                    moveSelection(by: columnsCount(for: proxy.size.width), in: searchResults, columns: columnsCount(for: proxy.size.width), proxy: scrollProxy)
+                    return .handled
+                }
+                .onKeyPress(.return) {
+                    guard isSearching else { return .ignored }
+                    openSelected(from: searchResults)
+                    return .handled
+                }
+                .onKeyPress(characters: ["c"], phases: .down) { press in
+                    guard press.modifiers == .command, isSearching else { return .ignored }
+                    copySelected(from: searchResults)
+                    return .handled
+                }
             }
         }
         .navigationTitle(Text("Home", comment: "Sidebar item and window title for the start screen."))
@@ -214,7 +221,7 @@ struct HomeView: View {
     // MARK: - Live suggestions
 
     @ViewBuilder
-    private func suggestions(_ matches: [IconEntry]) -> some View {
+    private func suggestions(_ matches: [IconEntry], proxy: ScrollViewProxy) -> some View {
         if catalog.isLoading {
             ProgressView {
                 Text("Loading icons…", comment: "Progress message while the icon catalogs are downloading.")
@@ -289,6 +296,7 @@ struct HomeView: View {
                     onOpen: { onOpen(icon) },
                     onStatus: { statusMessage = $0 }
                 )
+                .id(icon.id)
             }
         }
         .environment(\.iconTileSize, iconSize)
@@ -313,12 +321,15 @@ struct HomeView: View {
     }
 
     /// Move selection by offset in the given icon list.
-    private func moveSelection(by offset: Int, in icons: [IconEntry], columns: Int) {
+    private func moveSelection(by offset: Int, in icons: [IconEntry], columns: Int, proxy: ScrollViewProxy) {
         guard !icons.isEmpty else { return }
 
         // If nothing selected, select first item
         guard let currentIndex = icons.firstIndex(where: { $0.id == selectedID }) else {
             selectedID = icons.first?.id
+            if let id = selectedID {
+                proxy.scrollTo(id, anchor: .center)
+            }
             return
         }
 
@@ -327,7 +338,14 @@ struct HomeView: View {
         // Clamp to valid range
         if newIndex >= 0 && newIndex < icons.count {
             selectedID = icons[newIndex].id
+            proxy.scrollTo(icons[newIndex].id, anchor: .center)
         }
+    }
+
+    /// Open detail view for selected icon.
+    private func openSelected(from icons: [IconEntry]) {
+        guard let icon = icons.first(where: { $0.id == selectedID }) else { return }
+        onOpen(icon)
     }
 
     /// Copy the selected icon (same as double-click behavior).

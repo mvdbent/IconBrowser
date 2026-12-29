@@ -35,33 +35,40 @@ struct BrowseView: View {
                 }
             } else {
                 GeometryReader { geometry in
-                    ScrollView {
-                        LazyVGrid(columns: IconTileSize.columns(for: iconSize), spacing: 16) {
-                            ForEach(icons) { icon in
-                                IconButton(
-                                    icon: icon,
-                                    isSelected: icon.id == selectedID,
-                                    onSelect: { selectedID = icon.id },
-                                    onOpen: { onOpen(icon) },
-                                    onStatus: { statusMessage = $0 }
-                                )
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            LazyVGrid(columns: IconTileSize.columns(for: iconSize), spacing: 16) {
+                                ForEach(icons) { icon in
+                                    IconButton(
+                                        icon: icon,
+                                        isSelected: icon.id == selectedID,
+                                        onSelect: { selectedID = icon.id },
+                                        onOpen: { onOpen(icon) },
+                                        onStatus: { statusMessage = $0 }
+                                    )
+                                    .id(icon.id)
+                                }
                             }
+                            .padding()
+                            .environment(\.iconTileSize, iconSize)
                         }
-                        .padding()
-                        .environment(\.iconTileSize, iconSize)
-                    }
-                    .focusable()
-                    .focusEffectDisabled()
-                    .focused($isGridFocused)
-                    .onAppear { isGridFocused = true }
-                    .onKeyPress(.leftArrow) { moveSelection(by: -1, columns: columnsCount(for: geometry.size.width)); return .handled }
-                    .onKeyPress(.rightArrow) { moveSelection(by: 1, columns: columnsCount(for: geometry.size.width)); return .handled }
-                    .onKeyPress(.upArrow) { moveSelection(by: -columnsCount(for: geometry.size.width), columns: columnsCount(for: geometry.size.width)); return .handled }
-                    .onKeyPress(.downArrow) { moveSelection(by: columnsCount(for: geometry.size.width), columns: columnsCount(for: geometry.size.width)); return .handled }
-                    .onKeyPress(characters: ["c"], phases: .down) { press in
-                        guard press.modifiers == .command else { return .ignored }
-                        copySelected()
-                        return .handled
+                        .focusable()
+                        .focusEffectDisabled()
+                        .focused($isGridFocused)
+                        .onAppear { isGridFocused = true }
+                        .onKeyPress(.leftArrow) { moveSelection(by: -1, columns: columnsCount(for: geometry.size.width), proxy: proxy); return .handled }
+                        .onKeyPress(.rightArrow) { moveSelection(by: 1, columns: columnsCount(for: geometry.size.width), proxy: proxy); return .handled }
+                        .onKeyPress(.upArrow) { moveSelection(by: -columnsCount(for: geometry.size.width), columns: columnsCount(for: geometry.size.width), proxy: proxy); return .handled }
+                        .onKeyPress(.downArrow) { moveSelection(by: columnsCount(for: geometry.size.width), columns: columnsCount(for: geometry.size.width), proxy: proxy); return .handled }
+                        .onKeyPress(.return) {
+                            openSelected()
+                            return .handled
+                        }
+                        .onKeyPress(characters: ["c"], phases: .down) { press in
+                            guard press.modifiers == .command else { return .ignored }
+                            copySelected()
+                            return .handled
+                        }
                     }
                 }
             }
@@ -150,12 +157,15 @@ struct BrowseView: View {
     }
 
     /// Move selection by offset, wrapping at grid boundaries.
-    private func moveSelection(by offset: Int, columns: Int) {
+    private func moveSelection(by offset: Int, columns: Int, proxy: ScrollViewProxy) {
         guard !icons.isEmpty else { return }
 
         // If nothing selected, select first item
         guard let currentIndex = icons.firstIndex(where: { $0.id == selectedID }) else {
             selectedID = icons.first?.id
+            if let id = selectedID {
+                proxy.scrollTo(id, anchor: .center)
+            }
             return
         }
 
@@ -164,7 +174,14 @@ struct BrowseView: View {
         // Clamp to valid range
         if newIndex >= 0 && newIndex < icons.count {
             selectedID = icons[newIndex].id
+            proxy.scrollTo(icons[newIndex].id, anchor: .center)
         }
+    }
+
+    /// Open detail view for selected icon.
+    private func openSelected() {
+        guard let icon = icons.first(where: { $0.id == selectedID }) else { return }
+        onOpen(icon)
     }
 
     /// Copy the selected icon (same as double-click behavior).
