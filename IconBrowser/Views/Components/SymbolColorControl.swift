@@ -174,6 +174,7 @@ struct SymbolColorControl: View {
 /// "100%" in a rounded grey field, like the SF Symbols app.
 private struct OpacityField: View {
     @Binding var opacity: Double
+    @FocusState private var isFocused: Bool
 
     var body: some View {
         TextField(value: $opacity, format: .percent.precision(.fractionLength(0))) {
@@ -187,6 +188,7 @@ private struct OpacityField: View {
         .padding(.vertical, 4)
         .padding(.horizontal, 6)
         .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .focused($isFocused)
         .onChange(of: opacity) { _, newValue in
             // Keep it between 0 and 100 %.
             let clamped = min(max(newValue, 0), 1)

@@ -479,6 +479,7 @@
     },
     "Click for a preview (⌘Y)" : {
       "comment" : "Tooltip of a result row in the quick search panel.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -545,7 +546,7 @@
       }
     },
     "Copy" : {
-      "comment" : "Button that copies an SF Symbol's name and image.\nButton that copies the icon image and its link.",
+      "comment" : "Button that copies an SF Symbol's name and image in the quick search panel.\nButton that copies an SF Symbol's name and image.\nButton that copies the icon image and its link.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -577,8 +578,11 @@
         }
       }
     },
+    "Copy failed" : {
+      "comment" : "Error when copying failed in quick search panel."
+    },
     "Copy failed: %@" : {
-      "comment" : "Error after copying an icon failed. The variable is the system error message.",
+      "comment" : "Error after copying an icon failed. The variable is the system error message.\nError after copying icon failed. The variable is the system error message.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -776,6 +780,15 @@
         }
       }
     },
+    "Double-click to copy image and link" : {
+      "comment" : "Accessibility hint for logo preview in detail sheet."
+    },
+    "Double-click to copy name and image" : {
+      "comment" : "Accessibility hint for SF Symbol preview in detail sheet."
+    },
+    "Double-click to copy, single-click for details" : {
+      "comment" : "Accessibility hint for icon tiles: double-click copies, single-click shows details."
+    },
     "Draw" : {
       "comment" : "SF Symbols category: symbols that support the Draw animation.",
       "localizations" : {
@@ -944,6 +957,9 @@
         }
       }
     },
+    "Hover to select, double-click or press Enter for preview" : {
+      "comment" : "Accessibility hint for quick search result rows.\nTooltip of a result row in the quick search panel."
+    },
     "Human" : {
       "comment" : "SF Symbols category: people and body parts.",
       "localizations" : {
@@ -998,6 +1014,9 @@
           }
         }
       }
+    },
+    "Image and link copied (%@)" : {
+      "comment" : "Confirmation after Cmd+C on icon. The variable is the format (SVG, PNG, or WEBP).\nConfirmation after copying an icon image and link. The variable is the format (SVG, PNG, or WEBP).\nConfirmation after double-clicking icon to copy image and link. The variable is the format (SVG, PNG, or WEBP)."
     },
     "Image copied as %@" : {
       "comment" : "Confirmation after copying an SF Symbol as an image. The variable is PNG or SVG.",
@@ -1267,7 +1286,7 @@
       }
     },
     "Name and image copied (%@)" : {
-      "comment" : "Confirmation after Copy of an SF Symbol: its name as text and the symbol as an image. The variable is PNG or SVG."
+      "comment" : "Confirmation after Cmd+C on SF Symbol. The variable is PNG or SVG.\nConfirmation after Copy of an SF Symbol: its name as text and the symbol as an image. The variable is PNG or SVG.\nConfirmation after copying an SF Symbol's name and image. The variable is PNG or SVG.\nConfirmation after double-clicking SF Symbol preview to copy.\nConfirmation after double-clicking SF Symbol to copy name and image. The variable is PNG or SVG."
     },
     "Name and image copied as %@" : {
       "comment" : "Confirmation after Copy Name of an SF Symbol: its name as text and the symbol as an image. The variable is PNG or SVG.",
@@ -1282,6 +1301,7 @@
     },
     "Name copied" : {
       "comment" : "Confirmation after copying an SF Symbol's name.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1977,6 +1997,7 @@
     },
     "Shows details" : {
       "comment" : "Accessibility hint for an icon tile: activating it opens the detail sheet.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {

@@ -39,7 +39,7 @@ final class QuickPanelController: NSObject, NSWindowDelegate {
         super.init()
 
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "square.grid.3x3.square", accessibilityDescription: "Icon Browser")
+            let image = NSImage(systemSymbolName: "square.grid.3x3.fill", accessibilityDescription: "Icon Browser")
             image?.isTemplate = true
             button.image = image
             button.target = self
