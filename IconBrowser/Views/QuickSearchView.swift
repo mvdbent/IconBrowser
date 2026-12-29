@@ -74,6 +74,12 @@ struct QuickSearchView: View {
             focusSearch()
         }
         .onExitCommand(perform: onClose)
+        // Cmd+C works panel-wide, not just when search field has focus
+        .onKeyPress(characters: ["c"], phases: .down) { press in
+            guard press.modifiers == .command else { return .ignored }
+            copySelected()
+            return .handled
+        }
         .sheet(item: $previewIcon) { icon in
             // Experiment: glass preview in the panel. Set to `false` to go back to the opaque sheet.
             IconDetailView(icon: icon, systemColorScheme: colorScheme, usesGlassBackground: true)
@@ -102,12 +108,6 @@ struct QuickSearchView: View {
             .onKeyPress(characters: ["y"], phases: .down) { press in
                 guard press.modifiers == .command else { return .ignored }
                 previewSelected()
-                return .handled
-            }
-            // ⌘C copies the selected icon (like standard macOS apps)
-            .onKeyPress(characters: ["c"], phases: .down) { press in
-                guard press.modifiers == .command else { return .ignored }
-                copySelected()
                 return .handled
             }
             .onSubmit {
