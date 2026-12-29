@@ -144,6 +144,10 @@ struct ContentView: View {
                 if scope == .all {
                     renderingButton
                 }
+                // In sources with Light/Dark variants: only variant control
+                else if hasVariantControl {
+                    logoVariantButton
+                }
                 // In pure SF Symbols views: only symbol rendering controls
                 else if isSymbolScope {
                     symbolStyleButton
@@ -248,6 +252,14 @@ struct ContentView: View {
         }
     }
 
+    /// Sources with Light/Dark variants: Dashboard Icons, selfh.st, LobeHub.
+    private var hasVariantControl: Bool {
+        switch scope {
+        case .source(.native), .source(.selfhst), .source(.lobehub): return true
+        default: return false
+        }
+    }
+
     /// The style symbols are drawn in here: the grid's own style in the SF Symbols overviews,
     /// otherwise (search results, Home) the default from Settings.
     private var currentSymbolStyle: SymbolPreviewStyle {
@@ -259,9 +271,9 @@ struct ContentView: View {
         LogoPreviewStyle(variant: defaultLogoVariant, format: defaultLogoFormat)
     }
 
-    /// The style logos are shown in: the grid's own style in "All Icons", otherwise Settings.
+    /// The style logos are shown in: the grid's own style in views with variant controls, otherwise Settings.
     private var currentLogoStyle: LogoPreviewStyle {
-        scope == .all ? (gridLogoStyle ?? defaultLogoStyle) : defaultLogoStyle
+        (scope == .all || hasVariantControl) ? (gridLogoStyle ?? defaultLogoStyle) : defaultLogoStyle
     }
 
     /// Combined rendering controls for both icons and SF Symbols in "All Icons" view.
@@ -331,6 +343,64 @@ struct ContentView: View {
                 }
             }
             .frame(width: 380)
+            .controlSize(.small)
+        }
+    }
+
+    /// Variant control for sources with Light/Dark variants (Dashboard Icons, selfh.st, LobeHub).
+    private var logoVariantButton: some View {
+        Button {
+            isSymbolStylePresented.toggle()
+        } label: {
+            Label {
+                Text("Rendering", comment: "Label of the toolbar button that sets the variant of icons.")
+            } icon: {
+                Image(systemName: "circle.lefthalf.filled")
+            }
+        }
+        .help(Text("Variant of the icons (Standard, Light, Dark)", comment: "Tooltip of the toolbar button that sets icon variant."))
+        .popover(isPresented: $isSymbolStylePresented, arrowEdge: .bottom) {
+            VStack(spacing: 0) {
+                Form {
+                    Section {
+                        Picker(selection: Binding(
+                            get: { (gridLogoStyle ?? defaultLogoStyle).variant },
+                            set: { newVariant in
+                                let currentFormat = (gridLogoStyle ?? defaultLogoStyle).format
+                                gridLogoStyle = LogoPreviewStyle(variant: newVariant, format: currentFormat)
+                            }
+                        )) {
+                            ForEach(LogoVariantChoice.allCases) { choice in
+                                choice.label.tag(choice)
+                            }
+                        } label: {
+                            Label {
+                                Text("Variant", comment: "Label of the picker that chooses the icon variant.")
+                            } icon: {
+                                Image(systemName: "circle.lefthalf.filled")
+                            }
+                        }
+                    } header: {
+                        Text("Icons", comment: "Header for icon rendering section.")
+                            .font(.headline)
+                    }
+                }
+                .formStyle(.grouped)
+                .scrollDisabled(true)
+                .scrollContentBackground(.hidden)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 14)
+
+                if let gridLogoStyle, gridLogoStyle.variant != defaultLogoStyle.variant {
+                    Button {
+                        self.gridLogoStyle = nil
+                    } label: {
+                        Text("Reset", comment: "Button that resets variant to default.")
+                    }
+                    .padding(.bottom, 14)
+                }
+            }
+            .frame(width: 280)
             .controlSize(.small)
         }
     }

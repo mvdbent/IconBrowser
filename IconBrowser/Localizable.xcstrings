@@ -1642,7 +1642,7 @@
       }
     },
     "Rendering" : {
-      "comment" : "Label of the SF Symbol rendering mode picker in the detail sheet.\nLabel of the toolbar button that opens rendering controls for icons and SF Symbols.\nLabel of the toolbar button that sets the rendering mode, weight and colours of SF Symbols.\nSettings tab with the default variant and format of icons and the default style and copy options of SF Symbols.",
+      "comment" : "Label of the SF Symbol rendering mode picker in the detail sheet.\nLabel of the toolbar button that opens rendering controls for icons and SF Symbols.\nLabel of the toolbar button that sets the rendering mode, weight and colours of SF Symbols.\nLabel of the toolbar button that sets the variant of icons.\nSettings tab with the default variant and format of icons and the default style and copy options of SF Symbols.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1667,7 +1667,7 @@
       "comment" : "Tooltip of the toolbar rendering button."
     },
     "Reset" : {
-      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.\nButton that resets all rendering options to defaults.",
+      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.\nButton that resets all rendering options to defaults.\nButton that resets variant to default.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2523,6 +2523,9 @@
           }
         }
       }
+    },
+    "Variant of the icons (Standard, Light, Dark)" : {
+      "comment" : "Tooltip of the toolbar button that sets icon variant."
     },
     "Variants" : {
       "comment" : "Header above the light/dark/standard variant thumbnails of an icon.",
