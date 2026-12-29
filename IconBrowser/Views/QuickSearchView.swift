@@ -104,7 +104,10 @@ struct QuickSearchView: View {
                 previewSelected()
                 return .handled
             }
-            .onSubmit(copySelectedStandard)
+            .onSubmit {
+                // Enter opens preview (like Spotlight)
+                previewSelected()
+            }
 
             Picker(selection: $format) {
                 Text(verbatim: "PNG").tag(IconFormat.png)
@@ -146,21 +149,18 @@ struct QuickSearchView: View {
                                 isSelected: icon.id == selectedID,
                                 onCopy: copy,
                                 onCopyName: copyName,
-                                onSingleTap: {
+                                onSelect: {
+                                    // Just update selection (hover & single click)
+                                    selectedID = icon.id
+                                },
+                                onOpenPreview: {
+                                    // Open preview (double click & Enter)
                                     selectedID = icon.id
                                     previewIcon = icon
-                                },
-                                onDoubleTap: {
-                                    selectedID = icon.id
-                                    if icon.isSystemSymbol {
-                                        copyName(icon.name)
-                                    } else if let asset = icon.asset(label: icon.defaultVariantLabel, preferring: format) {
-                                        copy(asset)
-                                    }
                                 }
                             )
                             .id(icon.id)
-                            .help(Text("Double-click to copy, single-click for preview", comment: "Tooltip of a result row in the quick search panel."))
+                            .help(Text("Hover to select, double-click or press Enter for preview", comment: "Tooltip of a result row in the quick search panel."))
                         }
                     }
                     .padding(6)
@@ -217,17 +217,6 @@ struct QuickSearchView: View {
         let current = results.firstIndex { $0.id == selectedID } ?? (offset > 0 ? -1 : results.count)
         let next = min(max(current + offset, 0), results.count - 1)
         selectedID = results[next].id
-    }
-
-    /// Return copies the standard variant of the selected (or first) result, or the name of
-    /// an SF Symbol.
-    private func copySelectedStandard() {
-        guard let icon = results.first(where: { $0.id == selectedID }) ?? results.first else { return }
-        if icon.isSystemSymbol {
-            copyName(icon.name)
-        } else if let asset = icon.asset(label: icon.defaultVariantLabel, preferring: format) {
-            copy(asset)
-        }
     }
 
     private func copy(_ asset: IconAsset) {
@@ -309,12 +298,9 @@ private struct QuickResultRow: View {
     let isSelected: Bool
     let onCopy: (IconAsset) -> Void
     let onCopyName: (String) -> Void
-    let onSingleTap: () -> Void
-    let onDoubleTap: () -> Void
+    let onSelect: () -> Void        // Hover & single click
+    let onOpenPreview: () -> Void   // Double click & Enter
     @Environment(\.symbolPreviewStyle) private var symbolStyle
-
-    @State private var tapCount = 0
-    @State private var tapTimer: Timer?
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var measuredTone: IconTone?
@@ -385,26 +371,23 @@ private struct QuickResultRow: View {
                 .fill(isSelected ? Color.accentColor.opacity(0.18) : .clear)
         )
         .contentShape(Rectangle())
-        .onTapGesture {
-            tapCount += 1
-            tapTimer?.invalidate()
-
-            if tapCount == 1 {
-                // Wait 250ms to see if second tap comes
-                tapTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: false) { _ in
-                    onSingleTap()
-                    tapCount = 0
-                }
-            } else if tapCount == 2 {
-                // Double tap detected - copy immediately
-                tapTimer?.invalidate()
-                tapCount = 0
-                onDoubleTap()
+        .onTapGesture(count: 2) {
+            // Double click: open preview (like Finder)
+            onOpenPreview()
+        }
+        .onTapGesture(count: 1) {
+            // Single click: select only (like Spotlight)
+            onSelect()
+        }
+        .onHover { isHovering in
+            // Hover to select (like Spotlight)
+            if isHovering {
+                onSelect()
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: "\(icon.title), \(icon.source.label)"))
-        .accessibilityHint(Text("Double-click to copy, single-click for preview", comment: "Accessibility hint for quick search result rows."))
+        .accessibilityHint(Text("Hover to select, double-click or press Enter for preview", comment: "Accessibility hint for quick search result rows."))
     }
 
     private func recordStandardTone(_ image: NSImage) {
@@ -442,12 +425,7 @@ private struct VariantCopyButton: View {
                     .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(.separator))
                 }
                 Text(IconEntry.variantDisplayName(label))
-                // Make a format fallback visible, e.g. Simple Icons only has SVG.
-                if asset.format != requestedFormat {
-                    Text(verbatim: asset.format.rawValue.uppercased())
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
+                // Format is shown in status message after copy, not in button label
             }
         }
         .buttonStyle(.bordered)
