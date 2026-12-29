@@ -125,7 +125,8 @@ struct IconButton: View {
             Task {
                 do {
                     try await IconExport.copyToPasteboard(asset)
-                    onStatus(String(localized: "Image and link copied", comment: "Confirmation after double-clicking icon to copy image and link."))
+                    let format = asset.format.rawValue.uppercased()
+                    onStatus(String(localized: "Image and link copied (\(format))", comment: "Confirmation after double-clicking icon to copy image and link. The variable is the format (SVG, PNG, or WEBP)."))
                 } catch {
                     onStatus(String(localized: "Copy failed: \(error.localizedDescription)", comment: "Error after copying icon failed. The variable is the system error message."))
                 }

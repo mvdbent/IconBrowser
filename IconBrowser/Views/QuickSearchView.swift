@@ -145,15 +145,22 @@ struct QuickSearchView: View {
                                 format: format,
                                 isSelected: icon.id == selectedID,
                                 onCopy: copy,
-                                onCopyName: copyName
+                                onCopyName: copyName,
+                                onSingleTap: {
+                                    selectedID = icon.id
+                                    previewIcon = icon
+                                },
+                                onDoubleTap: {
+                                    selectedID = icon.id
+                                    if icon.isSystemSymbol {
+                                        copyName(icon.name)
+                                    } else if let asset = icon.asset(label: icon.defaultVariantLabel, preferring: format) {
+                                        copy(asset)
+                                    }
+                                }
                             )
                             .id(icon.id)
-                            // Clicking the row (not one of its copy buttons) opens the preview.
-                            .onTapGesture {
-                                selectedID = icon.id
-                                previewIcon = icon
-                            }
-                            .help(Text("Click for a preview (⌘Y)", comment: "Tooltip of a result row in the quick search panel."))
+                            .help(Text("Double-click to copy, single-click for preview", comment: "Tooltip of a result row in the quick search panel."))
                         }
                     }
                     .padding(6)
@@ -230,7 +237,8 @@ struct QuickSearchView: View {
 
     private func copy(_ asset: IconAsset) {
         IconExport.copyLink(asset)
-        showConfirmation(String(localized: "Link copied", comment: "Confirmation after copying an icon's link."))
+        let format = asset.format.rawValue.uppercased()
+        showConfirmation(String(localized: "Link copied (\(format))", comment: "Confirmation after copying an icon's link. The variable is the format (SVG, PNG, or WEBP)."))
     }
 
     private func copyName(_ name: String) {
@@ -300,7 +308,12 @@ private struct QuickResultRow: View {
     let isSelected: Bool
     let onCopy: (IconAsset) -> Void
     let onCopyName: (String) -> Void
+    let onSingleTap: () -> Void
+    let onDoubleTap: () -> Void
     @Environment(\.symbolPreviewStyle) private var symbolStyle
+
+    @State private var tapCount = 0
+    @State private var tapTimer: Timer?
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var measuredTone: IconTone?
@@ -371,8 +384,26 @@ private struct QuickResultRow: View {
                 .fill(isSelected ? Color.accentColor.opacity(0.18) : .clear)
         )
         .contentShape(Rectangle())
+        .onTapGesture {
+            tapCount += 1
+            tapTimer?.invalidate()
+
+            if tapCount == 1 {
+                // Wait 250ms to see if second tap comes
+                tapTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: false) { _ in
+                    onSingleTap()
+                    tapCount = 0
+                }
+            } else if tapCount == 2 {
+                // Double tap detected - copy immediately
+                tapTimer?.invalidate()
+                tapCount = 0
+                onDoubleTap()
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: "\(icon.title), \(icon.source.label)"))
+        .accessibilityHint(Text("Double-click to copy, single-click for preview", comment: "Accessibility hint for quick search result rows."))
     }
 
     private func recordStandardTone(_ image: NSImage) {
