@@ -103,6 +103,9 @@ struct ContentView: View {
     /// The toolbar paint palette button's style for the SF Symbols overviews, until reset.
     @State private var gridSymbolStyle: SymbolPreviewStyle?
     @State private var isSymbolStylePresented = false
+    /// The toolbar icon style button's variant and format for the icon overviews, until reset.
+    @State private var gridLogoStyle: LogoPreviewStyle?
+    @State private var isLogoStylePresented = false
     /// Logo variant and format, set in Settings → Rendering.
     @AppStorage(PreferenceKey.logoVariant) private var defaultLogoVariant = LogoVariantChoice.automatic
     @AppStorage(PreferenceKey.logoFormat) private var defaultLogoFormat = IconFormat.svg
@@ -138,8 +141,13 @@ struct ContentView: View {
                 historyButtons
             }
             ToolbarItemGroup {
-                // Only in the SF Symbols overviews, where it restyles the whole grid.
-                if isSymbolScope {
+                // In "All Icons": both logo and SF Symbol style controls
+                if scope == .all {
+                    logoStyleButton
+                    symbolStyleButton
+                }
+                // In pure SF Symbols views: only symbol controls
+                else if isSymbolScope {
                     symbolStyleButton
                 }
                 appearanceButton
@@ -253,7 +261,47 @@ struct ContentView: View {
         LogoPreviewStyle(variant: defaultLogoVariant, format: defaultLogoFormat)
     }
 
-    private var currentLogoStyle: LogoPreviewStyle { defaultLogoStyle }
+    /// The style logos are shown in: the grid's own style in "All Icons", otherwise Settings.
+    private var currentLogoStyle: LogoPreviewStyle {
+        scope == .all ? (gridLogoStyle ?? defaultLogoStyle) : defaultLogoStyle
+    }
+
+    /// Variant and format for icons in the grid, in a popover with the same controls as Settings.
+    private var logoStyleButton: some View {
+        Button {
+            isLogoStylePresented.toggle()
+        } label: {
+            Label {
+                Text("Icons", comment: "Label of the toolbar button that sets the variant and format of all icons in the grid.")
+            } icon: {
+                Image(systemName: "photo.on.rectangle.angled")
+            }
+        }
+        .help(Text("Variant and format of the icons", comment: "Tooltip of the toolbar button that styles all icons in the grid."))
+        .popover(isPresented: $isLogoStylePresented, arrowEdge: .bottom) {
+            VStack(spacing: 0) {
+                LogoStyleSection(style: Binding(
+                    get: { gridLogoStyle ?? defaultLogoStyle },
+                    set: { gridLogoStyle = $0 }
+                )) {
+                    Text("Icons", comment: "Header in the icon style popover.")
+                        .font(.headline)
+                }
+                .padding(.top, 14)
+                if let gridLogoStyle, gridLogoStyle != defaultLogoStyle {
+                    Button {
+                        // Back to the default from Settings.
+                        self.gridLogoStyle = nil
+                    } label: {
+                        Text("Reset", comment: "Button in the icon style popover that restores the default variant and format.")
+                    }
+                    .padding(.bottom, 14)
+                }
+            }
+            .frame(width: 300)
+            .controlSize(.small)
+        }
+    }
 
     /// Rendering mode, weight and colours for every symbol in the grid, in a popover with the
     /// same controls as the detail sheet. Starts from the default in Settings.
@@ -262,7 +310,7 @@ struct ContentView: View {
             isSymbolStylePresented.toggle()
         } label: {
             Label {
-                Text("Symbol Style", comment: "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.")
+                Text("SF Symbols", comment: "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.")
             } icon: {
                 Image(systemName: "paintpalette")
             }

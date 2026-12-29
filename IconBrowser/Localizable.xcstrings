@@ -1005,7 +1005,7 @@
       }
     },
     "Icons" : {
-      "comment" : "Settings → Rendering: section header for the logo collections.",
+      "comment" : "Header in the icon style popover.\nLabel of the toolbar button that sets the variant and format of all icons in the grid.\nSettings → Rendering: section header for the logo collections.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1664,7 +1664,7 @@
       }
     },
     "Reset" : {
-      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.",
+      "comment" : "Button in the SF Symbols style popover that restores the default rendering mode, weight and colours.\nButton in the icon style popover that restores the default variant and format.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -1886,7 +1886,7 @@
       }
     },
     "SF Symbols" : {
-      "comment" : "Settings tab with the default rendering mode, weight and colours of SF Symbols.",
+      "comment" : "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.\nSettings tab with the default rendering mode, weight and colours of SF Symbols.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2125,6 +2125,7 @@
     },
     "Symbol Style" : {
       "comment" : "Label of the toolbar button that sets the rendering mode, weight and colours of all SF Symbols in the grid.",
+      "extractionState" : "stale",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2509,8 +2510,7 @@
       }
     },
     "Variant and format of the icons" : {
-      "comment" : "Tooltip of the toolbar button that sets the variant and format of all logos in the grid.",
-      "extractionState" : "stale",
+      "comment" : "Tooltip of the toolbar button that styles all icons in the grid.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
