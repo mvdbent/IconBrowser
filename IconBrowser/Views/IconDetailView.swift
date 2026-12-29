@@ -704,6 +704,7 @@ private struct SymbolInfoRow: View {
                     .background(.quaternary, in: Capsule())
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
