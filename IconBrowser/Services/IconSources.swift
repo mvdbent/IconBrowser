@@ -249,7 +249,7 @@ private struct DeviconsEntryRaw: Codable {
     let icons: [String]
     let tags: [String]
     let deprecated: Bool
-    let aliases: [String]
+    let aliases: [String]?  // Optional: not all entries have aliases
 }
 
 /// Loads 1,401+ developer and technology icons from devicons.io
@@ -275,7 +275,7 @@ enum DeviconsLoader {
                 name: entry.id,
                 title: entry.name,
                 source: .devicons,
-                aliases: entry.aliases + entry.tags,
+                aliases: (entry.aliases ?? []) + entry.tags,
                 categories: entry.tags,
                 assets: [asset]
             )
