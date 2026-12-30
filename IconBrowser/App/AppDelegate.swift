@@ -87,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// scene) so it can also be opened from the quick search panel, which isn't part of a scene.
     func showSettings() {
         if settingsWindow == nil {
-            let controller = SettingsTabs.makeController(updater: updater) { [weak self] in
+            let controller = SettingsTabs.makeController(catalog: catalog, updater: updater) { [weak self] in
                 self?.applyPreferences()
             }
             let window = NSWindow(contentViewController: controller)

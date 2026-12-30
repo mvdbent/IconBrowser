@@ -20,6 +20,10 @@ struct HomeView: View {
     /// The source card under the pointer, highlighted to show it can be clicked.
     @State private var hoveredSource: IconSource?
     @FocusState private var isSearchFocused: Bool
+    /// Source preferences for observing changes across windows
+    @Environment(SourcePreferences.self) private var sourcePreferences
+    /// Incremented when sources change to force sources grid refresh
+    @State private var sourcesRefreshTrigger = 0
 
     /// Search results use the same icon size as the overviews (their bottom bar's slider).
     @AppStorage(PreferenceKey.iconSize) private var iconSize = IconTileSize.standard
@@ -102,6 +106,13 @@ struct HomeView: View {
                 statusTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { _ in
                     statusMessage = nil
                 }
+            }
+        }
+        // Listen for cross-window preference changes
+        .onReceive(NotificationCenter.default.publisher(for: .sourcePreferencesDidChange)) { _ in
+            // Use DispatchQueue to completely defer UI updates and avoid layout recursion
+            DispatchQueue.main.async {
+                sourcesRefreshTrigger += 1
             }
         }
     }
@@ -227,8 +238,8 @@ struct HomeView: View {
             Text("Sources", comment: "Sidebar section header listing the icon sources.")
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
-                // All icon sources including SF Symbols, sorted alphabetically
-                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }.sorted(by: { $0.label < $1.label })) { source in
+                // All enabled icon sources including SF Symbols, sorted alphabetically
+                ForEach(IconSource.allCases.filter { sourcePreferences.enabledSources.contains($0) && ($0.isLogoCollection || $0 == .sfSymbols) }.sorted(by: { $0.label < $1.label })) { source in
                     Button {
                         onBrowse(.source(source), "")
                     } label: {
@@ -264,6 +275,7 @@ struct HomeView: View {
                     }
                 }
             }
+            .id(sourcesRefreshTrigger)
         }
     }
 

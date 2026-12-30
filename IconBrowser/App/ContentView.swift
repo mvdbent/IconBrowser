@@ -95,6 +95,10 @@ struct ContentView: View {
     /// Set while a back/forward step changes `scope`, so that change isn't recorded as new history.
     @State private var isNavigatingHistory = false
     @AppStorage("appearance") private var appearance: AppAppearance = .system
+    /// Source preferences for observing changes across windows
+    @Environment(SourcePreferences.self) private var sourcePreferences
+    /// Incremented when sources change to force sidebar refresh
+    @State private var sidebarRefreshTrigger = 0
     /// How SF Symbols are drawn by default (Settings → SF Symbols).
     @AppStorage(PreferenceKey.symbolStyle) private var defaultSymbolStyle = SymbolPreviewStyle.standard
     /// The toolbar rendering button's style for the SF Symbols in the grid, until reset.
@@ -104,6 +108,8 @@ struct ContentView: View {
     @State private var isSymbolStylePresented = false
     /// Active variant filters in the grid (multi-select).
     @State private var activeVariantFilters: Set<VariantFilter> = []
+    /// Active source filters in the "All Icons" grid (multi-select).
+    @State private var activeSourceFilters: Set<IconSource> = []
     /// Logo variant and format, set in Settings → Rendering.
     @AppStorage(PreferenceKey.logoVariant) private var defaultLogoVariant = LogoVariantChoice.automatic
     @AppStorage(PreferenceKey.logoFormat) private var defaultLogoFormat = IconFormat.svg
@@ -175,6 +181,10 @@ struct ContentView: View {
             if newValue == .home {
                 query = ""
             }
+            // Reset source filters when leaving "All Icons"
+            if newValue != .all && !activeSourceFilters.isEmpty {
+                activeSourceFilters.removeAll()
+            }
             // Reset filters that are not relevant for the new scope
             let irrelevantFilters = activeVariantFilters.filter { !availableFilters.contains($0) }
             if !irrelevantFilters.isEmpty {
@@ -187,6 +197,27 @@ struct ContentView: View {
                 // The sheet starts in the grid's style.
                 .environment(\.symbolPreviewStyle, currentSymbolStyle)
                 .environment(\.logoPreviewStyle, currentLogoStyle)
+        }
+        // Reload catalog when enabled sources change
+        .onChange(of: sourcePreferences.enabledSources) { _, _ in
+            // Only reload if not already loading
+            guard !catalog.isLoading else { return }
+            Task {
+                await catalog.load()
+            }
+        }
+        // Listen for cross-window preference changes
+        .onReceive(NotificationCenter.default.publisher(for: .sourcePreferencesDidChange)) { _ in
+            // Use DispatchQueue to completely defer UI updates and avoid layout recursion
+            DispatchQueue.main.async {
+                // Force sidebar refresh
+                sidebarRefreshTrigger += 1
+                // Force reload when preferences change in Settings window
+                guard !catalog.isLoading else { return }
+                Task {
+                    await catalog.load()
+                }
+            }
         }
     }
 
@@ -275,7 +306,7 @@ struct ContentView: View {
         guard let scope = scope else { return false }
         switch scope {
         case .home: return false
-        case .source(.simpleIcons), .source(.sfSymbols): return false
+        case .source(.simpleIcons), .source(.sfSymbols), .source(.appCatalog): return false
         default: return true
         }
     }
@@ -315,6 +346,34 @@ struct ContentView: View {
         (scope == .all || hasVariantControl) ? (gridLogoStyle ?? defaultLogoStyle) : defaultLogoStyle
     }
 
+    /// Preferred color scheme based on the selected logo variant.
+    /// Light variant (white logos) → dark mode for better visibility
+    /// Dark variant (black logos) → light mode for better visibility
+    /// Other variants → use current appearance/system setting
+    private var preferredColorSchemeForVariant: ColorScheme? {
+        let style = currentLogoStyle
+        switch style.variant {
+        case .light:
+            // Light variant = white logo, needs dark background
+            return .dark
+        case .dark:
+            // Dark variant = black logo, needs light background
+            return .light
+        default:
+            // Automatic, Standard, Icon, or Wordmark → use explicit color scheme from appearance setting
+            // This ensures proper transition when resetting from Light/Dark variant
+            switch appearance {
+            case .system:
+                // Follow system setting - use current environment color scheme
+                return colorScheme
+            case .light:
+                return .light
+            case .dark:
+                return .dark
+            }
+        }
+    }
+
     /// Available variant choices for the current scope, filtered by relevance.
     private var availableVariantChoices: [LogoVariantChoice] {
         guard let scope = scope else { return LogoVariantChoice.allCases }
@@ -336,18 +395,22 @@ struct ContentView: View {
     }
 
     /// Maps category keys to their UI group. Categories in the same group are merged in the sidebar.
-    /// Filter button for filtering icons by available variants.
+    /// Filter button for filtering icons by available variants and sources.
     private var filterButton: some View {
         Menu {
             Toggle(isOn: Binding(
-                get: { activeVariantFilters.isEmpty },
-                set: { if $0 { activeVariantFilters.removeAll() } }
+                get: { activeVariantFilters.isEmpty && activeSourceFilters.isEmpty },
+                set: { if $0 {
+                    activeVariantFilters.removeAll()
+                    activeSourceFilters.removeAll()
+                } }
             )) {
                 Text("Show All", comment: "Filter menu option to show all icons without filtering")
             }
 
             Divider()
 
+            // Variants section - first
             Section {
                 ForEach(availableFilters.filter { $0 != .all }) { filter in
                     Toggle(isOn: Binding(
@@ -366,6 +429,59 @@ struct ContentView: View {
             } header: {
                 Text("Variants", comment: "Section header for variant filters in the filter menu")
             }
+
+            // Icon Collections section (only for "All Icons")
+            if case .all = scope {
+                let enabledLogoSources = sourcePreferences.enabledSources.filter { $0.isLogoCollection }
+                if !enabledLogoSources.isEmpty {
+                    Section {
+                        ForEach(Array(enabledLogoSources).sorted(by: { $0.label < $1.label })) { source in
+                            Toggle(isOn: Binding(
+                                get: {
+                                    // Only show checkmark if actively filtering
+                                    !activeSourceFilters.isEmpty && activeSourceFilters.contains(source)
+                                },
+                                set: { isOn in
+                                    if isOn {
+                                        // Add this source to active filters
+                                        activeSourceFilters.insert(source)
+                                    } else {
+                                        // Remove this source from active filters
+                                        activeSourceFilters.remove(source)
+                                    }
+                                }
+                            )) {
+                                Text(source.label)
+                            }
+                        }
+                    } header: {
+                        Text("Icon Collections", comment: "Section header for icon collection filters in the filter menu")
+                    }
+                }
+
+                // System Symbols section
+                if sourcePreferences.enabledSources.contains(.sfSymbols) {
+                    Section {
+                        Toggle(isOn: Binding(
+                            get: {
+                                // Only show checkmark if actively filtering
+                                !activeSourceFilters.isEmpty && activeSourceFilters.contains(.sfSymbols)
+                            },
+                            set: { isOn in
+                                if isOn {
+                                    activeSourceFilters.insert(.sfSymbols)
+                                } else {
+                                    activeSourceFilters.remove(.sfSymbols)
+                                }
+                            }
+                        )) {
+                            Text(IconSource.sfSymbols.label)
+                        }
+                    } header: {
+                        Text("System Symbols", comment: "Section header for SF Symbols filter in the filter menu")
+                    }
+                }
+            }
         } label: {
             Label {
                 Text("Filter", comment: "Label of the toolbar button that opens variant filtering options.")
@@ -376,7 +492,7 @@ struct ContentView: View {
         .menuStyle(.borderlessButton)
         .controlSize(.large)
         .frame(minWidth: 50)
-        .help(Text("Filter icons by available variants", comment: "Tooltip of the toolbar filter button."))
+        .help(Text("Filter icons by sources and variants", comment: "Tooltip of the toolbar filter button."))
     }
 
     /// Combined rendering controls for both icons and SF Symbols in "All Icons" view.
@@ -603,22 +719,42 @@ struct ContentView: View {
             .badge(catalog.icons.count)
             .tag(BrowseScope.all)
 
-            Section {
-                // All icon sources including SF Symbols, sorted alphabetically
-                ForEach(IconSource.allCases.filter { $0.isLogoCollection || $0 == .sfSymbols }.sorted(by: { $0.label < $1.label })) { source in
-                    Label {
-                        Text(source.label)
-                    } icon: {
-                        SourceLogo(source: source)
+            // Icon Collections section - only show if there are enabled logo sources
+            let enabledLogoSources = IconSource.allCases.filter { sourcePreferences.enabledSources.contains($0) && $0.isLogoCollection }
+            if !enabledLogoSources.isEmpty {
+                Section {
+                    ForEach(enabledLogoSources.sorted(by: { $0.label < $1.label })) { source in
+                        Label {
+                            Text(source.label)
+                        } icon: {
+                            SourceLogo(source: source)
+                        }
+                            .badge(catalog.count(for: source))
+                            .tag(BrowseScope.source(source))
+                            .contextMenu { SourceLinksMenu(source: source) }
                     }
-                        .badge(catalog.count(for: source))
-                        .tag(BrowseScope.source(source))
-                        .contextMenu { SourceLinksMenu(source: source) }
+                } header: {
+                    Text("Icon Collections", comment: "Sidebar section header for icon collection sources.")
                 }
-            } header: {
-                Text("Sources", comment: "Sidebar section header listing the icon sources.")
+            }
+
+            // System Symbols section - only show if SF Symbols is enabled
+            if sourcePreferences.enabledSources.contains(.sfSymbols) {
+                Section {
+                    Label {
+                        Text(IconSource.sfSymbols.label)
+                    } icon: {
+                        SourceLogo(source: .sfSymbols)
+                    }
+                        .badge(catalog.count(for: .sfSymbols))
+                        .tag(BrowseScope.source(.sfSymbols))
+                        .contextMenu { SourceLinksMenu(source: .sfSymbols) }
+                } header: {
+                    Text("System Symbols", comment: "Sidebar section header for SF Symbols.")
+                }
             }
         }
+        .id(sidebarRefreshTrigger)
         .navigationSplitViewColumnWidth(min: 190, ideal: 230)
     }
 
@@ -655,6 +791,8 @@ struct ContentView: View {
             )
             .environment(\.symbolPreviewStyle, currentSymbolStyle)
             .environment(\.logoPreviewStyle, currentLogoStyle)
+            // Override color scheme based on selected variant for better logo visibility
+            .preferredColorScheme(preferredColorSchemeForVariant)
             // Only the icon lists get the toolbar search field: Home has its own large one.
             .searchable(
                 text: $query,
@@ -720,6 +858,13 @@ struct ContentView: View {
             result = catalog.icons
                 .filter { $0.isSystemSymbol && $0.categories.contains(key) }
                 .sorted { $0.name < $1.name }
+        }
+
+        // Apply source filters (only show icons from selected sources)
+        if !activeSourceFilters.isEmpty {
+            result = result.filter { icon in
+                activeSourceFilters.contains(icon.source)
+            }
         }
 
         // Apply variant filters (OR operation: icon must match AT LEAST ONE selected filter)

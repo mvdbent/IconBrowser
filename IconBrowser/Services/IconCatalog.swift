@@ -106,15 +106,41 @@ final class IconCatalog {
         isLoading = true
         sourceErrors = [:]
 
-        async let native = loadSafely(.native) { try await NativeLoader.load() }
-        async let selfhst = loadSafely(.selfhst) { try await SelfhstLoader.load() }
-        async let lobehub = loadSafely(.lobehub) { try await LobeHubLoader.load() }
-        async let simpleIcons = loadSafely(.simpleIcons) { try await SimpleIconsLoader.load() }
-        async let devicons = loadSafely(.devicons) { try await DeviconsLoader.load() }
-        async let sfSymbols = loadSafely(.sfSymbols) { try await SFSymbolsLoader.load() }
-        async let appCatalog = loadSafely(.appCatalog) { try await AppCatalogLoader.load() }
+        let prefs = SourcePreferences.shared
 
-        let results = await [native, selfhst, lobehub, simpleIcons, devicons, sfSymbols, appCatalog]
+        // Load only enabled sources in parallel
+        let results = await withTaskGroup(of: (IconSource, [IconEntry]).self) { group in
+            // Add tasks for each enabled source
+            if prefs.isEnabled(.native) {
+                group.addTask { (.native, await self.loadSafely(.native) { try await NativeLoader.load() }) }
+            }
+            if prefs.isEnabled(.selfhst) {
+                group.addTask { (.selfhst, await self.loadSafely(.selfhst) { try await SelfhstLoader.load() }) }
+            }
+            if prefs.isEnabled(.lobehub) {
+                group.addTask { (.lobehub, await self.loadSafely(.lobehub) { try await LobeHubLoader.load() }) }
+            }
+            if prefs.isEnabled(.simpleIcons) {
+                group.addTask { (.simpleIcons, await self.loadSafely(.simpleIcons) { try await SimpleIconsLoader.load() }) }
+            }
+            if prefs.isEnabled(.devicons) {
+                group.addTask { (.devicons, await self.loadSafely(.devicons) { try await DeviconsLoader.load() }) }
+            }
+            if prefs.isEnabled(.sfSymbols) {
+                group.addTask { (.sfSymbols, await self.loadSafely(.sfSymbols) { try await SFSymbolsLoader.load() }) }
+            }
+            if prefs.isEnabled(.appCatalog) {
+                group.addTask { (.appCatalog, await self.loadSafely(.appCatalog) { try await AppCatalogLoader.load() }) }
+            }
+
+            // Collect all results
+            var allResults: [[IconEntry]] = []
+            for await (_, entries) in group {
+                allResults.append(entries)
+            }
+            return allResults
+        }
+
         icons = results.flatMap { $0 }.sorted { $0.title.lowercased() < $1.title.lowercased() }
         summarize()
         isLoading = false

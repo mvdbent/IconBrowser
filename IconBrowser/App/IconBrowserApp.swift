@@ -3,12 +3,14 @@ import SwiftUI
 @main
 struct IconBrowserApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State private var sourcePreferences = SourcePreferences.shared
 
     var body: some Scene {
         WindowGroup {
             // The catalog lives in the app delegate, so the main window and the quick search
             // panel share it and the icons are only downloaded once.
             ContentView(catalog: appDelegate.catalog, router: appDelegate.router)
+                .environment(sourcePreferences)
         }
         .defaultSize(width: 1100, height: 720)
         .commands {

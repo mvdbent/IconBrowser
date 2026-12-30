@@ -147,6 +147,9 @@
         }
       }
     },
+    "%lld icons" : {
+      "comment" : "Shows number of icons available in a source. The variable is e.g. 1,902."
+    },
     "Accent" : {
       "comment" : "Label of the accent colour picker for the SF Symbol preview in the detail sheet.",
       "localizations" : {
@@ -848,7 +851,7 @@
     "Filter" : {
       "comment" : "Label of the toolbar button that opens variant filtering options."
     },
-    "Filter icons by available variants" : {
+    "Filter icons by sources and variants" : {
       "comment" : "Tooltip of the toolbar filter button."
     },
     "Find the right icon" : {
@@ -1005,6 +1008,9 @@
     },
     "Icon / Wordmark" : {
       "comment" : "Filter option for Devicons with Icon or Wordmark variant"
+    },
+    "Icon Collections" : {
+      "comment" : "Section header for icon collection filters in the filter menu\nSettings section header for icon collection sources (Dashboard Icons, selfh.st, etc.).\nSidebar section header for icon collection sources."
     },
     "Icon Size" : {
       "comment" : "Label and tooltip of the slider in the overview's bottom bar that makes the icons bigger or smaller.",
@@ -2095,7 +2101,7 @@
       }
     },
     "Sources" : {
-      "comment" : "Sidebar section header listing the icon sources.",
+      "comment" : "Settings tab for enabling/disabling icon sources.\nSidebar section header listing the icon sources.",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -2171,6 +2177,9 @@
           }
         }
       }
+    },
+    "System Symbols" : {
+      "comment" : "Section header for SF Symbols filter in the filter menu\nSettings section header for SF Symbols source.\nSidebar section header for SF Symbols."
     },
     "Tags" : {
       "comment" : "Detail sheet of an SF Symbol: header above its SF Symbols categories.",

@@ -13,6 +13,8 @@ enum PreferenceKey {
     static let logoFormat = "logoFormat"
     /// Icon size in the grids (the slider in the overview's bottom bar).
     static let iconSize = "iconSize"
+    /// Enabled icon sources (Settings → Sources), as JSON set of raw values.
+    static let enabledSources = "enabledSources"
 }
 
 // MARK: - Window
@@ -23,22 +25,33 @@ enum PreferenceKey {
 /// search panel, which isn't part of a scene.
 enum SettingsTabs {
     @MainActor
-    static func makeController(updater: AppUpdater, onChange: @escaping () -> Void) -> NSTabViewController {
+    static func makeController(catalog: IconCatalog, updater: AppUpdater, onChange: @escaping () -> Void) -> NSTabViewController {
         let controller = NSTabViewController()
         controller.tabStyle = .toolbar
 
+        let sourcePreferences = SourcePreferences.shared
+
         controller.addTabViewItem(tab(
-            GeneralSettingsView(onChange: onChange),
+            GeneralSettingsView(onChange: onChange)
+                .environment(sourcePreferences),
             label: String(localized: "General", comment: "Settings tab with the Dock, menu bar and login options."),
             symbol: "gearshape"
         ))
         controller.addTabViewItem(tab(
-            RenderingSettingsView(),
+            RenderingSettingsView()
+                .environment(sourcePreferences),
             label: String(localized: "Rendering", comment: "Settings tab with the default variant and format of icons and the default style and copy options of SF Symbols."),
             symbol: "paintpalette"
         ))
         controller.addTabViewItem(tab(
-            UpdateSettingsView(updater: updater),
+            SourcesSettingsView(catalog: catalog)
+                .environment(sourcePreferences),
+            label: String(localized: "Sources", comment: "Settings tab for enabling/disabling icon sources."),
+            symbol: "square.grid.3x3"
+        ))
+        controller.addTabViewItem(tab(
+            UpdateSettingsView(updater: updater)
+                .environment(sourcePreferences),
             label: String(localized: "Updates", comment: "Settings tab with the automatic update options."),
             symbol: "arrow.triangle.2.circlepath"
         ))
@@ -253,6 +266,58 @@ struct RenderingSettingsView: View {
         }
         .frame(width: 460)
         .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+// MARK: - Sources
+
+/// Toggle icon sources on/off to control which sources are loaded and displayed.
+/// Disabled sources don't appear in the Home view, sidebar, or search results.
+struct SourcesSettingsView: View {
+    let catalog: IconCatalog
+    @Environment(SourcePreferences.self) private var preferences
+
+    var body: some View {
+        Form {
+            Section {
+                ForEach(IconSource.allCases.filter { $0.isLogoCollection }.sorted(by: { $0.label < $1.label })) { source in
+                    sourceToggle(for: source)
+                }
+            } header: {
+                Text("Icon Collections", comment: "Settings section header for icon collection sources (Dashboard Icons, selfh.st, etc.).")
+            }
+
+            Section {
+                sourceToggle(for: .sfSymbols)
+            } header: {
+                Text("System Symbols", comment: "Settings section header for SF Symbols source.")
+            }
+        }
+        .formStyle(.grouped)
+        .frame(width: 460)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder
+    private func sourceToggle(for source: IconSource) -> some View {
+        let isEnabled = Binding(
+            get: { preferences.isEnabled(source) },
+            set: { preferences.setEnabled(source, $0) }
+        )
+
+        Toggle(isOn: isEnabled) {
+            HStack(spacing: 12) {
+                SourceLogo(source: source, size: 20)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(source.label)
+                    Text("\(catalog.count(for: source)) icons", comment: "Shows number of icons available in a source. The variable is e.g. 1,902.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .disabled(preferences.enabledSources.count == 1 && preferences.isEnabled(source))
     }
 }
 
