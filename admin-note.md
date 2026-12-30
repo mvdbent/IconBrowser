@@ -30,7 +30,7 @@ refactor/<gebied>           # Voor refactoring
    - **Patch** (1.0.x): Bug fixes, kleine verbeteringen
    - **Minor** (1.x.0): Nieuwe features, backwards compatible
    - **Major** (x.0.0): Breaking changes
-4. ✅ Schrijf release notes (zie format hieronder)
+4. ✅ Schrijf release notes in `ReleaseNotes/<versie>.md` (zie format hieronder) en commit dit **vóór** het taggen. Dit bestand komt in het Sparkle-updatevenster; zonder dit bestand staat daar "See the release page for details."
 
 **Release Notes Format:**
 ```markdown
@@ -152,6 +152,7 @@ git push origin v1.0.5
 Voor elke release:
 - [ ] Commit messages zijn beschrijvend en consistent
 - [ ] Version bump commit volgt format: "Bump version to X.Y.Z"
+- [ ] `ReleaseNotes/<versie>.md` bestaat en is gecommit vóór de tag
 - [ ] Tag message bevat volledige release notes
 - [ ] Release notes volgen gestandaardiseerd format
 - [ ] README.md is up-to-date (indien nodig)
