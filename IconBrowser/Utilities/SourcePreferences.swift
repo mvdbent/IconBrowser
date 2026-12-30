@@ -16,26 +16,26 @@ class SourcePreferences {
     @AppStorage("enabledSources") private var enabledSourcesRaw: String = ""
 
     /// Set of currently enabled icon sources.
-    /// By default, all sources are enabled except AppCatalog (hidden feature).
+    /// By default, all sources are enabled.
     var enabledSources: Set<IconSource> {
         get {
-            // If no saved state, return default (all except AppCatalog)
+            // If no saved state, return default (all sources)
             if enabledSourcesRaw.isEmpty {
-                return Set(IconSource.allCases.filter { $0 != .appCatalog })
+                return Set(IconSource.allCases)
             }
 
             // Decode from JSON
             guard let data = enabledSourcesRaw.data(using: .utf8),
                   let decoded = try? JSONDecoder().decode(Set<String>.self, from: data) else {
                 // Fallback to default on corruption
-                return Set(IconSource.allCases.filter { $0 != .appCatalog })
+                return Set(IconSource.allCases)
             }
 
             // Convert raw values to IconSource cases
             let sources = Set(decoded.compactMap { IconSource(rawValue: $0) })
 
             // Ensure at least one source is enabled
-            return sources.isEmpty ? Set(IconSource.allCases.filter { $0 != .appCatalog }) : sources
+            return sources.isEmpty ? Set(IconSource.allCases) : sources
         }
         set {
             // Encode to JSON
@@ -71,8 +71,8 @@ class SourcePreferences {
         enabledSources = current
     }
 
-    /// Reset to default state (all sources except AppCatalog).
+    /// Reset to default state (all sources).
     func resetToDefaults() {
-        enabledSources = Set(IconSource.allCases.filter { $0 != .appCatalog })
+        enabledSources = Set(IconSource.allCases)
     }
 }
